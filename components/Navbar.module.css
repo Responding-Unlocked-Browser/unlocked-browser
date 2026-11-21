@@ -1,0 +1,165 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  color: var(--white);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+.solid {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 10px 30px -20px rgba(6, 26, 74, 0.35);
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.brand strong {
+  font-weight: 800;
+}
+
+.logo {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.solid .logo {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.links a:not(:global(.btn)) {
+  position: relative;
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  opacity: 0.82;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.links a:not(:global(.btn)):hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.solid .links a:not(:global(.btn)):hover {
+  background: var(--surface);
+}
+
+.links a.active {
+  opacity: 1;
+}
+
+.links a.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--yellow-400);
+}
+
+.solid .links a.active {
+  color: var(--blue-600);
+}
+
+.solid .links a.active::after {
+  background: var(--blue-600);
+}
+
+.mobileCta {
+  display: none;
+}
+
+.burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .cta {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+
+  .links {
+    position: absolute;
+    top: var(--nav-h);
+    left: -20px;
+    right: -20px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 20px 24px;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 24px 40px -24px rgba(6, 26, 74, 0.4);
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .links a:not(:global(.btn)) {
+    padding: 14px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+  }
+
+  .links a.active::after {
+    display: none;
+  }
+
+  .mobileCta {
+    display: block;
+    margin-top: 12px;
+  }
+}
