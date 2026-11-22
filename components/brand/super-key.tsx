@@ -95,9 +95,9 @@ export function SuperKey({
           <rect x="24" y="40" width="250" height="84" rx="30" fill={`url(#${id}-body)`} />
           <g clipPath={`url(#${id}-clip)`}>
             {/* yellow band */}
-            <rect x="196" y="36" width="34" height="92" fill={`url(#${id}-band)`} />
-            <rect x="196" y="36" width="2" height="92" fill="#000" opacity=".12" />
-            <rect x="228" y="36" width="2" height="92" fill="#fff" opacity=".25" />
+            <rect x="224" y="36" width="30" height="92" fill={`url(#${id}-band)`} />
+            <rect x="224" y="36" width="2" height="92" fill="#000" opacity=".12" />
+            <rect x="252" y="36" width="2" height="92" fill="#fff" opacity=".25" />
             {/* gloss */}
             <path d="M24 40h250v26c-60 10-170 10-250 0z" fill={`url(#${id}-gloss)`} />
           </g>
@@ -122,9 +122,9 @@ export function SuperKey({
         </text>
 
         {/* status LED on the band */}
-        <circle cx="213" cy="82" r="5" fill="#0A1633" opacity=".35" />
-        {live && <circle className="key-led" cx="213" cy="82" r="7" fill="#6C95FF" filter={`url(#${id}-glow)`} />}
-        <circle className={live ? "key-led" : undefined} cx="213" cy="82" r="3.2" fill={live ? "#BFD0FF" : "#53618A"} />
+        <circle cx="239" cy="82" r="5" fill="#0A1633" opacity=".35" />
+        {live && <circle className="key-led" cx="239" cy="82" r="7" fill="#6C95FF" filter={`url(#${id}-glow)`} />}
+        <circle className={live ? "key-led" : undefined} cx="239" cy="82" r="3.2" fill={live ? "#BFD0FF" : "#53618A"} />
       </g>
     </svg>
   );

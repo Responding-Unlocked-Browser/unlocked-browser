@@ -11,13 +11,14 @@
 // AUDIENCE: students. The pitch: your laptop (Chromebook, MacBook, cheap school laptop) runs every app
 // your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the SuperVM Key.
 // BUSINESS MODEL (Whoop-style): you buy a membership; the Key ships free with it. The Key is the hero object.
-// NOTE: LockDown Browser deliberately blocks virtual machines — do NOT list it until the user confirms it works.
+// LockDown Browser: user wants it listed for marketing. Keep wording neutral (compatibility only) — never imply
+// evading or bypassing exam proctoring.
 
 export const site = {
   name: "SuperVM",
   tagline: "Your laptop, unlocked.",
   description:
-    "SuperVM is a full Windows PC in the cloud that lives behind a tiny USB key. Plug the SuperVM Key into your laptop and run Canvas, Minecraft, the Adobe suite and every app your classes need — in one click.",
+    "SuperVM is a full Windows PC in the cloud that lives behind a tiny USB key. Plug the SuperVM Key into your laptop and run Canvas, LockDown Browser, Minecraft, the Adobe suite and every app your classes need — in one click.",
   email: "hello@supervm.com",
   nav: [
     { label: "How it works", href: "/#how-it-works" },
@@ -43,6 +44,7 @@ export const site = {
 /** The apps students run through SuperVM. `kind` drives copy, not colour. */
 export const apps = [
   { name: "Canvas", kind: "Coursework", blurb: "Submit, quiz and check grades in a full desktop browser." },
+  { name: "LockDown Browser", kind: "Coursework", blurb: "Windows-only exam software, on the laptop you already have." },
   { name: "Minecraft", kind: "Play", blurb: "Java Edition, mods and servers — even on a Chromebook." },
   { name: "Photoshop", kind: "Adobe", blurb: "The full Adobe suite, GPU-accelerated." },
   { name: "Premiere Pro", kind: "Adobe", blurb: "Edit 4K projects without melting your laptop." },

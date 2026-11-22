@@ -2,12 +2,12 @@
 
 ## Story
 SuperVM = a Windows PC in the cloud behind a tiny USB key. Audience: **students** on Chromebooks, MacBooks and
-cheap school laptops who need Canvas, Minecraft, the Adobe suite (Photoshop, Premiere Pro, Illustrator), Office,
+cheap school laptops who need Canvas, LockDown Browser, Minecraft, the Adobe suite (Photoshop, Premiere Pro, Illustrator), Office,
 SolidWorks, MATLAB. **The SuperVM Key is the hero object of every page** (like the band at Whoop): show it, name it,
 build copy around it. Model is Whoop-style: you join a membership (Month / Semester / School Year, or custom days),
 the Key ships free with it, plug it in once (it pairs to that one laptop + your password, can't be cloned), then
 one click into Windows. Never claim the Key works on "any laptop" or moves between computers.
-Do NOT mention LockDown Browser (it blocks VMs; unconfirmed).
+LockDown Browser IS listed (user's call): describe it only as compatible Windows exam software — never 'bypass', 'undetected', 'beat proctoring' or anything implying cheating.
 All facts/prices: `lib/site.ts` (`site`, `apps`, `membershipPerks`, `passes`, `priceForDays`…). Never hardcode prices.
 
 ## Colour — BLUE + YELLOW ONLY
