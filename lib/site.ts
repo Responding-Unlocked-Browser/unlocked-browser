@@ -11,7 +11,7 @@
 // AUDIENCE: students. The pitch: your laptop (Chromebook, MacBook, cheap school laptop) runs every app
 // your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the SuperVM Key.
 // BUSINESS MODEL (Whoop-style): you buy days or weeks of access; the Key ships free with it. The Key is the hero object.
-// PRICES (set by the user 2026-11-21): $50 a day, $200 a week. Verified students get 50% off ($25 / $100).
+// PRICES (set by the user 2026-11-21): $100 a day, $200 a week. Verified students get 50% off ($50 / $100).
 // LockDown Browser: user wants it listed for marketing. Keep wording neutral (compatibility only) — never imply
 // evading or bypassing exam proctoring.
 
@@ -28,7 +28,7 @@ export const site = {
     { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Pick days or weeks", body: "$50 a day or $200 a week. Students get 50% off. The USB Key is included." },
+    { step: 1, title: "Pick days or weeks", body: "$100 a day or $200 a week. Students get 50% off. The USB Key is included." },
     { step: 2, title: "Get your Key in the mail", body: "It ships free and arrives in 2–4 days." },
     { step: 3, title: "Plug in and click Connect", body: "Windows opens on your laptop. Your apps are ready to use." },
   ],
@@ -44,7 +44,7 @@ export const site = {
 /** Short answers, shown on the home page and pricing page. */
 export const faq = [
   { q: "What am I buying?", a: "Days or weeks on a Windows PC that runs in the cloud, plus a USB Key that unlocks it. The Key is included." },
-  { q: "How does the student discount work?", a: "Verify with your school email at checkout and you pay 50% less: $25 a day or $100 a week." },
+  { q: "How does the student discount work?", a: "Verify with your school email at checkout and you pay 50% less: $50 a day or $100 a week." },
   { q: "Which laptops work?", a: "Any laptop with a USB port and internet: Mac, Chromebook, Linux or Windows. The Key pairs to the first laptop you plug it into." },
   { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Canvas, LockDown Browser, Minecraft, Photoshop, Premiere Pro, Office, SolidWorks and MATLAB. Always follow your school's rules for exams." },
   { q: "Can someone else use my Key?", a: "No. It works only with your laptop and your password. If you lose it, lock it from your account and order a replacement." },
@@ -89,7 +89,7 @@ export type Plan = {
 };
 
 export const plans: Plan[] = [
-  { id: "day", name: "Day", unit: "day", days: 1, price: 50, max: 30, blurb: "For one exam, one project or one late night." },
+  { id: "day", name: "Day", unit: "day", days: 1, price: 100, max: 30, blurb: "For one exam, one project or one late night." },
   { id: "week", name: "Week", unit: "week", days: 7, price: 200, max: 16, blurb: "For finals week or a big project.", popular: true },
 ];
 
