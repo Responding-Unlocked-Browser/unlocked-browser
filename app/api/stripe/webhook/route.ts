@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getPlan, planLabel } from "@/lib/site";
@@ -6,9 +7,10 @@ import { db } from "@/lib/server/supabase";
 import { sendOrderConfirmation } from "@/lib/server/email";
 import { track } from "@/lib/server/posthog";
 
+// 80 random bits from a CSPRNG, e.g. SVM-4F2A9-1C7E0-B3D21-8A6F4
 const keyId = () => {
-  const hex = () => Math.floor(Math.random() * 0x10000).toString(16).toUpperCase().padStart(4, "0");
-  return `SVM-${hex()}-${hex()}`;
+  const h = randomBytes(10).toString("hex").toUpperCase();
+  return `SVM-${h.slice(0, 5)}-${h.slice(5, 10)}-${h.slice(10, 15)}-${h.slice(15, 20)}`;
 };
 
 // Stripe → us. Marks the order paid, creates the Key and emails the customer. Idempotent per order.
