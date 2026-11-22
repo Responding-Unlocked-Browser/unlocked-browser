@@ -1,5 +1,5 @@
 // The SuperVM backend (separate repo: Responding-Unlocked-Browser/passkey).
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://cxqrpalmecbvbotcwwsv.supabase.co/functions/v1/api").replace(/\/$/, "");
 
 /** fetch() against the backend. Sends the student cookie; add a Clerk token when you have one. */
 export function api(path: string, init: RequestInit & { token?: string | null } = {}) {
