@@ -25,8 +25,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad signature" }, { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed") {
-    const session = event.data.object;
+  // Fulfil only once money has actually arrived: card payments settle in "completed";
+  // delayed methods (bank debits) settle later in "async_payment_succeeded".
+  const paidEvent = event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded";
+  const session = paidEvent ? (event.data.object as Stripe.Checkout.Session) : null;
+  if (session && session.payment_status === "paid") {
     const orderId = session.metadata?.order_id;
     if (!orderId) return NextResponse.json({ ok: true });
 

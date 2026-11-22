@@ -25,3 +25,14 @@ export async function verifiedStudent(): Promise<string | null> {
 }
 
 export const studentCookieOptions = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: YEAR };
+
+/** A same-site path to send people back to, or the fallback. Blocks //host, backslashes and control chars. */
+export function safeNext(next: unknown, origin: string, fallback = "/checkout"): string {
+  if (typeof next !== "string" || !next.startsWith("/") || /[\\\u0000-\u001f]/.test(next)) return fallback;
+  try {
+    const u = new URL(next, origin);
+    return u.origin === origin ? u.pathname + u.search : fallback;
+  } catch {
+    return fallback;
+  }
+}

@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/server/supabase";
 import { sendStudentVerification } from "@/lib/server/email";
-import { hashToken, isSchoolEmail, newToken } from "@/lib/server/student";
+import { hashToken, isSchoolEmail, newToken, safeNext } from "@/lib/server/student";
 
 // POST { email, next } → emails a one-hour verification link.
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const email = String(body.email ?? "").trim().toLowerCase();
-  const next = typeof body.next === "string" && body.next.startsWith("/") && !body.next.startsWith("//") ? body.next : "/checkout";
+  const next = safeNext(body.next, new URL(req.url).origin);
   if (!isSchoolEmail(email)) return NextResponse.json({ error: "Use your school email, like name@school.edu." }, { status: 400 });
 
   const supa = db();
