@@ -84,7 +84,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
         {/* order */}
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
           <div className="flex items-center gap-6 bg-brand-navy px-6 py-6 text-white sm:px-8">
-            <SuperKey className="w-36 shrink-0 sm:w-48" title="Your SuperVM Key" />
+            <SuperKey className="w-36 shrink-0 sm:w-48" title="Your Unlocked Key" />
             <div>
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name} of Windows</h1>
               <p className="mt-1 flex items-center gap-2 text-white/75">
@@ -199,7 +199,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               </div>
             )}
             <div className="flex justify-between gap-4">
-              <dt>SuperVM Key</dt>
+              <dt>Unlocked Key</dt>
               <dd className="font-medium">Included</dd>
             </div>
             <div className="flex justify-between gap-4">

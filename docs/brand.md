@@ -1,9 +1,9 @@
-# SuperVM brand guide (read before touching any UI)
+# Responding Unlocked Browser brand guide (read before touching any UI)
 
 ## Story
-SuperVM = a Windows PC in the cloud behind a tiny USB key. Audience: **students** on Chromebooks, MacBooks and
+Responding Unlocked Browser = a Windows PC in the cloud behind a tiny USB key. Audience: **students** on Chromebooks, MacBooks and
 cheap school laptops who need Canvas, LockDown Browser, Minecraft, the Adobe suite (Photoshop, Premiere Pro, Illustrator), Office,
-SolidWorks, MATLAB. **The SuperVM Key is the hero object of every page** (like the band at Whoop): show it, name it,
+SolidWorks, MATLAB. **The Unlocked Key is the hero object of every page** (like the band at Whoop): show it, name it,
 build copy around it. Model is Whoop-style: you join a membership (Month / Semester / School Year, or custom days),
 the Key ships free with it, plug it in once (it pairs to that one laptop + your password, can't be cloned), then
 one click into Windows. Never claim the Key works on "any laptop" or moves between computers.
@@ -40,7 +40,7 @@ tight tracking. Highlight the key word of a headline with `<mark className="mark
 - `@/components/brand/section-heading` → `<Section id tone="default|ice|navy">` + `<SectionHeading eyebrow title description align tone />`.
 - `@/components/site/logo` → `LogoMark` / `Logo` (globe + unlocked padlock).
 - Buttons: primary CTA = yellow pill (`bg-brand-yellow text-brand-navy hover:bg-brand-amber rounded-full font-semibold`);
-  secondary = navy/outline pill. CTA text: "Get your Key" (→ /pricing), "Join SuperVM", "Connect".
+  secondary = navy/outline pill. CTA text: "Get your Key" (→ /pricing), "Join Responding Unlocked Browser", "Connect".
 - Rhythm: sections via `<Section>` (py-24/32, max-w-6xl). Cards: `rounded-3xl border border-border bg-card`.
 - Images: only plain `<img>` from images.unsplash.com you've verified (curl → 200); student/laptop/gaming/design themes.
 
