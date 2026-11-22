@@ -4,33 +4,33 @@ import styles from "./Features.module.css";
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: "Lorem ipsum dolor",
-    text: "Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
+    title: "LockDown Browser compatible",
+    text: "Your Windows VM runs LockDown Browser in a ready-to-use cloud environment for your study sessions.",
   },
   {
     icon: Gauge,
-    title: "Consectetur adipiscing",
-    text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+    title: "One-click connection",
+    text: "No endless setup: your key identifies you and the platform launches your Windows workspace.",
   },
   {
     icon: Globe,
-    title: "Sed do eiusmod",
-    text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    title: "A key that cannot be shared",
+    text: "Your USB key is linked to a single computer. Its unique ID and encryption prevent another person from reusing it.",
   },
   {
     icon: SlidersHorizontal,
-    title: "Tempor incididunt",
-    text: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.",
+    title: "Protected by your password",
+    text: "Your password unlocks your encrypted access. The key alone is not enough to open your session.",
   },
   {
     icon: Layers,
-    title: "Ut labore et dolore",
-    text: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.",
+    title: "A real Windows environment",
+    text: "Work in Windows from your computer, with your compatible applications and familiar workflow.",
   },
   {
     icon: Headset,
-    title: "Magna aliqua",
-    text: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.",
+    title: "A plan that fits your schedule",
+    text: "Choose a few days or several weeks around your academic calendar, with no required subscription.",
   },
 ];
 
@@ -39,11 +39,11 @@ export default function Features() {
     <section id="fonctionnalites" className={`section ${styles.section}`}>
       <div className="container">
         <div className="section-head section-head--center">
-          <span className="eyebrow">Fonctionnalités</span>
-          <h2 className="section-title">Lorem ipsum dolor sit amet, tout en un.</h2>
+          <span className="eyebrow">Features</span>
+          <h2 className="section-title">Everything you need to work your way.</h2>
           <p className="section-lead">
-            Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil
-            molestiae consequatur.
+            Cloud infrastructure and a personal key come together in a simple experience designed
+            for students.
           </p>
         </div>
 

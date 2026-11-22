@@ -3,7 +3,7 @@ import { ArrowRight, Check, LockOpen, ShieldCheck } from "lucide-react";
 import logo from "@/public/logo.png";
 import styles from "./Hero.module.css";
 
-const HIGHLIGHTS = ["Lorem ipsum dolor", "Sit amet consectetur", "Adipiscing elit"];
+const HIGHLIGHTS = ["LockDown Browser compatible", "Personal USB key", "Cloud-hosted Windows"];
 
 export default function Hero() {
   return (
@@ -14,25 +14,26 @@ export default function Hero() {
         <div className={styles.copy}>
           <p className={styles.badge}>
             <span className={styles.badgeDot} />
-            Lorem ipsum dolor sit amet
+            Your Windows workspace, wherever you are
           </p>
 
           <h1 className={styles.title}>
-            Lorem ipsum dolor sit amet, <span>consectetur</span> adipiscing.
+            A Windows PC in the cloud. <span>Your key.</span> One click.
           </h1>
 
           <p className={styles.lead}>
-            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-            minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
+            Plug in your USB key, unlock it with your password, and access your Windows VM from
+            your computer. A cloud environment compatible with LockDown Browser, ready for your
+            studies.
           </p>
 
           <div className={styles.actions}>
             <a href="#contact" className="btn btn-primary btn-lg">
-              Demander une démo
+              Get my key
               <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href="#solution" className="btn btn-outline-light btn-lg">
-              Découvrir la solution
+              Explore the solution
             </a>
           </div>
 
@@ -58,7 +59,7 @@ export default function Hero() {
               </span>
               <span className={styles.address}>
                 <LockOpen size={13} />
-                lorem-ipsum.app
+                responding-unlocked.app
               </span>
             </div>
 
@@ -91,8 +92,8 @@ export default function Hero() {
               <ShieldCheck size={20} />
             </span>
             <span>
-              <strong>Lorem ipsum</strong>
-              <small>Dolor sit amet elit</small>
+              <strong>Secure connection</strong>
+              <small>Your key. Your computer.</small>
             </span>
           </div>
         </div>

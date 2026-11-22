@@ -2,16 +2,16 @@ import styles from "./Steps.module.css";
 
 const STEPS = [
   {
-    title: "Lorem ipsum",
-    text: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    title: "Choose your access period",
+    text: "Order access for a few days or several weeks. We prepare your personal USB key and ship it to your address.",
   },
   {
-    title: "Dolor sit amet",
-    text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea.",
+    title: "Plug in and unlock",
+    text: "Insert your key into your computer and enter your password. On first use, it links to that device only.",
   },
   {
-    title: "Consectetur elit",
-    text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    title: "Launch your Windows VM",
+    text: "Connect to your cloud workspace in one click. Open Windows and your compatible applications, including LockDown Browser, and get to work.",
   },
 ];
 
@@ -20,11 +20,10 @@ export default function Steps() {
     <section id="fonctionnement" className="section">
       <div className="container">
         <div className="section-head section-head--center">
-          <span className="eyebrow">Fonctionnement</span>
-          <h2 className="section-title">Lorem ipsum en trois étapes.</h2>
+          <span className="eyebrow">How it works</span>
+          <h2 className="section-title">From your order to Windows in three steps.</h2>
           <p className="section-lead">
-            At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis
-            praesentium voluptatum.
+            Your access arrives by mail. We handle the technology, so you get a simple experience.
           </p>
         </div>
 
@@ -42,7 +41,7 @@ export default function Steps() {
 
         <div className={styles.cta}>
           <a href="#tarifs" className="btn btn-blue btn-lg">
-            Voir les tarifs
+            View pricing
           </a>
         </div>
       </div>

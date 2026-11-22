@@ -3,29 +3,29 @@ import styles from "./Faq.module.css";
 
 const QUESTIONS = [
   {
-    question: "Lorem ipsum dolor sit amet, consectetur adipiscing ?",
+    question: "What is Responding Unlocked Browser?",
     answer:
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "It provides access to a cloud-hosted Windows virtual machine compatible with LockDown Browser. Connect from your computer with a personal USB key and use your Windows environment remotely.",
   },
   {
-    question: "Ut enim ad minim veniam, quis nostrud ?",
+    question: "How does the USB key work?",
     answer:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+      "Each key contains a unique ID and encrypted, password-protected access. On first use, it links to your computer. It cannot then be used on another device or transferred to another person.",
   },
   {
-    question: "Duis aute irure dolor in reprehenderit ?",
+    question: "What does my order include?",
     answer:
-      "Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+      "Your USB key, shipping, and access to your Windows VM for your chosen period. The displayed price covers the hardware, delivery, and cloud hosting, with no monthly subscription.",
   },
   {
-    question: "Excepteur sint occaecat cupidatat non proident ?",
+    question: "When does my access period start?",
     answer:
-      "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+      "Your access period starts when you activate your key for the first time, not on your order date. You can order ahead and activate your access whenever you need it.",
   },
   {
-    question: "Sed ut perspiciatis unde omnis iste natus ?",
+    question: "Can I use the key on another computer?",
     answer:
-      "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt.",
+      "No. The key is designed to remain linked to the first computer where you activate it. This pairing protects your access and prevents the key from being shared or duplicated.",
   },
 ];
 
@@ -35,13 +35,12 @@ export default function Faq() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.head}>
           <span className="eyebrow">FAQ</span>
-          <h2 className="section-title">Lorem ipsum, vos questions.</h2>
+          <h2 className="section-title">Before you plug in your key.</h2>
           <p className="section-lead">
-            Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-            laboriosam.
+            Shipping, security, activation: answers to the questions on your mind.
           </p>
           <a href="#contact" className="btn btn-outline btn-lg">
-            Poser une question
+            Ask a question
           </a>
         </div>
 

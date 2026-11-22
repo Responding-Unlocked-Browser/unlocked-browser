@@ -3,24 +3,24 @@ import styles from "./Solution.module.css";
 
 const POINTS = [
   {
-    title: "Lorem ipsum dolor sit amet",
-    text: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    title: "A full Windows desktop, hosted in the cloud",
+    text: "Access a familiar Windows environment from your computer and use the compatible software you need.",
   },
   {
-    title: "Ut enim ad minim veniam",
-    text: "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+    title: "One unique key, linked to a single computer",
+    text: "Each key has a unique ID and locks to your device on first use. It cannot be copied or used on another computer.",
   },
   {
-    title: "Duis aute irure dolor",
-    text: "In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
+    title: "Simple access, no setup required",
+    text: "Plug in your key, enter your password, and launch your VM in one click. Our backend handles the rest.",
   },
 ];
 
 const STATS = [
-  { value: "98 %", label: "Lorem ipsum dolor" },
-  { value: "3×", label: "Sit amet consectetur" },
-  { value: "24/7", label: "Adipiscing elit sed" },
-  { value: "+40 %", label: "Eiusmod tempor" },
+  { value: "1 click", label: "To launch your VM" },
+  { value: "1 key", label: "Linked to one computer" },
+  { value: "100%", label: "Hosted in the cloud" },
+  { value: "24/7", label: "Access throughout your plan" },
 ];
 
 export default function Solution() {
@@ -28,13 +28,12 @@ export default function Solution() {
     <section id="solution" className="section">
       <div className={`container ${styles.grid}`}>
         <div>
-          <span className="eyebrow">La solution</span>
-          <h2 className="section-title">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </h2>
+          <span className="eyebrow">The solution</span>
+          <h2 className="section-title">Your computer opens the door. The cloud does the rest.</h2>
           <p className="section-lead">
-            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-            doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore.
+            Responding Unlocked Browser gives you access to a Windows virtual machine in the
+            cloud. Compatible with LockDown Browser, it supports your studies without a complex
+            installation on your computer.
           </p>
 
           <ul className={styles.points}>
@@ -51,7 +50,7 @@ export default function Solution() {
         </div>
 
         <div className={styles.panel}>
-          <p className={styles.panelLabel}>Lorem ipsum en chiffres</p>
+          <p className={styles.panelLabel}>Your workspace, made simple</p>
           <dl className={styles.stats}>
             {STATS.map((stat) => (
               <div key={stat.label} className={styles.stat}>
@@ -61,7 +60,8 @@ export default function Solution() {
             ))}
           </dl>
           <p className={styles.panelNote}>
-            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+            An encrypted, password-protected key. A VM assigned to your account for your chosen
+            period. You stay in control of your access.
           </p>
         </div>
       </div>

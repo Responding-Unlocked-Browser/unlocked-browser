@@ -13,39 +13,39 @@ type Plan = {
 
 const PLANS: Plan[] = [
   {
-    name: "Essentiel",
-    price: "29 €",
-    period: "/ mois",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    features: ["Lorem ipsum dolor", "Sit amet consectetur", "Adipiscing elit sed"],
-    cta: "Commencer",
+    name: "3 days",
+    price: "19 €",
+    period: "total",
+    description: "Short-term access for a study or exam session.",
+    features: ["3 days of VM access", "Personal USB key included", "Shipping included"],
+    cta: "Choose 3 days",
   },
   {
-    name: "Pro",
-    price: "79 €",
-    period: "/ mois",
-    description: "Sed do eiusmod tempor incididunt ut labore et dolore magna.",
+    name: "1 week",
+    price: "39 €",
+    period: "total",
+    description: "Seven days to prepare for and complete your exams with peace of mind.",
     features: [
-      "Tout Essentiel, plus :",
-      "Ut enim ad minim veniam",
-      "Quis nostrud exercitation",
-      "Ullamco laboris nisi",
-      "Aliquip ex ea commodo",
+      "7 days of VM access",
+      "Personal USB key included",
+      "Shipping included",
+      "Windows and LockDown Browser",
     ],
-    cta: "Choisir Pro",
+    cta: "Choose 1 week",
     featured: true,
   },
   {
-    name: "Entreprise",
-    price: "Sur devis",
-    description: "Duis aute irure dolor in reprehenderit in voluptate velit.",
+    name: "4 weeks",
+    price: "79 €",
+    period: "total",
+    description: "One month of access to cover your entire exam period.",
     features: [
-      "Tout Pro, plus :",
-      "Esse cillum dolore",
-      "Eu fugiat nulla pariatur",
-      "Excepteur sint occaecat",
+      "28 days of VM access",
+      "Personal USB key included",
+      "Shipping included",
+      "Windows and LockDown Browser",
     ],
-    cta: "Nous contacter",
+    cta: "Choose 4 weeks",
   },
 ];
 
@@ -54,11 +54,10 @@ export default function Pricing() {
     <section id="tarifs" className={`section ${styles.section}`}>
       <div className="container">
         <div className="section-head section-head--center">
-          <span className="eyebrow">Tarifs</span>
-          <h2 className="section-title">Lorem ipsum, sans surprise.</h2>
+          <span className="eyebrow">Pricing</span>
+          <h2 className="section-title">The time you need. Nothing more.</h2>
           <p className="section-lead">
-            Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe
-            eveniet.
+            Every plan includes your USB key, shipping, and cloud hosting for your Windows VM.
           </p>
         </div>
 
@@ -68,7 +67,7 @@ export default function Pricing() {
               key={plan.name}
               className={`${styles.plan} ${plan.featured ? styles.featured : ""}`}
             >
-              {plan.featured && <span className={styles.tag}>Le plus choisi</span>}
+              {plan.featured && <span className={styles.tag}>Most popular</span>}
               <h3 className={styles.name}>{plan.name}</h3>
               <p className={styles.description}>{plan.description}</p>
               <p className={styles.price}>
