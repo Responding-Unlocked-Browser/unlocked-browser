@@ -25,7 +25,7 @@ function PlanCard({ plan }: { plan: Plan }) {
           <span className="text-lg text-muted-foreground">/ {plan.unit}</span>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          With a school email. ${plan.price} / {plan.unit} without.
+          With a school email. Without one: ${plan.price} / {plan.unit}.
         </p>
       </div>
 
@@ -51,8 +51,12 @@ export default function PricingSection({ id }: PricingSectionProps) {
     <Section id={id}>
       <SectionHeading
         eyebrow="Pricing"
-        title="Pay by the day or the week."
-        description="Student prices, verified with your school email at checkout. The USB Key and shipping are included."
+        title={
+          <>
+            Cheaper than a Windows laptop. Also cheaper than <mark className="marker">retaking the class</mark>.
+          </>
+        }
+        description="Student pricing, verified with a school email at checkout. The USB Key and free shipping are included. One window, one Windows 10 PC. No subscription, no auto-renewal, no “Pro” tier for the Connect button."
       />
 
       <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
@@ -69,6 +73,9 @@ export default function PricingSection({ id }: PricingSectionProps) {
           </li>
         ))}
       </ul>
+      <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted-foreground">
+        Your days start when you pair the Key, not when you order it. Nothing ticks while it&apos;s in the mail.
+      </p>
     </Section>
   );
 }

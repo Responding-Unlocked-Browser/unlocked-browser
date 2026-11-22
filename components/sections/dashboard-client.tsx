@@ -45,14 +45,14 @@ type Purchase = { label: string; days: number } | null;
 type KeyStage = "ordered" | "shipped" | "delivered" | "paired";
 type AppName = (typeof apps)[number]["name"];
 
-const KEY_ID = "SVM-4F2A-91C7";
+const KEY_ID = "RUB-4F2A-91C7";
 const COMPUTER = "MacBook Air · this laptop";
 
 const PHASES = [
   { at: 0, label: "detecting your Key" },
   { at: 20, label: "checking passkey" },
   { at: 42, label: "verifying pairing" },
-  { at: 64, label: "booting Windows 11" },
+  { at: 64, label: "opening Windows 10" },
   { at: 100, label: "you're in" },
 ];
 
@@ -213,22 +213,22 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
       : STAGES[stageIndex].label;
 
   const keyDetail = locked
-    ? "Locked. This Key can't connect any more."
+    ? "Locked for good. Your remaining days move to a replacement."
     : paired
       ? `Paired to ${COMPUTER}`
       : stage === "delivered"
-        ? "It's arrived. Plug it in once to pair it with this laptop."
+        ? "It's here. Plug it in once to pair it with this laptop. That's the whole setup."
         : stage === "shipped"
-          ? `On its way. Arrives in ${shippingDays}.`
+          ? `On its way. Arrives in ${shippingDays}. Check the envelope, not the recycling.`
           : "Order received. We're loading your days onto a fresh Key.";
 
   const connectHint = locked
-    ? "This Key is locked. Order a replacement to reconnect."
+    ? "This Key is locked. Order a replacement. Your days come with it."
     : !paired
       ? "Your Key needs to arrive and pair with this laptop first."
       : !pluggedIn
-        ? "Plug your SuperVM Key into this laptop to connect."
-        : "Your Key is plugged in and ready.";
+        ? "Plug your Key into this laptop. Any USB port. It'll take it from there."
+        : "Your Key is plugged in. Hit Connect. That's the whole tutorial.";
 
   return (
     <div className="relative min-h-screen overflow-hidden">
@@ -247,8 +247,8 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
         <aside className="sticky top-3 h-fit shrink-0 sm:top-6" style={{ ["--gn-sidebar-inset" as string]: "48px" }}>
           <LiquidGlassExpandableSidebar
             groups={groups}
-            brand={site.name}
-            brandDetail="Your Key & cloud PC"
+            brand={site.shortName}
+            brandDetail="Your Key & your window"
             brandIcon={<LogoMark />}
             account={{ id: "settings", name: "You", detail: passLabel, initials: "YO", href: "#settings" }}
             activeId={activeId}
@@ -267,7 +267,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
             <div>
               <p className="text-sm text-white/55">Welcome back</p>
               <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                Your <span className="text-brand-yellow">Key</span>, your Windows PC
+                Your <span className="text-brand-yellow">Key</span>. Your PC. Your window.
               </h1>
             </div>
             <Link href="/pricing" className={ghostPill}>
@@ -282,14 +282,15 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
             >
               <Check className="mt-0.5 size-4 shrink-0 text-brand-yellow" />
               <p>
-                <strong className="text-white">Payment done: {purchase.days} days added.</strong> Your SuperVM Key
-                ships free and arrives in {shippingDays}. Plug it in once when it lands to pair it with this laptop.
+                <strong className="text-white">Payment done: {purchase.days} days added.</strong> Your Key ships
+                free and arrives in {shippingDays}. Plug it in once when it lands: a window opens on your desktop with
+                the PC inside. The clock starts at pairing, not at checkout.
               </p>
             </div>
           )}
 
           <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
-            {/* YOUR KEY — the centrepiece */}
+            {/* YOUR KEY: the centrepiece */}
             <Card id="key" className="lg:col-span-2">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -322,7 +323,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
                   }}
                 />
                 <div className={cn("relative w-full max-w-md transition-opacity", locked && "opacity-40")}>
-                  <SuperKey float={!locked} live={keyLive} keyId={KEY_ID} shadow={false} title={`SuperVM Key ${KEY_ID}`} />
+                  <SuperKey float={!locked} live={keyLive} keyId={KEY_ID} shadow={false} title={`Key ${KEY_ID}`} />
                 </div>
               </div>
 
@@ -440,7 +441,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
               </div>
               <p className="mt-2 text-xs text-white/50">{daysPct}% of your days left</p>
               <p className="mt-5 text-sm text-white/65">
-                Need more time? Add days or weeks from your account.
+                Need more time? Add days. The deadline won&apos;t add itself.
               </p>
               <div className="mt-auto pt-5">
                 <Link href="/pricing" className={cn(yellowPill, "w-full px-5 py-3 text-sm")}>
@@ -455,7 +456,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <Label>One-click connect</Label>
-                <h2 className="mt-1 text-xl font-semibold">{site.specs.os} · Cloud PC</h2>
+                <h2 className="mt-1 text-xl font-semibold">{site.specs.os} · In a window</h2>
                 <p className="mt-1 text-sm text-white/60">
                   {site.specs.cpu} · {site.specs.ram} · {site.specs.storage} · {site.specs.gpu}
                 </p>
@@ -536,7 +537,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
                         <div className="rounded-2xl bg-[#0A1633]/45 px-5 py-3 text-center text-white backdrop-blur-md">
                           <MonitorPlay className="mx-auto mb-1 size-6 text-brand-yellow" />
                           <p className="text-sm font-semibold">Windows is live</p>
-                          <p className="text-xs text-white/70">Streaming to {COMPUTER}</p>
+                          <p className="text-xs text-white/70">A window on this laptop</p>
                         </div>
                       )}
                     </div>
@@ -614,7 +615,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
 
             {/* files */}
             <Card id="files">
-              <Label>Cloud storage</Label>
+              <Label>Storage</Label>
               <p className="mt-2 text-2xl font-semibold">
                 61 GB <span className="text-base font-normal text-white/50">of {site.specs.storage}</span>
               </p>
@@ -645,7 +646,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
                 <a href={`mailto:${site.email}`} className="text-brand-sky underline-offset-4 hover:underline">
                   {site.email}
                 </a>
-                .
+                . We answer fast, usually before the next deadline.
               </p>
             </Card>
           </div>
