@@ -153,6 +153,7 @@ export const WaterCard = React.forwardRef<WaterCardHandle, WaterCardProps>(funct
   const shadowRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const props = React.useRef({ flipped, level, bubbles, success, live, T })
+  // eslint-disable-next-line react-hooks/refs -- latest-props ref read only inside rAF loop
   props.current = { flipped, level, bubbles, success, live, T }
   const [gl, setGl] = React.useState(true)
   const st = React.useRef({
@@ -335,7 +336,7 @@ export const WaterCard = React.forwardRef<WaterCardHandle, WaterCardProps>(funct
           </div>
           <div className="nc-ui">
             <div className="nc-top">
-              <span className="nc-logo"><span className="nc-cloud"><Cloud /></span>nimbus</span>
+              <span className="nc-logo"><span className="nc-cloud"><Cloud /></span>supervm</span>
               <span className="nc-cl"><Contactless /></span>
             </div>
             <span className="nc-chip"><Chip /></span>
@@ -350,7 +351,7 @@ export const WaterCard = React.forwardRef<WaterCardHandle, WaterCardProps>(funct
         <div className="nc-face nc-back" aria-hidden="true">
           <div className="nc-stripe" />
           <div className="nc-sigrow"><div className="nc-sig" /><div className="nc-cvc">{cvc}</div></div>
-          <p className="nc-fine">Nimbus UI demo card · not a real payment card</p>
+          <p className="nc-fine">SuperVM demo card · not a real payment card</p>
         </div>
       </div>
     </div>
@@ -430,9 +431,9 @@ export type LiquidCheckoutProps = {
 }
 
 const DEFAULT_CARDS: LiquidWalletCard[] = [
-  { id: "sky", label: "Nimbus Sky", theme: "sky", brand: "VISA", last4: "4242", holder: "Alex Rivera", expiry: "09/29" },
-  { id: "glass", label: "Nimbus Glass", theme: "glass", brand: "Mastercard", last4: "4444", holder: "Alex Rivera", expiry: "12/28" },
-  { id: "deep", label: "Nimbus Deep", theme: "deep", brand: "AMEX", last4: "0005", holder: "Alex Rivera", expiry: "01/30" },
+  { id: "sky", label: "SuperVM Sky", theme: "sky", brand: "VISA", last4: "4242", holder: "Alex Rivera", expiry: "09/29" },
+  { id: "glass", label: "SuperVM Glass", theme: "glass", brand: "Mastercard", last4: "4444", holder: "Alex Rivera", expiry: "12/28" },
+  { id: "deep", label: "SuperVM Deep", theme: "deep", brand: "AMEX", last4: "0005", holder: "Alex Rivera", expiry: "01/30" },
 ]
 
 /* ---------- card helpers ---------- */
@@ -572,8 +573,10 @@ function useWater(panelRef: React.RefObject<HTMLElement | null>, canvasRef: Reac
   })
   const [gl, setGl] = React.useState(true)
   const targetRef = React.useRef(getTarget)
+  // eslint-disable-next-line react-hooks/refs -- latest-props ref read only inside rAF loop
   targetRef.current = getTarget
   const darkRef = React.useRef(0)
+  // eslint-disable-next-line react-hooks/refs -- latest-props ref read only inside rAF loop
   darkRef.current = tone === "dark" ? 1 : 0
 
   const draw = React.useCallback(() => {
@@ -834,7 +837,7 @@ export function LiquidCheckout({
   amount = 42,
   currency = "EUR",
   locale = "en-US",
-  merchant = "Nimbus Store",
+  merchant = "SuperVM",
   onPay,
   cards = DEFAULT_CARDS,
   layout = "auto",

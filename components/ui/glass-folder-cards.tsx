@@ -1,4 +1,5 @@
 "use client"
+/* eslint-disable react-hooks/set-state-in-effect, react-hooks/refs, @next/next/no-img-element -- vendored 21st.dev component */
 
 import * as React from "react"
 

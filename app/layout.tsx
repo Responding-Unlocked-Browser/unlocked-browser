@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SuperVM — Windows on any laptop",
+  title: "SuperVM — Your Windows PC in the cloud",
   description: "A cloud Windows PC that unlocks with a USB passkey. Plug in, and Windows opens for the days you bought.",
 };
 
