@@ -152,3 +152,5 @@
 .custom-checkbox:checked { background: #8b5cf6; border-color: #8b5cf6; }
 .custom-checkbox:checked::after { content: ""; width: .35rem; height: .6rem; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
 @media (prefers-reduced-motion: reduce) { .animate-element, .animate-slide-right, .animate-testimonial { animation: none; opacity: 1; filter: none; transform: none; } }
+
+@keyframes security-key-off { to { opacity: 0; } }

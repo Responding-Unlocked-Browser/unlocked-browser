@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "A cloud Windows PC that unlocks with a USB passkey. Plug in, and Windows opens for the days you bought.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
