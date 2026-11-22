@@ -15,9 +15,9 @@ npm run dev                  # http://localhost:3000 (the API runs on Supabase; 
 
 ## Where things are
 
-- `app/(marketing)` home (TV-ad style), pricing, checkout
+- `app/(marketing)` home (four blocks: hero, apps, how it works, then FAQ and pricing), pricing, checkout
 - `app/(auth)` login / signup (Clerk)
 - `app/(app)/dashboard` account dashboard (signed-in only)
-- `components/sections/ad-story.tsx` the home page scenes
+- `components/sections/` one file per home block: `hero-section`, `apps-section`, `steps-section`, `faq-section`, `pricing-preview-section`
 - `lib/site.ts` copy, apps, FAQ, prices shown on the site (the backend decides the real charge)
 - `docs/brand.md` colours, type and copy rules
