@@ -2,16 +2,16 @@ import styles from "./Steps.module.css";
 
 const STEPS = [
   {
-    title: "Choose your access period",
-    text: "Order access for a few days or several weeks. We prepare your personal USB key and ship it to your address.",
+    title: "Pick your dates. We do the shipping.",
+    text: "Choose a few days or a few weeks. We send your personal USB key to your door, so you can get back to pretending you are reorganizing your notes.",
   },
   {
-    title: "Plug in and unlock",
-    text: "Insert your key into your computer and enter your password. On first use, it links to that device only.",
+    title: "Plug it in. Remember your password.",
+    text: "Insert the key and unlock it. The first computer you use becomes its one and only. Choose wisely; this key takes commitment seriously.",
   },
   {
-    title: "Launch your Windows VM",
-    text: "Connect to your cloud workspace in one click. Open Windows and your compatible applications, including LockDown Browser, and get to work.",
+    title: "Click once. Hello, Windows.",
+    text: "Your Windows desktop appears on your computer. Open your compatible apps, settle in, and act like this was your plan all along.",
   },
 ];
 
@@ -21,9 +21,10 @@ export default function Steps() {
       <div className="container">
         <div className="section-head section-head--center">
           <span className="eyebrow">How it works</span>
-          <h2 className="section-title">From your order to Windows in three steps.</h2>
+          <h2 className="section-title">Three steps. Zero mysterious settings menus.</h2>
           <p className="section-lead">
-            Your access arrives by mail. We handle the technology, so you get a simple experience.
+            You do not need to know what a virtual machine is. Honestly, you do not even need to
+            say the words. Plug in, click, Windows.
           </p>
         </div>
 
@@ -41,7 +42,7 @@ export default function Steps() {
 
         <div className={styles.cta}>
           <a href="#tarifs" className="btn btn-blue btn-lg">
-            View pricing
+            Show me the plans
           </a>
         </div>
       </div>

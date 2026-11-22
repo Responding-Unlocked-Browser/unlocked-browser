@@ -9,9 +9,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Responding Unlocked Browser — Your Windows PC in the cloud",
+  title: "Responding Unlocked Browser — A USB key to your Windows desktop",
   description:
-    "A cloud-hosted Windows VM compatible with LockDown Browser. One unique USB key, one computer, one-click access.",
+    "Plug in your personal USB key and open a Windows desktop on your computer. No new laptop, no complicated setup, just one click.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

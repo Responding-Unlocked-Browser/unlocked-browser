@@ -4,33 +4,33 @@ import styles from "./Features.module.css";
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: "LockDown Browser compatible",
-    text: "Your Windows VM runs LockDown Browser in a ready-to-use cloud environment for your study sessions.",
+    title: "Windows, minus the new computer",
+    text: "Use a Windows desktop on your current computer. Your laptop stays exactly where it is; it just gets a much more interesting screen.",
   },
   {
     icon: Gauge,
-    title: "One-click connection",
-    text: "No endless setup: your key identifies you and the platform launches your Windows workspace.",
+    title: "From plugged in to logged in",
+    text: "One password and one click stand between you and your desktop. Less time setting up, more time wondering where your highlighters went.",
   },
   {
     icon: Globe,
-    title: "A key that cannot be shared",
-    text: "Your USB key is linked to a single computer. Its unique ID and encryption prevent another person from reusing it.",
+    title: "Your key is not a friendship bracelet",
+    text: "It belongs to you and works with one computer. Nobody can pass it around the study group or copy it for later.",
   },
   {
     icon: SlidersHorizontal,
-    title: "Protected by your password",
-    text: "Your password unlocks your encrypted access. The key alone is not enough to open your session.",
+    title: "A password still matters",
+    text: "Finding your USB key does not give someone your password or open your desktop. Some good news for the bottom of your backpack.",
   },
   {
     icon: Layers,
-    title: "A real Windows environment",
-    text: "Work in Windows from your computer, with your compatible applications and familiar workflow.",
+    title: "All the familiar Windows stuff",
+    text: "Your compatible apps, your Windows desktop, your usual way of working. No need to relearn where everything lives.",
   },
   {
     icon: Headset,
-    title: "A plan that fits your schedule",
-    text: "Choose a few days or several weeks around your academic calendar, with no required subscription.",
+    title: "Pay for the days you need",
+    text: "A deadline this week? A busy month ahead? Pick your access period. No year-long commitment for one very chaotic week.",
   },
 ];
 
@@ -39,11 +39,11 @@ export default function Features() {
     <section id="fonctionnalites" className={`section ${styles.section}`}>
       <div className="container">
         <div className="section-head section-head--center">
-          <span className="eyebrow">Features</span>
-          <h2 className="section-title">Everything you need to work your way.</h2>
+          <span className="eyebrow">Why students plug in</span>
+          <h2 className="section-title">Less computer drama. More actual work.</h2>
           <p className="section-lead">
-            Cloud infrastructure and a personal key come together in a simple experience designed
-            for students.
+            We handle the complicated bits behind the screen. You get the part you actually care
+            about: a Windows desktop that is ready when you are.
           </p>
         </div>
 

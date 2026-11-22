@@ -3,24 +3,24 @@ import styles from "./Solution.module.css";
 
 const POINTS = [
   {
-    title: "A full Windows desktop, hosted in the cloud",
-    text: "Access a familiar Windows environment from your computer and use the compatible software you need.",
+    title: "Windows without the new laptop",
+    text: "Your computer shows a Windows desktop that runs online. Open your compatible apps and get on with your work.",
   },
   {
-    title: "One unique key, linked to a single computer",
-    text: "Each key has a unique ID and locks to your device on first use. It cannot be copied or used on another computer.",
+    title: "A key with commitment issues",
+    text: "It pairs with one computer and stays there. No sharing with your roommate, your group chat, or that person who only texts before finals.",
   },
   {
-    title: "Simple access, no setup required",
-    text: "Plug in your key, enter your password, and launch your VM in one click. Our backend handles the rest.",
+    title: "No IT support hotline required",
+    text: "Plug in the key, enter your password, click connect. That is the whole tutorial. You can close the 47 setup tabs now.",
   },
 ];
 
 const STATS = [
-  { value: "1 click", label: "To launch your VM" },
-  { value: "1 key", label: "Linked to one computer" },
-  { value: "100%", label: "Hosted in the cloud" },
-  { value: "24/7", label: "Access throughout your plan" },
+  { value: "1 key", label: "Your ticket to Windows" },
+  { value: "1 click", label: "To open your desktop" },
+  { value: "0 installs", label: "On your computer" },
+  { value: "24/7", label: "For your chosen access period" },
 ];
 
 export default function Solution() {
@@ -28,12 +28,12 @@ export default function Solution() {
     <section id="solution" className="section">
       <div className={`container ${styles.grid}`}>
         <div>
-          <span className="eyebrow">The solution</span>
-          <h2 className="section-title">Your computer opens the door. The cloud does the rest.</h2>
+          <span className="eyebrow">The surprisingly simple part</span>
+          <h2 className="section-title">A tiny USB key. A whole Windows computer.</h2>
           <p className="section-lead">
-            Responding Unlocked Browser gives you access to a Windows virtual machine in the
-            cloud. Compatible with LockDown Browser, it supports your studies without a complex
-            installation on your computer.
+            Here is the idea: your Windows desktop runs on our computers, not yours. You see it
+            and control it on your screen. It is like a very long cable to a Windows PC, except
+            there is no cable, and it works from your desk.
           </p>
 
           <ul className={styles.points}>
@@ -50,7 +50,7 @@ export default function Solution() {
         </div>
 
         <div className={styles.panel}>
-          <p className={styles.panelLabel}>Your workspace, made simple</p>
+          <p className={styles.panelLabel}>Small key. Big desktop energy.</p>
           <dl className={styles.stats}>
             {STATS.map((stat) => (
               <div key={stat.label} className={styles.stat}>
@@ -60,8 +60,8 @@ export default function Solution() {
             ))}
           </dl>
           <p className={styles.panelNote}>
-            An encrypted, password-protected key. A VM assigned to your account for your chosen
-            period. You stay in control of your access.
+            No toolbox. No spare laptop. No begging your housemate for their computer. Your
+            password-protected key opens your Windows desktop on your paired computer.
           </p>
         </div>
       </div>

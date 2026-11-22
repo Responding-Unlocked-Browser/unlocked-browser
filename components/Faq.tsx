@@ -3,29 +3,34 @@ import styles from "./Faq.module.css";
 
 const QUESTIONS = [
   {
-    question: "What is Responding Unlocked Browser?",
+    question: "Wait, where is the Windows computer?",
     answer:
-      "It provides access to a cloud-hosted Windows virtual machine compatible with LockDown Browser. Connect from your computer with a personal USB key and use your Windows environment remotely.",
+      "It runs on our computers, and you control it from your screen. Your computer shows the Windows desktop while the heavy lifting happens elsewhere. Think of it as borrowing a Windows PC over the internet, with your own private access.",
   },
   {
-    question: "How does the USB key work?",
+    question: "What actually arrives in the mail?",
     answer:
-      "Each key contains a unique ID and encrypted, password-protected access. On first use, it links to your computer. It cannot then be used on another device or transferred to another person.",
+      "A personal USB key. Plug it into your computer, enter your password, and click to open your Windows desktop. The key is included in every plan; there is no extra hardware to buy.",
   },
   {
-    question: "What does my order include?",
+    question: "Can my roommate borrow my key?",
     answer:
-      "Your USB key, shipping, and access to your Windows VM for your chosen period. The displayed price covers the hardware, delivery, and cloud hosting, with no monthly subscription.",
+      "No. Your key pairs with the first computer you activate and stays linked to it. It cannot be passed around, copied, or used by someone else on their computer. Your key has boundaries.",
   },
   {
-    question: "When does my access period start?",
+    question: "When does my time start ticking?",
     answer:
-      "Your access period starts when you activate your key for the first time, not on your order date. You can order ahead and activate your access whenever you need it.",
+      "When you activate your key for the first time, not when you place the order. Order ahead, wait for delivery, and start your access when you are ready to use it.",
   },
   {
-    question: "Can I use the key on another computer?",
+    question: "Is this a monthly subscription?",
     answer:
-      "No. The key is designed to remain linked to the first computer where you activate it. This pairing protects your access and prevents the key from being shared or duplicated.",
+      "No. You choose 3 days, 7 days, or 28 days and pay once. Your USB key, delivery, and online Windows access for that period are included. No surprise renewal while you are busy doing literally anything else.",
+  },
+  {
+    question: "Can I use this for a supervised exam?",
+    answer:
+      "Only if your school or exam provider explicitly allows remote desktop software. Rules vary, so check with them before you connect. This product is not a way around exam supervision or academic rules.",
   },
 ];
 
@@ -34,13 +39,14 @@ export default function Faq() {
     <section id="faq" className="section">
       <div className={`container ${styles.grid}`}>
         <div className={styles.head}>
-          <span className="eyebrow">FAQ</span>
-          <h2 className="section-title">Before you plug in your key.</h2>
+          <span className="eyebrow">Questions, answered like a human</span>
+          <h2 className="section-title">The stuff you were about to ask.</h2>
           <p className="section-lead">
-            Shipping, security, activation: answers to the questions on your mind.
+            No technical dictionary required. Here is what the key does, what arrives, and what
+            happens next.
           </p>
           <a href="#contact" className="btn btn-outline btn-lg">
-            Ask a question
+            I have another question
           </a>
         </div>
 

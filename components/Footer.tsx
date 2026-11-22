@@ -16,7 +16,7 @@ export default function Footer() {
               <strong>{BRAND.short}</strong> Browser
             </span>
           </a>
-          <p>A Windows VM in the cloud. A personal key. One-click access.</p>
+          <p>A little USB key. A whole Windows desktop. Zero computer shopping.</p>
         </div>
 
         <nav aria-label="Footer navigation">

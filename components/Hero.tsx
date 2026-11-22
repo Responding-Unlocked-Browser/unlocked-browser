@@ -3,7 +3,7 @@ import { ArrowRight, Check, LockOpen, ShieldCheck } from "lucide-react";
 import logo from "@/public/logo.png";
 import styles from "./Hero.module.css";
 
-const HIGHLIGHTS = ["LockDown Browser compatible", "Personal USB key", "Cloud-hosted Windows"];
+const HIGHLIGHTS = ["One little USB key", "One big Windows desktop", "No computer science degree required"];
 
 export default function Hero() {
   return (
@@ -14,17 +14,17 @@ export default function Hero() {
         <div className={styles.copy}>
           <p className={styles.badge}>
             <span className={styles.badgeDot} />
-            Your Windows workspace, wherever you are
+            Your laptop is about to do something clever
           </p>
 
           <h1 className={styles.title}>
-            A Windows PC in the cloud. <span>Your key.</span> One click.
+            Turn your computer into <span>a Windows PC.</span> Just add the key.
           </h1>
 
           <p className={styles.lead}>
-            Plug in your USB key, unlock it with your password, and access your Windows VM from
-            your computer. A cloud environment compatible with LockDown Browser, ready for your
-            studies.
+            Your USB key opens a Windows desktop that runs online. Plug it in, enter your password,
+            and there it is: Windows, ready for your apps, coursework, and suspiciously long study
+            sessions.
           </p>
 
           <div className={styles.actions}>
@@ -33,7 +33,7 @@ export default function Hero() {
               <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href="#solution" className="btn btn-outline-light btn-lg">
-              Explore the solution
+              Wait, how does that work?
             </a>
           </div>
 
@@ -92,8 +92,8 @@ export default function Hero() {
               <ShieldCheck size={20} />
             </span>
             <span>
-              <strong>Secure connection</strong>
-              <small>Your key. Your computer.</small>
+              <strong>Your key. Your Windows.</strong>
+              <small>Your roommate cannot borrow it.</small>
             </span>
           </div>
         </div>
