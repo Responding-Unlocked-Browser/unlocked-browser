@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { UserButton, useAuth } from "@clerk/nextjs";
 import { LogoMark } from "@/components/site/logo";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { isSignedIn } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -78,12 +80,24 @@ export default function SiteHeader() {
           </ul>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/login"
-              className="hidden h-10 items-center rounded-full px-4 text-[15px] font-medium text-foreground/80 transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:inline-flex"
-            >
-              Log in
-            </Link>
+            {isSignedIn ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  className="hidden h-10 items-center rounded-full px-4 text-[15px] font-medium text-foreground/80 transition-colors hover:text-brand-blue sm:inline-flex"
+                >
+                  Dashboard
+                </Link>
+                <UserButton />
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden h-10 items-center rounded-full px-4 text-[15px] font-medium text-foreground/80 transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:inline-flex"
+              >
+                Log in
+              </Link>
+            )}
             <Link
               href={CTA.href}
               className="group hidden h-10 items-center gap-2 rounded-full bg-brand-yellow px-5 text-[15px] font-semibold text-brand-navy shadow-[0_8px_24px_-12px_rgb(242_183_5/0.8)] transition-colors hover:bg-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring min-[400px]:inline-flex lg:h-11"
@@ -110,7 +124,7 @@ export default function SiteHeader() {
           className="mx-auto max-w-360 px-5 pb-6 sm:px-8 lg:hidden"
         >
           <ul className="flex flex-col border-t border-border pt-2">
-            {[...site.nav, { label: "Log in", href: "/login" }].map(({ label, href }) => (
+            {[...site.nav, isSignedIn ? { label: "Dashboard", href: "/dashboard" } : { label: "Log in", href: "/login" }].map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}
