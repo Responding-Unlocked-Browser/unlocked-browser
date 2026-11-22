@@ -20,7 +20,7 @@ export const site = {
   tagline: "Windows on any laptop.",
   description:
     "A Windows PC in the cloud, unlocked by a USB Key. Plug the Key into your laptop, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe.",
-  email: "hello@supervm.com",
+  email: "hello@respondingunlockedbrowser.com",
   nav: [
     { label: "How it works", href: "/#how-it-works" },
     { label: "Apps", href: "/#apps" },

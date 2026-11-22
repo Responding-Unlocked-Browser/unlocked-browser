@@ -26,6 +26,8 @@ const columns = [
     links: [
       { label: site.email, href: `mailto:${site.email}` },
       { label: "Lost your Key?", href: "/dashboard#key" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
     ],
   },
 ];
