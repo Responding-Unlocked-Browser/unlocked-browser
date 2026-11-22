@@ -5,6 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-ice: var(--brand-ice);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-butter: var(--brand-butter);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -48,73 +55,85 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ============ SuperVM brand: BLUE + YELLOW only ============
+   navy #0A1633 · blue #1F4FE0 · sky #6C95FF · ice #EAF0FF
+   yellow #FFD43B · amber #F2B705 · butter #FFF5CC
+   See docs/brand.md before adding any color. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --brand-navy: #0A1633;
+  --brand-blue: #1F4FE0;
+  --brand-sky: #6C95FF;
+  --brand-ice: #EAF0FF;
+  --brand-yellow: #FFD43B;
+  --brand-amber: #F2B705;
+  --brand-butter: #FFF5CC;
+
+  --background: #F6F8FF;
+  --foreground: #0A1633;
+  --card: #FFFFFF;
+  --card-foreground: #0A1633;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A1633;
+  --primary: #1F4FE0;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAF0FF;
+  --secondary-foreground: #0A1633;
+  --muted: #EEF2FD;
+  --muted-foreground: #53618A;
+  --accent: #FFD43B;
+  --accent-foreground: #0A1633;
+  --destructive: #E5484D;
+  --border: #DCE4FA;
+  --input: #DCE4FA;
+  --ring: #1F4FE0;
+  --chart-1: #1F4FE0;
+  --chart-2: #FFD43B;
+  --chart-3: #6C95FF;
+  --chart-4: #F2B705;
+  --chart-5: #0A1633;
+  --radius: 0.875rem;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0A1633;
+  --sidebar-primary: #1F4FE0;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAF0FF;
+  --sidebar-accent-foreground: #0A1633;
+  --sidebar-border: #DCE4FA;
+  --sidebar-ring: #1F4FE0;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #060E22;
+  --foreground: #EEF2FF;
+  --card: #0D1A3A;
+  --card-foreground: #EEF2FF;
+  --popover: #0D1A3A;
+  --popover-foreground: #EEF2FF;
+  --primary: #6C95FF;
+  --primary-foreground: #060E22;
+  --secondary: #132652;
+  --secondary-foreground: #EEF2FF;
+  --muted: #10203F;
+  --muted-foreground: #9AA8CC;
+  --accent: #FFD43B;
+  --accent-foreground: #0A1633;
+  --destructive: #FF6B6F;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #6C95FF;
+  --chart-1: #6C95FF;
+  --chart-2: #FFD43B;
+  --chart-3: #1F4FE0;
+  --chart-4: #F2B705;
+  --chart-5: #EAF0FF;
+  --sidebar: #0D1A3A;
+  --sidebar-foreground: #EEF2FF;
+  --sidebar-primary: #6C95FF;
+  --sidebar-primary-foreground: #060E22;
+  --sidebar-accent: #132652;
+  --sidebar-accent-foreground: #EEF2FF;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #6C95FF;
 }
 
 @layer base {
@@ -149,8 +168,17 @@
 .animate-delay-700 { animation-delay: .7s } .animate-delay-800 { animation-delay: .8s } .animate-delay-900 { animation-delay: .9s }
 .animate-delay-1000 { animation-delay: 1s } .animate-delay-1200 { animation-delay: 1.2s } .animate-delay-1400 { animation-delay: 1.4s }
 .custom-checkbox { appearance: none; width: 1.1rem; height: 1.1rem; border: 1.5px solid var(--border); border-radius: .3rem; display: inline-grid; place-content: center; cursor: pointer; }
-.custom-checkbox:checked { background: #8b5cf6; border-color: #8b5cf6; }
+.custom-checkbox:checked { background: var(--brand-blue); border-color: var(--brand-blue); }
 .custom-checkbox:checked::after { content: ""; width: .35rem; height: .6rem; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
 @media (prefers-reduced-motion: reduce) { .animate-element, .animate-slide-right, .animate-testimonial { animation: none; opacity: 1; filter: none; transform: none; } }
 
 @keyframes security-key-off { to { opacity: 0; } }
+
+/* ---- Brand helpers ---- */
+/* Yellow marker highlight behind a word: <mark className="marker">key</mark> */
+.marker { background: linear-gradient(transparent 58%, var(--brand-yellow) 58%, var(--brand-yellow) 92%, transparent 92%); color: inherit; padding: 0 .08em; border-radius: .1em; }
+@keyframes key-float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(-4deg); } }
+@keyframes key-led { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.key-float { animation: key-float 6s ease-in-out infinite; }
+.key-led { animation: key-led 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .key-float, .key-led { animation: none; } }
