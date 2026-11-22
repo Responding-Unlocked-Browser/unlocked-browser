@@ -16,50 +16,59 @@
 
 export const site = {
   name: "SuperVM",
-  tagline: "Your laptop, unlocked.",
+  tagline: "Windows on any laptop.",
   description:
-    "SuperVM is a full Windows PC in the cloud that lives behind a tiny USB key. Plug the SuperVM Key into your laptop and run Canvas, LockDown Browser, Minecraft, the Adobe suite and every app your classes need — in one click.",
+    "A Windows PC in the cloud, unlocked by a USB Key. Plug the Key into your laptop, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe.",
   email: "hello@supervm.com",
   nav: [
     { label: "How it works", href: "/#how-it-works" },
     { label: "Apps", href: "/#apps" },
-    { label: "Membership", href: "/pricing" },
-    { label: "Features", href: "/features" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Join SuperVM", body: "Pick a membership — a month, a semester or a year. The Key is included free." },
-    { step: 2, title: "Your Key ships", body: "A SuperVM Key arrives in 2–4 days. It has its own ID and an encrypted passkey." },
-    { step: 3, title: "Plug in once", body: "It pairs to your laptop and your password. Nobody else can copy it or use it." },
-    { step: 4, title: "One click, every app", body: "Hit Connect. Windows opens on your screen with your apps ready to go." },
+    { step: 1, title: "Pick a membership", body: "Month, semester or school year. The USB Key is included." },
+    { step: 2, title: "Get your Key in the mail", body: "It ships free and arrives in 2–4 days." },
+    { step: 3, title: "Plug in and click Connect", body: "Windows opens on your laptop. Your apps are ready to use." },
   ],
   keyFacts: [
-    "Unique Key ID, hashed passkey",
-    "Encrypted with your own password",
-    "Pairs to one laptop — can't be cloned",
-    "Lost it? Lock it from your dashboard",
+    "Each Key has its own ID",
+    "Protected by your password",
+    "Works only with your laptop",
+    "Lost it? Lock it from your account",
   ],
   specs: { cpu: "8 vCPU", ram: "16 GB RAM", storage: "256 GB NVMe", gpu: "GPU-accelerated", os: "Windows 11 Pro" },
 } as const;
 
-/** The apps students run through SuperVM. `kind` drives copy, not colour. */
+/** Short answers, shown on the home page and pricing page. */
+export const faq = [
+  { q: "What am I buying?", a: "A membership to a Windows PC that runs in the cloud, plus a USB Key that unlocks it. The Key is included with every membership." },
+  { q: "Which laptops work?", a: "Any laptop with a USB port and internet: Mac, Chromebook, Linux or Windows. The Key pairs to the first laptop you plug it into." },
+  { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Canvas, LockDown Browser, Minecraft, Photoshop, Premiere Pro, Office, SolidWorks and MATLAB. Always follow your school's rules for exams." },
+  { q: "Can someone else use my Key?", a: "No. It works only with your laptop and your password. If you lose it, lock it from your account and order a replacement." },
+  { q: "What happens when my membership ends?", a: "Your Key stops connecting until you renew." },
+  { q: "How fast does the Key ship?", a: "Free shipping, 2–4 days." },
+] as const;
+
+/** The apps students run through SuperVM. */
 export const apps = [
-  { name: "Canvas", kind: "Coursework", blurb: "Submit, quiz and check grades in a full desktop browser." },
-  { name: "LockDown Browser", kind: "Coursework", blurb: "Windows-only exam software, on the laptop you already have." },
-  { name: "Minecraft", kind: "Play", blurb: "Java Edition, mods and servers — even on a Chromebook." },
-  { name: "Photoshop", kind: "Adobe", blurb: "The full Adobe suite, GPU-accelerated." },
-  { name: "Premiere Pro", kind: "Adobe", blurb: "Edit 4K projects without melting your laptop." },
-  { name: "Illustrator", kind: "Adobe", blurb: "Vector work for design class and portfolios." },
-  { name: "Microsoft Office", kind: "Coursework", blurb: "Excel macros, Access and everything Windows-only." },
-  { name: "SolidWorks", kind: "Engineering", blurb: "Windows-only CAD for engineering courses." },
-  { name: "MATLAB", kind: "Engineering", blurb: "Heavy maths and toolboxes, cloud-powered." },
+  { name: "Canvas", kind: "School", blurb: "Classes, assignments and grades." },
+  { name: "LockDown Browser", kind: "School", blurb: "The Windows exam app your school uses." },
+  { name: "Minecraft", kind: "Games", blurb: "Java Edition and mods, even on a Chromebook." },
+  { name: "Photoshop", kind: "Adobe", blurb: "Edit photos and designs." },
+  { name: "Premiere Pro", kind: "Adobe", blurb: "Edit video." },
+  { name: "Illustrator", kind: "Adobe", blurb: "Logos, posters and vector art." },
+  { name: "Microsoft Office", kind: "School", blurb: "Word, Excel and PowerPoint for Windows." },
+  { name: "SolidWorks", kind: "Engineering", blurb: "3D design for engineering classes." },
+  { name: "MATLAB", kind: "Engineering", blurb: "Math and data for STEM classes." },
 ] as const;
 
 /** Whoop-style: everything included with membership. */
 export const membershipPerks = [
   "SuperVM Key included — free",
   "Windows 11 Pro cloud PC",
-  "Every app you install, kept between sessions",
-  "Free replacement Key if yours breaks",
+  "Your apps and files stay saved",
+  "Free replacement if your Key breaks",
   "Cancel any time",
 ] as const;
 
