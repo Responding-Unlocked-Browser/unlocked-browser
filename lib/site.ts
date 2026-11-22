@@ -1,22 +1,22 @@
 // Shared product facts. Every page/section reads from here — do not hardcode prices elsewhere.
 //
 // PRODUCT MODEL (source of truth):
-// - SuperVM is a Windows VM hosted in the cloud.
-// - Access is via a SuperVM Key: a USB flash drive holding a hashed, password-encrypted passkey with a unique ID.
+// - Responding Unlocked Browser is a Windows VM hosted in the cloud.
+// - Access is via a Unlocked Key: a USB flash drive holding a hashed, password-encrypted passkey with a unique ID.
 // - The key is one-time pairing: the first computer it's plugged into becomes its only computer. It can't be
 //   copied, cloned, or used by anyone else (password is personal).
 // - Once plugged in, a frictionless app connects to the Windows VM in ONE CLICK.
 // - Buying: choose how many days or weeks → the key ships to you → plug in → one click into Windows.
 //   Every purchase ships a new key loaded with that many days. The backend manages everything else.
 // AUDIENCE: students. The pitch: your laptop (Chromebook, MacBook, cheap school laptop) runs every app
-// your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the SuperVM Key.
+// your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the Unlocked Key.
 // BUSINESS MODEL (Whoop-style): you buy days or weeks of access; the Key ships free with it. The Key is the hero object.
 // PRICES (set by the user 2026-11-21): $100 a day, $200 a week. Verified students get 50% off everything ($50 a day / $100 a week).
 // LockDown Browser: user wants it listed for marketing. Keep wording neutral (compatibility only) — never imply
 // evading or bypassing exam proctoring.
 
 export const site = {
-  name: "SuperVM",
+  name: "Responding Unlocked Browser",
   tagline: "Windows on any laptop.",
   description:
     "A Windows PC in the cloud, unlocked by a USB Key. Plug the Key into your laptop, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe.",
@@ -52,7 +52,7 @@ export const faq = [
   { q: "How fast does the Key ship?", a: "Free shipping, 2–4 days." },
 ] as const;
 
-/** The apps students run through SuperVM. */
+/** The apps students run through Responding Unlocked Browser. */
 export const apps = [
   { name: "Canvas", kind: "School", blurb: "Classes, assignments and grades." },
   { name: "LockDown Browser", kind: "School", blurb: "The Windows exam app your school uses." },
@@ -67,7 +67,7 @@ export const apps = [
 
 /** Included with every plan. */
 export const membershipPerks = [
-  "SuperVM Key included",
+  "Unlocked Key included",
   "Free shipping",
   "Windows 11 Pro cloud PC",
   "Your apps and files stay saved",

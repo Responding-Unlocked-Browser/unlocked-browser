@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 
 /**
  * Liquid Glass Expandable Sidebar. MIT. Troy Lorents / Automate Flows.
- * A glass sidebar that expands from an icon rail into searchable, grouped navigation. The link list scrolls between the header and account so both remain reachable in short frames. Supports nested links and reduced motion. One fixed theme (SuperVM palette).
+ * A glass sidebar that expands from an icon rail into searchable, grouped navigation. The link list scrolls between the header and account so both remain reachable in short frames. Supports nested links and reduced motion. One fixed theme (Responding Unlocked Browser palette).
  * Set activeId from your current route. Links work without a client router.
  * Uses the host's semantic colours; override the --gn-* CSS vars via `style`, plus glass and accent, to tune the material.
  * CSS glass remains available when SVG backdrop displacement is unavailable.

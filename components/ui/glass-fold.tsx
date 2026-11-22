@@ -123,7 +123,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 }
 
 export function GlassFold({
-  // SuperVM palette: brand blue panes on navy, sky-lit edges
+  // Responding Unlocked Browser palette: brand blue panes on navy, sky-lit edges
   color1 = "#1F4FE0",
   color2 = "#0A1633",
   color3 = "#6C95FF",

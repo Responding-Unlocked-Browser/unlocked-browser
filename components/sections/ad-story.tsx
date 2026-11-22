@@ -18,7 +18,7 @@ export function AdHero() {
           Windows on <span className="text-brand-yellow">any laptop.</span>
         </>
       }
-      body="Plug in the SuperVM Key, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe on your Mac or Chromebook."
+      body="Plug in the Unlocked Key, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe on your Mac or Chromebook."
       className="min-h-[92svh]"
     >
       <div className="mt-3 flex flex-wrap items-center gap-3">

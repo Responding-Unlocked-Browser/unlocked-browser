@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 // Plain footer (pattern: 21st.dev meschacirung/footer-2): brand, three link columns, legal line.
 const columns = [
   {
-    title: "SuperVM",
+    title: "Responding Unlocked Browser",
     links: [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Apps", href: "/#apps" },

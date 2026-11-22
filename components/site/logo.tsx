@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 import { GLOBE_LAND_PATH } from "./globe-land";
 
 /**
- * SuperVM mark: a realistic globe (deep-blue oceans, golden land, lit from the
+ * Responding Unlocked Browser mark: a realistic globe (deep-blue oceans, golden land, lit from the
  * top-left) with an open, polished-gold padlock resting on it.
  */
-export function LogoMark({ className, title = "SuperVM" }: { className?: string; title?: string }) {
+export function LogoMark({ className, title = "Responding Unlocked Browser" }: { className?: string; title?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const u = (n: string) => `url(#${id}-${n})`;
   return (
@@ -105,7 +105,7 @@ export function LogoMark({ className, title = "SuperVM" }: { className?: string;
 }
 
 /** Flat single-colour version (currentColor) for engraving, tiny sizes and monochrome contexts. */
-export function LogoGlyph({ className, title = "SuperVM" }: { className?: string; title?: string }) {
+export function LogoGlyph({ className, title = "Responding Unlocked Browser" }: { className?: string; title?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" role="img" aria-label={title} className={cn("size-8", className)}>
       <g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -124,7 +124,7 @@ export function Logo({ className, markClassName }: { className?: string; markCla
   return (
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", className)}>
       <LogoMark className={markClassName} />
-      <span>SuperVM</span>
+      <span>Responding Unlocked Browser</span>
     </span>
   );
 }

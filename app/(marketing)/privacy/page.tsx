@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy — SuperVM" };
+export const metadata: Metadata = { title: "Privacy — Responding Unlocked Browser" };
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" updated="November 21, 2026">
-      <p>This page explains what SuperVM collects, why, and who helps us run the service.</p>
+      <p>This page explains what Responding Unlocked Browser collects, why, and who helps us run the service.</p>
       <h2>What we collect</h2>
       <ul>
         <li>Your account: name and email, and the Google or Microsoft account you sign in with.</li>
