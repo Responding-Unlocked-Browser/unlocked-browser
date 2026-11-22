@@ -10,7 +10,8 @@
 //   Every purchase ships a new key loaded with that many days. The backend manages everything else.
 // AUDIENCE: students. The pitch: your laptop (Chromebook, MacBook, cheap school laptop) runs every app
 // your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the SuperVM Key.
-// BUSINESS MODEL (Whoop-style): you buy a membership; the Key ships free with it. The Key is the hero object.
+// BUSINESS MODEL (Whoop-style): you buy days or weeks of access; the Key ships free with it. The Key is the hero object.
+// PRICES (set by the user 2026-11-21): $50 a day, $200 a week. Verified students get 50% off ($25 / $100).
 // LockDown Browser: user wants it listed for marketing. Keep wording neutral (compatibility only) — never imply
 // evading or bypassing exam proctoring.
 
@@ -27,7 +28,7 @@ export const site = {
     { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Pick a membership", body: "Month, semester or school year. The USB Key is included." },
+    { step: 1, title: "Pick days or weeks", body: "$50 a day or $200 a week. Students get 50% off. The USB Key is included." },
     { step: 2, title: "Get your Key in the mail", body: "It ships free and arrives in 2–4 days." },
     { step: 3, title: "Plug in and click Connect", body: "Windows opens on your laptop. Your apps are ready to use." },
   ],
@@ -42,11 +43,12 @@ export const site = {
 
 /** Short answers, shown on the home page and pricing page. */
 export const faq = [
-  { q: "What am I buying?", a: "A membership to a Windows PC that runs in the cloud, plus a USB Key that unlocks it. The Key is included with every membership." },
+  { q: "What am I buying?", a: "Days or weeks on a Windows PC that runs in the cloud, plus a USB Key that unlocks it. The Key is included." },
+  { q: "How does the student discount work?", a: "Verify with your school email at checkout and you pay 50% less: $25 a day or $100 a week." },
   { q: "Which laptops work?", a: "Any laptop with a USB port and internet: Mac, Chromebook, Linux or Windows. The Key pairs to the first laptop you plug it into." },
   { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Canvas, LockDown Browser, Minecraft, Photoshop, Premiere Pro, Office, SolidWorks and MATLAB. Always follow your school's rules for exams." },
   { q: "Can someone else use my Key?", a: "No. It works only with your laptop and your password. If you lose it, lock it from your account and order a replacement." },
-  { q: "What happens when my membership ends?", a: "Your Key stops connecting until you renew." },
+  { q: "What happens when my days run out?", a: "Your Key stops connecting until you add more days." },
   { q: "How fast does the Key ship?", a: "Free shipping, 2–4 days." },
 ] as const;
 
@@ -63,41 +65,43 @@ export const apps = [
   { name: "MATLAB", kind: "Engineering", blurb: "Math and data for STEM classes." },
 ] as const;
 
-/** Whoop-style: everything included with membership. */
+/** Included with every plan. */
 export const membershipPerks = [
-  "SuperVM Key included — free",
+  "SuperVM Key included",
+  "Free shipping",
   "Windows 11 Pro cloud PC",
   "Your apps and files stay saved",
   "Free replacement if your Key breaks",
-  "Cancel any time",
 ] as const;
 
 export const shippingDays = "2–4 days";
-export const pricePerExtraDay = 0.9; // USD, custom-length memberships
-export const minDays = 7;
-export const maxDays = 365;
+export const studentDiscount = 0.5; // 50% off for verified students
 
-export type Pass = {
-  id: "month" | "semester" | "year";
+export type Plan = {
+  id: "day" | "week";
   name: string;
-  days: number;
-  price: number; // USD, Key + shipping included
+  unit: "day" | "week";
+  days: number; // days per unit
+  price: number; // USD per unit, before student discount. Key + shipping included.
+  max: number; // most units you can buy at once
   blurb: string;
   popular?: boolean;
-  features: string[];
 };
 
-/** Memberships (named "passes" in code for history). Key ships free with each. */
-export const passes: Pass[] = [
-  { id: "month", name: "Month", days: 30, price: 24, blurb: "For a project, a deadline or finals week.",
-    features: ["30 days of Windows 11 Pro", "SuperVM Key included", "256 GB cloud storage", "One-click connect"] },
-  { id: "semester", name: "Semester", days: 120, price: 79, blurb: "A full term of every app you need.", popular: true,
-    features: ["120 days of Windows 11 Pro", "SuperVM Key included", "512 GB cloud storage", "Snapshots & backups"] },
-  { id: "year", name: "School Year", days: 365, price: 179, blurb: "Lowest price per day, all year.",
-    features: ["365 days of Windows 11 Pro", "SuperVM Key included", "1 TB cloud storage", "Priority support"] },
+export const plans: Plan[] = [
+  { id: "day", name: "Day", unit: "day", days: 1, price: 50, max: 30, blurb: "For one exam, one project or one late night." },
+  { id: "week", name: "Week", unit: "week", days: 7, price: 200, max: 16, blurb: "For finals week or a big project.", popular: true },
 ];
 
-export const getPass = (id?: string | null) => passes.find((p) => p.id === id) ?? passes[1];
-export const pricePerDay = (p: Pass) => (p.price / p.days).toFixed(2);
-/** Price for a custom number of days (checkout duration picker). */
-export const priceForDays = (days: number) => Math.round(Math.max(minDays, Math.min(maxDays, days)) * pricePerExtraDay + 5);
+export const getPlan = (id?: string | null) => plans.find((p) => p.id === id) ?? plans[1];
+export const studentPrice = (price: number) => Math.round(price * (1 - studentDiscount));
+export const clampQty = (plan: Plan, qty: number) => Math.max(1, Math.min(plan.max, Math.round(qty) || 1));
+/** Total for `qty` units of a plan, optionally with the student discount. */
+export const priceFor = (plan: Plan, qty: number, student = false) => {
+  const total = plan.price * clampQty(plan, qty);
+  return student ? studentPrice(total) : total;
+};
+export const planLabel = (plan: Plan, qty: number) => {
+  const n = clampQty(plan, qty);
+  return `${n} ${plan.unit}${n === 1 ? "" : "s"}`;
+};

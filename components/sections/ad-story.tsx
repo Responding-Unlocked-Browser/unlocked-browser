@@ -1,8 +1,8 @@
 import { AdScene, GhostButton, PrimaryButton, unsplash } from "@/components/brand/ad-scene";
 import { SuperKey } from "@/components/brand/super-key";
-import { passes, shippingDays } from "@/lib/site";
+import { plans, shippingDays, studentPrice } from "@/lib/site";
 
-const from = Math.min(...passes.map((p) => p.price));
+const [day, week] = plans;
 
 /** Scene 1 — what this is, in one sentence. */
 export function AdHero() {
@@ -22,9 +22,12 @@ export function AdHero() {
       className="min-h-[92svh]"
     >
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <PrimaryButton href="#pricing">Get your Key — from ${from}</PrimaryButton>
+        <PrimaryButton href="#pricing">Get your Key</PrimaryButton>
         <GhostButton href="#how-it-works">How it works</GhostButton>
       </div>
+      <p className="text-white/70">
+        ${day.price} a day. <span className="font-semibold text-brand-yellow">Students: ${studentPrice(day.price)}.</span>
+      </p>
     </AdScene>
   );
 }
@@ -38,12 +41,12 @@ export function AdSteps() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_50%,rgb(31_79_224/0.55),transparent_60%)]" />
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-yellow">Step 1</p>
+            <p className="text-sm font-semibold text-brand-yellow">Step 1</p>
             <h2 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
               Get the Key.
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-white/80 sm:text-xl">
-              It comes free with your membership and arrives in {shippingDays}. It only works with your laptop and your password.
+              It comes free when you buy days or weeks and arrives in {shippingDays}. It only works with your laptop and your password.
             </p>
           </div>
           <SuperKey float className="mx-auto max-w-xl drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />
@@ -51,17 +54,17 @@ export function AdSteps() {
       </section>
 
       <AdScene
-        image="photo-1541807084-5c52b6b3adef"
-        imageAlt="A laptop on a wooden desk"
+        image="photo-1515378791036-0648a3ef77b2"
+        imageAlt="A student typing on a laptop"
         kicker="Step 2"
         title="Plug it into your laptop."
         body="Mac, Chromebook, Linux or Windows. The first time, it pairs to your laptop."
       />
 
       <AdScene
-        image="photo-1513258496099-48168024aec0"
-        imageAlt="A student working on a laptop"
-        position="65% 30%"
+        image="photo-1603575448878-868a20723f5d"
+        imageAlt="A student working on a laptop in a campus café"
+        position="60% 35%"
         kicker="Step 3"
         title={
           <>
@@ -78,20 +81,20 @@ const APP_PANELS = [
   {
     title: "Canvas & LockDown Browser",
     body: "Classes, assignments and Windows exam software.",
-    image: "photo-1523240795612-9a054b0db644",
-    alt: "Students studying together",
+    image: "photo-1571260899304-425eee4c7efc",
+    alt: "Students in a college class",
   },
   {
     title: "Minecraft",
     body: "Java Edition and mods, even on a Chromebook.",
     image: "photo-1610041321420-a596dd14ebc9",
-    alt: "A gamer wearing a headset",
+    alt: "A student gaming with a headset",
   },
   {
     title: "Adobe",
     body: "Photoshop, Premiere Pro and Illustrator.",
-    image: "photo-1626785774625-ddcddc3445e9",
-    alt: "Adobe app icons on a keyboard",
+    image: "photo-1610484826967-09c5720778c7",
+    alt: "A student designing on a laptop",
   },
 ];
 
@@ -100,7 +103,7 @@ export function AdApps() {
   return (
     <section id="apps" className="scroll-mt-20 bg-brand-navy px-5 py-24 text-white sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-yellow">Works with</p>
+        <p className="text-sm font-semibold text-brand-yellow">Works with</p>
         <h2 className="mt-4 max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
           The apps your laptop can&apos;t run.
         </h2>
@@ -127,19 +130,43 @@ export function AdApps() {
 export function AdFinal() {
   return (
     <AdScene
-      image="photo-1531297484001-80022131f5a1"
-      imageAlt="A laptop glowing in the dark"
+      image="photo-1517486808906-6ca8b3f04846"
+      imageAlt="A group of smiling students"
+      position="50% 30%"
       align="center"
       title={
         <>
           Your laptop. <span className="text-brand-yellow">Now with Windows.</span>
         </>
       }
-      body={`Memberships from $${from}. The Key is included.`}
+      body={`$${day.price} a day or $${week.price} a week. Students pay half. The Key is included.`}
     >
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <PrimaryButton href="#pricing">Get your Key</PrimaryButton>
         <GhostButton href="/login">Log in</GhostButton>
+      </div>
+    </AdScene>
+  );
+}
+
+/** Student discount, its own ad. */
+export function AdStudents() {
+  return (
+    <AdScene
+      image="photo-1541339907198-e08756dedf3f"
+      imageAlt="Graduates throwing their caps in the air"
+      position="50% 40%"
+      align="center"
+      kicker="For students"
+      title={
+        <>
+          Students get <span className="text-brand-yellow">50% off.</span>
+        </>
+      }
+      body={`Verify with your school email at checkout. $${studentPrice(day.price)} a day or $${studentPrice(week.price)} a week.`}
+    >
+      <div className="mt-3">
+        <PrimaryButton href="#pricing">See prices</PrimaryButton>
       </div>
     </AdScene>
   );

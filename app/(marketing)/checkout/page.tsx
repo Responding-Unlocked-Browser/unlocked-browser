@@ -1,26 +1,21 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import CheckoutClient from "@/components/sections/checkout-client";
-import { getPass, maxDays, minDays, passes } from "@/lib/site";
+import { clampQty, getPlan } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Checkout — SuperVM",
-  description: "Join SuperVM — your SuperVM Key ships free with your membership.",
+  description: "Your SuperVM Key ships free with every order. Students get 50% off.",
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 async function Checkout({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const rawDays = typeof sp.days === "string" ? parseInt(sp.days, 10) : NaN;
-  const passId = typeof sp.pass === "string" ? sp.pass : undefined;
-
-  // ?days=N (custom length) wins over ?pass=<id>; falls back to the popular pass.
-  if (Number.isFinite(rawDays) && !passes.some((p) => p.id === passId)) {
-    const days = Math.max(minDays, Math.min(maxDays, rawDays));
-    return <CheckoutClient days={days} />;
-  }
-  return <CheckoutClient passId={getPass(passId).id} />;
+  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+  const plan = getPlan(one(sp.plan));
+  const qty = clampQty(plan, Number(one(sp.qty) ?? 1));
+  return <CheckoutClient key={plan.id} planId={plan.id} qty={qty} />;
 }
 
 export default function CheckoutPage({ searchParams }: { searchParams: SearchParams }) {

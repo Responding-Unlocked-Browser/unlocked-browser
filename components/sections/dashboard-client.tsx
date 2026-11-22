@@ -39,7 +39,7 @@ import { GlassFold } from "@/components/ui/glass-fold";
 import { SuperKey } from "@/components/brand/super-key";
 import { LogoMark } from "@/components/site/logo";
 import { cn } from "@/lib/utils";
-import { apps, getPass, shippingDays, site } from "@/lib/site";
+import { apps, shippingDays, site } from "@/lib/site";
 
 type Purchase = { label: string; days: number } | null;
 type KeyStage = "ordered" | "shipped" | "delivered" | "paired";
@@ -76,7 +76,7 @@ const groups: GlassNavGroup[] = [
       { id: "key", href: "#key", label: "My Key", icon: <KeyRound /> },
       { id: "connect", href: "#connect", label: "Connect", icon: <Power /> },
       { id: "apps", href: "#apps", label: "Apps", icon: <AppWindow /> },
-      { id: "passes", href: "#passes", label: "Membership", icon: <CalendarClock /> },
+      { id: "passes", href: "#passes", label: "Your days", icon: <CalendarClock /> },
       { id: "sessions", href: "#sessions", label: "Sessions", icon: <History /> },
       { id: "files", href: "#files", label: "Files", icon: <FolderOpen /> },
     ],
@@ -141,7 +141,7 @@ function Card({ id, className, children }: { id?: string; className?: string; ch
 }
 
 function Label({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">{children}</p>;
+  return <p className="text-xs font-semibold text-white/50">{children}</p>;
 }
 
 const yellowPill =
@@ -150,10 +150,10 @@ const ghostPill =
   "inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-sky";
 
 export default function DashboardClient({ purchase }: { purchase: Purchase }) {
-  const defaultPass = getPass("semester");
-  const totalDays = purchase?.days ?? defaultPass.days;
-  const passLabel = purchase?.label ?? `${defaultPass.name} membership`;
-  const remaining = purchase ? totalDays : Math.max(1, totalDays - 38);
+  // Demo account when nobody just checked out: 2 weeks bought, 5 days left.
+  const totalDays = purchase?.days ?? 14;
+  const passLabel = purchase ? `${purchase.label} of Windows` : "2 weeks of Windows";
+  const remaining = purchase ? totalDays : 5;
 
   const [stage, setStage] = useState<KeyStage>(purchase ? "shipped" : "paired");
   const [pluggedIn, setPluggedIn] = useState(!purchase);
@@ -213,13 +213,13 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
       : STAGES[stageIndex].label;
 
   const keyDetail = locked
-    ? "Locked — this Key can't connect any more."
+    ? "Locked. This Key can't connect any more."
     : paired
       ? `Paired to ${COMPUTER}`
       : stage === "delivered"
         ? "It's arrived. Plug it in once to pair it with this laptop."
         : stage === "shipped"
-          ? `On its way — arrives in ${shippingDays}.`
+          ? `On its way. Arrives in ${shippingDays}.`
           : "Order received. We're loading your days onto a fresh Key.";
 
   const connectHint = locked
@@ -271,7 +271,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
               </h1>
             </div>
             <Link href="/pricing" className={ghostPill}>
-              Top up days
+              Add days
             </Link>
           </header>
 
@@ -282,7 +282,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
             >
               <Check className="mt-0.5 size-4 shrink-0 text-brand-yellow" />
               <p>
-                <strong className="text-white">You&apos;re in — {purchase.days} days added.</strong> Your SuperVM Key
+                <strong className="text-white">Payment done: {purchase.days} days added.</strong> Your SuperVM Key
                 ships free and arrives in {shippingDays}. Plug it in once when it lands to pair it with this laptop.
               </p>
             </div>
@@ -377,7 +377,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
               {confirmLock && !locked && (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-yellow/30 bg-brand-yellow/10 p-4 text-sm text-brand-butter">
                   <p className="max-w-lg">
-                    Lost your Key? Locking it disables it for good — nobody can use it. Your remaining days move to a
+                    Lost your Key? Locking it turns it off for good, so nobody can use it. Your remaining days move to a
                     free replacement.
                   </p>
                   <div className="flex gap-2">
@@ -419,7 +419,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
 
             {/* membership */}
             <Card id="passes" className="flex flex-col">
-              <Label>Membership</Label>
+              <Label>Your days</Label>
               <p className="mt-1 text-sm text-white/65">{passLabel}</p>
               <p className="mt-5 text-6xl font-semibold tracking-tight">
                 {remaining}
@@ -438,13 +438,13 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
                   style={{ width: `${daysPct}%` }}
                 />
               </div>
-              <p className="mt-2 text-xs text-white/50">{daysPct}% of your membership left</p>
+              <p className="mt-2 text-xs text-white/50">{daysPct}% of your days left</p>
               <p className="mt-5 text-sm text-white/65">
-                Need more time? Top up and your new days load onto a fresh Key — still free with membership.
+                Need more time? Add days or weeks from your account.
               </p>
               <div className="mt-auto pt-5">
                 <Link href="/pricing" className={cn(yellowPill, "w-full px-5 py-3 text-sm")}>
-                  Top up days
+                  Add days
                 </Link>
               </div>
             </Card>

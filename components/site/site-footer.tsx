@@ -52,7 +52,7 @@ export default function SiteFooter() {
       chatLabel="chat with support"
       jobsLabel="explore"
       jobs={[
-        { title: "membership", href: "/pricing" },
+        { title: "pricing", href: "/pricing" },
         { title: "features", href: "/features" },
         { title: "how it works", href: "/#how-it-works" },
         { title: "dashboard", href: "/dashboard" },

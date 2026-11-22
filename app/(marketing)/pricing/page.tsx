@@ -4,7 +4,7 @@ import FaqSection from "@/components/sections/faq-section";
 
 export const metadata: Metadata = {
   title: "Pricing — SuperVM",
-  description: "A cloud Windows PC plus a USB Key. Pick a month, a semester or a school year. The Key is included.",
+  description: "$50 a day or $200 a week for a cloud Windows PC and a USB Key. Students get 50% off.",
 };
 
 export default function PricingPage() {

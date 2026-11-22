@@ -23,17 +23,7 @@ export function SectionHeading({
   const inverse = tone === "inverse";
   return (
     <div className={cn("flex flex-col gap-4", align === "center" ? "mx-auto max-w-3xl items-center text-center" : "max-w-2xl items-start text-left", className)}>
-      {eyebrow && (
-        <span
-          className={cn(
-            "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]",
-            inverse ? "bg-white/10 text-brand-yellow" : "bg-brand-ice text-brand-blue dark:bg-white/10 dark:text-brand-yellow",
-          )}
-        >
-          <span className="size-1.5 rounded-full bg-brand-yellow" aria-hidden />
-          {eyebrow}
-        </span>
-      )}
+      {eyebrow && <p className={cn("text-sm font-semibold", inverse ? "text-brand-yellow" : "text-brand-blue")}>{eyebrow}</p>}
       <h2 className={cn("text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl", inverse ? "text-white" : "text-foreground")}>
         {title}
       </h2>

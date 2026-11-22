@@ -55,7 +55,7 @@ export interface ProgressiveFluxLoaderProps {
 const DEFAULT_PHASES: ProgressiveFluxPhase[] = [
   { at: 0, label: "starting up" },
   { at: 25, label: "loading assets" },
-  { at: 55, label: "preparing magic" },
+  { at: 55, label: "almost ready" },
   { at: 80, label: "almost there" },
   { at: 100, label: "all done" },
 ];

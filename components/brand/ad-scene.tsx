@@ -63,7 +63,7 @@ export function AdScene({
           center ? "items-center text-center" : "items-start",
         )}
       >
-        {kicker && <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-yellow">{kicker}</p>}
+        {kicker && <p className="text-sm font-semibold text-brand-yellow">{kicker}</p>}
         <h2 className={cn("text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl", !center && "max-w-3xl")}>
           {title}
         </h2>
