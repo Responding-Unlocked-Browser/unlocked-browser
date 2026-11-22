@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Privacy — Responding Unlocked Brow
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="November 21, 2026">
+    <LegalPage title="Privacy policy" updated="November 22, 2026">
       <p>This page explains what Responding Unlocked Browser collects, why, and who helps us run the service.</p>
       <h2>What we collect</h2>
       <ul>
@@ -20,6 +20,14 @@ export default function PrivacyPage() {
       <ul>
         <li>We don&apos;t sell your data.</li>
         <li>We never see your full card number. Payments are handled by Stripe.</li>
+      </ul>
+      <h2>Google, Apple and Microsoft sign-in</h2>
+      <ul>
+        <li>If you sign in with Google, Apple or Microsoft, we receive only your name, email address and profile picture.</li>
+        <li>We use them only to create your account and let you sign in. We don&apos;t access your email, files, contacts or any other Google, Apple or Microsoft data.</li>
+        <li>We don&apos;t sell this data, share it for advertising, or use it to train AI or machine-learning models.</li>
+        <li>Our use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements.</li>
+        <li>You can remove our access at any time from your Google, Apple or Microsoft account settings, or ask us to delete your account.</li>
       </ul>
       <h2>Who helps us</h2>
       <ul>
