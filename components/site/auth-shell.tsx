@@ -29,7 +29,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         <p className="max-w-md text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white">
           Windows on <span className="text-brand-yellow">any laptop.</span>
         </p>
-        <p className="mt-4 max-w-sm text-lg text-white/80">Plug in your SuperVM Key and click Connect.</p>
+        <p className="mt-4 max-w-sm text-lg text-white/80">Plug in your Unlocked Key and click Connect.</p>
       </div>
     </div>
   );

@@ -45,7 +45,7 @@ type Purchase = { label: string; days: number } | null;
 type KeyStage = "ordered" | "shipped" | "delivered" | "paired";
 type AppName = (typeof apps)[number]["name"];
 
-const KEY_ID = "SVM-4F2A-91C7";
+const KEY_ID = "RUB-4F2A-91C7";
 const COMPUTER = "MacBook Air · this laptop";
 
 const PHASES = [
@@ -227,7 +227,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
     : !paired
       ? "Your Key needs to arrive and pair with this laptop first."
       : !pluggedIn
-        ? "Plug your SuperVM Key into this laptop to connect."
+        ? "Plug your Unlocked Key into this laptop to connect."
         : "Your Key is plugged in and ready.";
 
   return (
@@ -282,7 +282,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
             >
               <Check className="mt-0.5 size-4 shrink-0 text-brand-yellow" />
               <p>
-                <strong className="text-white">Payment done: {purchase.days} days added.</strong> Your SuperVM Key
+                <strong className="text-white">Payment done: {purchase.days} days added.</strong> Your Unlocked Key
                 ships free and arrives in {shippingDays}. Plug it in once when it lands to pair it with this laptop.
               </p>
             </div>
@@ -322,7 +322,7 @@ export default function DashboardClient({ purchase }: { purchase: Purchase }) {
                   }}
                 />
                 <div className={cn("relative w-full max-w-md transition-opacity", locked && "opacity-40")}>
-                  <SuperKey float={!locked} live={keyLive} keyId={KEY_ID} shadow={false} title={`SuperVM Key ${KEY_ID}`} />
+                  <SuperKey float={!locked} live={keyLive} keyId={KEY_ID} shadow={false} title={`Unlocked Key ${KEY_ID}`} />
                 </div>
               </div>
 

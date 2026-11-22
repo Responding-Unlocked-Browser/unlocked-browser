@@ -15,7 +15,7 @@ export function NotFound() {
         }}
       />
       <div className="relative flex w-full max-w-xl flex-col items-center text-center">
-        <Link href="/" aria-label="SuperVM home" className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
+        <Link href="/" aria-label="Responding Unlocked Browser home" className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
           <LogoMark className="size-14" />
         </Link>
 
@@ -24,7 +24,7 @@ export function NotFound() {
         </p>
 
         <div className="-mt-2 w-full max-w-xs opacity-80">
-          <SuperKey live={false} keyId="SVM-0000-0404" title="A SuperVM Key with nothing on it" />
+          <SuperKey live={false} keyId="RUB-0000-0404" title="A Unlocked Key with nothing on it" />
         </div>
 
         <h1 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">

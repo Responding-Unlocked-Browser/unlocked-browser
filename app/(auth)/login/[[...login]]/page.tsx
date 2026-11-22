@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SignIn } from "@clerk/nextjs";
 import { AuthShell, clerkFormAppearance } from "@/components/site/auth-shell";
 
-export const metadata: Metadata = { title: "Log in — SuperVM" };
+export const metadata: Metadata = { title: "Log in — Responding Unlocked Browser" };
 
 export default function LoginPage() {
   return (

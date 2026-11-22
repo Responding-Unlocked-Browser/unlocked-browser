@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SuperVM — Your Windows PC in the cloud",
+  title: "Responding Unlocked Browser — Your Windows PC in the cloud",
   description: "A cloud Windows PC that unlocks with a USB passkey. Plug in, and Windows opens for the days you bought.",
 };
 

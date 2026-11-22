@@ -57,7 +57,7 @@ export default function SiteHeader() {
             onClick={() => setOpen(false)}
           >
             <LogoMark className="size-9" title={site.name} />
-            <span className="text-[22px] font-semibold tracking-[-0.035em]">{site.name}</span>
+            <span className="whitespace-nowrap text-[17px] font-semibold tracking-[-0.03em] sm:text-[22px]">{site.name}</span>
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">

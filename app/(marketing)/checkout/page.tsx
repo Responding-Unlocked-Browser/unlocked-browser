@@ -4,8 +4,8 @@ import CheckoutClient from "@/components/sections/checkout-client";
 import { clampQty, getPlan } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Checkout — SuperVM",
-  description: "Your SuperVM Key ships free with every order. Students get 50% off.",
+  title: "Checkout — Responding Unlocked Browser",
+  description: "Your Unlocked Key ships free with every order. Students get 50% off.",
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
