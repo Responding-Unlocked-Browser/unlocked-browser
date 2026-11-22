@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SuperVM website (unlocked-browser)
 
-## Getting Started
+The SuperVM site: a cloud Windows PC unlocked by a USB Key, for students. Next.js 16 (App Router), React 19, Tailwind v4, Clerk for accounts, PostHog for analytics.
 
-First, run the development server:
+Payments, student checks, orders and Keys are handled by the backend API in
+[`passkey`](https://github.com/Responding-Unlocked-Browser/passkey). This site only talks to it through `lib/api.ts`.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in Clerk + NEXT_PUBLIC_API_URL
+npm run dev                  # http://localhost:3000 (run the backend on :4000 too)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/(marketing)` home (TV-ad style), pricing, checkout
+- `app/(auth)` login / signup (Clerk)
+- `app/(app)/dashboard` account dashboard (signed-in only)
+- `components/sections/ad-story.tsx` the home page scenes
+- `lib/site.ts` copy, apps, FAQ, prices shown on the site (the backend decides the real charge)
+- `docs/brand.md` colours, type and copy rules

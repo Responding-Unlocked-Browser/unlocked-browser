@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GraduationCap, Loader2, Lock, LockKeyhole, MailCheck, Minus, Plus, Truck } from "lucide-react";
+import { useAuth } from "@clerk/nextjs";
 import { capture } from "@/lib/analytics";
+import { api } from "@/lib/api";
 import { SuperKey } from "@/components/brand/super-key";
 import { clampQty, getPlan, planLabel, plans, priceFor, shippingDays, studentDiscount } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -12,6 +14,7 @@ type Props = { planId?: string; qty?: number; studentResult?: "verified" | "expi
 
 export default function CheckoutClient({ planId, qty: initialQty = 1, studentResult }: Props) {
   const plan = getPlan(planId);
+  const { getToken } = useAuth();
   const [qty, setQty] = useState(clampQty(plan, initialQty));
 
   // student discount: the server decides; this only mirrors its answer
@@ -30,7 +33,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
   const name = planLabel(plan, qty);
 
   useEffect(() => {
-    fetch("/api/student/status")
+    api("/student/status")
       .then((r) => r.json())
       .then((d) => d.verified && setStudentEmail(d.email))
       .catch(() => {});
@@ -44,9 +47,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
     e.preventDefault();
     setStudentBusy(true);
     setStudentError("");
-    const res = await fetch("/api/student/start", {
+    const res = await api("/student/start", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: schoolEmail, next: `/checkout?plan=${plan.id}&qty=${qty}` }),
     }).catch(() => null);
     setStudentBusy(false);
@@ -62,9 +64,9 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
     setPaying(true);
     setPayError("");
     capture("checkout_started", { plan: plan.id, qty, student, total });
-    const res = await fetch("/api/checkout", {
+    const res = await api("/checkout", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      token: await getToken().catch(() => null),
       body: JSON.stringify({ plan: plan.id, qty }),
     }).catch(() => null);
     const data = await res?.json().catch(() => null);
