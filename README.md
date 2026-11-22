@@ -10,7 +10,7 @@ Payments, student checks, orders and Keys are handled by the backend API in
 ```bash
 npm install
 cp .env.example .env.local   # fill in Clerk + NEXT_PUBLIC_API_URL
-npm run dev                  # http://localhost:3000 (run the backend on :4000 too)
+npm run dev                  # http://localhost:3000 (the API runs on Supabase; see the passkey repo)
 ```
 
 ## Where things are
