@@ -84,12 +84,13 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
         {/* order */}
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
           <div className="flex items-center gap-6 bg-brand-navy px-6 py-6 text-white sm:px-8">
-            <SuperKey className="w-36 shrink-0 sm:w-48" title="Your Unlocked Key" />
+            <SuperKey className="w-36 shrink-0 sm:w-48" title="Your Key" />
             <div>
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name} of Windows</h1>
               <p className="mt-1 flex items-center gap-2 text-white/75">
                 <Truck className="size-4 text-brand-yellow" aria-hidden /> Key ships free in {shippingDays}
               </p>
+              <p className="mt-1 text-sm text-white/70">A Windows 10 PC in a window. Not a takeover.</p>
             </div>
           </div>
 
@@ -136,14 +137,15 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
             <div className="rounded-2xl bg-brand-butter p-5 text-brand-navy">
               <p className="flex items-center gap-2 font-semibold">
                 <GraduationCap className="size-5" aria-hidden />
-                {student ? "Student discount applied: 50% off" : "Student? Get 50% off"}
+                {student ? "Student discount applied: 50% off" : "Student? That's 50% off"}
               </p>
               {student ? (
-                <p className="mt-1 text-sm">Verified {studentEmail}.</p>
+                <p className="mt-1 text-sm">Verified {studentEmail}. Half price, no group project required.</p>
               ) : linkSent ? (
                 <p className="mt-2 flex items-start gap-2 text-sm">
                   <MailCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
                   We emailed a link to {schoolEmail}. Open it on this device and you&apos;ll come back here with 50% off.
+                  It may be hiding with the group project emails.
                 </p>
               ) : (
                 <form className="mt-3 flex gap-2" onSubmit={sendStudentLink}>
@@ -177,7 +179,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
 
             <p className="flex items-start gap-2 rounded-2xl bg-brand-ice px-4 py-3 text-sm text-brand-navy">
               <LockKeyhole className="mt-0.5 size-4 shrink-0 text-brand-blue" aria-hidden />
-              You&apos;ll set your Key password the first time you plug it in. The Key then pairs to that one laptop.
+              You&apos;ll set your Key password the first time you plug it in. The Key pairs to that one laptop, and
+              your PC opens in a window on your desktop. Your days start at pairing, not at checkout.
             </p>
           </div>
         </div>
@@ -199,7 +202,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               </div>
             )}
             <div className="flex justify-between gap-4">
-              <dt>Unlocked Key</dt>
+              <dt>Your Key</dt>
               <dd className="font-medium">Included</dd>
             </div>
             <div className="flex justify-between gap-4">
@@ -227,7 +230,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
             </p>
           )}
           <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
-            <Lock className="size-3.5 shrink-0" aria-hidden /> Secure payment by Stripe. You add your shipping address there.
+            <Lock className="size-3.5 shrink-0" aria-hidden /> Secure payment by Stripe. You add your address there.
+            We never see your card.
           </p>
         </div>
       </div>

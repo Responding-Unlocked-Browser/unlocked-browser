@@ -1,12 +1,13 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 import { GLOBE_LAND_PATH } from "./globe-land";
 
 /**
  * Responding Unlocked Browser mark: a realistic globe (deep-blue oceans, golden land, lit from the
  * top-left) with an open, polished-gold padlock resting on it.
  */
-export function LogoMark({ className, title = "Responding Unlocked Browser" }: { className?: string; title?: string }) {
+export function LogoMark({ className, title = site.name }: { className?: string; title?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const u = (n: string) => `url(#${id}-${n})`;
   return (
@@ -87,7 +88,7 @@ export function LogoMark({ className, title = "Responding Unlocked Browser" }: {
       <ellipse cx="88" cy="106" rx="20" ry="5" fill="#060E22" opacity=".35" filter={u("blur")} />
       <ellipse cx="80" cy="74" rx="18" ry="12" fill="#060E22" opacity=".25" filter={u("blur")} />
 
-      {/* open shackle — left leg out of the body, swung up */}
+      {/* open shackle: left leg out of the body, swung up */}
       <path d="M76 77V63.5a11 11 0 0 1 21.6-3" fill="none" stroke="#3A4560" strokeWidth="7.2" strokeLinecap="round" />
       <path d="M76 77V63.5a11 11 0 0 1 21.6-3" fill="none" stroke={u("steel")} strokeWidth="5.6" strokeLinecap="round" />
 
@@ -105,7 +106,7 @@ export function LogoMark({ className, title = "Responding Unlocked Browser" }: {
 }
 
 /** Flat single-colour version (currentColor) for engraving, tiny sizes and monochrome contexts. */
-export function LogoGlyph({ className, title = "Responding Unlocked Browser" }: { className?: string; title?: string }) {
+export function LogoGlyph({ className, title = site.name }: { className?: string; title?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" role="img" aria-label={title} className={cn("size-8", className)}>
       <g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -119,12 +120,15 @@ export function LogoGlyph({ className, title = "Responding Unlocked Browser" }: 
   );
 }
 
-/** Mark + wordmark. */
+/** Mark + stacked wordmark. */
 export function Logo({ className, markClassName }: { className?: string; markClassName?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", className)}>
       <LogoMark className={markClassName} />
-      <span>Responding Unlocked Browser</span>
+      <span className="flex flex-col leading-none">
+        <span className="text-[0.48em] font-semibold uppercase tracking-[0.2em] text-brand-blue">{site.wordmark.top}</span>
+        <span className="mt-0.5">{site.wordmark.bottom}</span>
+      </span>
     </span>
   );
 }

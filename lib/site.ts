@@ -1,77 +1,128 @@
-// Shared product facts. Every page/section reads from here — do not hardcode prices elsewhere.
+// Shared product facts. Every page/section reads from here. Do not hardcode prices elsewhere.
 //
 // PRODUCT MODEL (source of truth):
-// - Responding Unlocked Browser is a Windows VM hosted in the cloud.
-// - Access is via a Unlocked Key: a USB flash drive holding a hashed, password-encrypted passkey with a unique ID.
+// - Responding Unlocked Browser is a Windows 10 PC hosted in the cloud, shown in a window on the user's desktop.
+// - Access is via a USB Key: a USB flash drive holding a hashed, password-encrypted passkey with a unique ID.
 // - The key is one-time pairing: the first computer it's plugged into becomes its only computer. It can't be
 //   copied, cloned, or used by anyone else (password is personal).
-// - Once plugged in, a frictionless app connects to the Windows VM in ONE CLICK.
+// - Once plugged in, a frictionless app connects to the Windows 10 PC in ONE CLICK, in a window. Not a takeover.
 // - Buying: choose how many days or weeks → the key ships to you → plug in → one click into Windows.
 //   Every purchase ships a new key loaded with that many days. The backend manages everything else.
-// AUDIENCE: students. The pitch: your laptop (Chromebook, MacBook, cheap school laptop) runs every app
-// your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the Unlocked Key.
+// AUDIENCE: 18–25 students in California. The pitch: your laptop (Linux laptop, MacBook, cheap school laptop) gets
+// a whole Windows 10 PC in a window: LockDown Browser, Canvas, Minecraft, the Adobe suite, Office, SolidWorks.
 // BUSINESS MODEL (Whoop-style): you buy days or weeks of access; the Key ships free with it. The Key is the hero object.
 // PRICES (set by the user 2026-11-21): $100 a day, $200 a week. Verified students get 50% off everything ($50 a day / $100 a week).
-// LockDown Browser: user wants it listed for marketing. Keep wording neutral (compatibility only) — never imply
-// evading or bypassing exam proctoring.
+// COPY RULE: lead with the window, not the VM. Never say "VM" or "virtual machine"; say "PC in a window". Cloud only
+// appears in How it works and the terms, once the reader already pictures a window. People should work out for
+// themselves that they can switch windows and screenshot; never list those as features.
+// LockDown Browser: list it as compatible Windows software. The copy winks hard ("it's a Windows PC, connect the dots")
+// but never claims to defeat monitoring or proctoring. The joke is the implication; the claim is the legal risk.
 
 export const site = {
   name: "Responding Unlocked Browser",
-  tagline: "Windows on any laptop.",
+  shortName: "Unlocked Browser",
+  wordmark: { top: "Responding", bottom: "Unlocked Browser" },
+  tagline: "The PC your syllabus assumed you already own.",
   description:
-    "A Windows PC in the cloud, unlocked by a USB Key. Plug the Key into your laptop, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe.",
+    "A real Windows 10 PC in a window on your desktop, unlocked by a USB Key. Plug the Key into your Mac or Linux laptop, click Connect, and run LockDown Browser, Photoshop and Office without leaving your desktop. The Key ships free.",
   email: "hello@respondingunlockedbrowser.com",
   nav: [
     { label: "How it works", href: "/#how-it-works" },
-    { label: "Apps", href: "/#apps" },
     { label: "Pricing", href: "/#pricing" },
-    { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Pick days or weeks", body: "$100 a day or $200 a week. Students get 50% off. The USB Key is included." },
-    { step: 2, title: "Get your Key in the mail", body: "It ships free and arrives in 2–4 days." },
-    { step: 3, title: "Plug in and click Connect", body: "Windows opens on your laptop. Your apps are ready to use." },
+    { step: 1, title: "Pick days or weeks", body: "Buy only the time you need. The USB Key comes with it. No subscription, no auto-renewal, no surprise charge." },
+    { step: 2, title: "The Key shows up", body: "Ships free, arrives in 2–4 days. It's a tiny USB drive with your days loaded on it. Check the envelope, not the recycling." },
+    {
+      step: 3,
+      title: "Plug in. Click Connect.",
+      body: "A window opens on your desktop with a whole Windows 10 PC inside. Drag it, resize it, minimise it. It behaves like every other app, because it is one.",
+    },
   ],
+  howItWorksNote:
+    "Under the hood, your window is a real Windows 10 PC running in the cloud. You don't need to know what that means. You just need the window.",
   keyFacts: [
-    "Each Key has its own ID",
-    "Protected by your password",
-    "Works only with your laptop",
+    "One Key, one laptop. Committed.",
+    "Your password, not ours",
+    "Pairs to the first laptop it meets",
     "Lost it? Lock it from your account",
   ],
-  specs: { cpu: "8 vCPU", ram: "16 GB RAM", storage: "256 GB NVMe", gpu: "GPU-accelerated", os: "Windows 11 Pro" },
+  specs: { cpu: "8 vCPU", ram: "16 GB RAM", storage: "256 GB NVMe", gpu: "GPU-accelerated", os: "Windows 10 Pro" },
 } as const;
 
 /** Short answers, shown on the home page and pricing page. */
 export const faq = [
-  { q: "What am I buying?", a: "Days or weeks on a Windows PC that runs in the cloud, plus a USB Key that unlocks it. The Key is included." },
-  { q: "How does the student discount work?", a: "Verify with your school email at checkout and you pay 50% less: $50 a day or $100 a week." },
-  { q: "Which laptops work?", a: "Any laptop with a USB port and internet: Mac, Chromebook, Linux or Windows. The Key pairs to the first laptop you plug it into." },
-  { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Canvas, LockDown Browser, Minecraft, Photoshop, Premiere Pro, Office, SolidWorks and MATLAB. Always follow your school's rules for exams." },
-  { q: "Can someone else use my Key?", a: "No. It works only with your laptop and your password. If you lose it, lock it from your account and order a replacement." },
-  { q: "What happens when my days run out?", a: "Your Key stops connecting until you add more days." },
-  { q: "How fast does the Key ship?", a: "Free shipping, 2–4 days." },
+  {
+    q: "What am I actually buying?",
+    a: "Days or weeks on a real Windows 10 PC that opens in a window on your desktop, plus a USB Key that unlocks it. The Key ships free and is included. Plug it in, click Connect, and the window is yours until the days run out.",
+  },
+  {
+    q: "So... is this a LockDown Browser bypass?",
+    a: "Officially: it's a real Windows 10 PC in a window, and LockDown Browser is a Windows app that runs on Windows PCs. Unofficially: read that sentence again, a little slower.",
+  },
+  {
+    q: "I have a MacBook / Linux laptop. Does it still work?",
+    a: "Yes, those are the whole point. Mac, Windows, Linux, or the school loaner with the missing key: if it has a USB port and internet, it works. Your laptop shows the window; the PC lives inside it.",
+  },
+  {
+    q: "Do I have to install anything?",
+    a: "No. Plug in the Key, click Connect, and a window opens with Windows 10 already inside. If you can open a PDF, you can open a PC. If you can't open a PDF, consider this your character arc.",
+  },
+  {
+    q: "Does it take over my laptop?",
+    a: "No. It's a window, like any other app: not full screen, not a takeover. Move it, resize it, minimise it. Your desktop, your tabs and your stuff stay exactly where they are, which is honestly half the point.",
+  },
+  {
+    q: "Can someone else use my Key?",
+    a: "No. It pairs to one laptop and one password, and it can't be copied. Lost it? Lock it from your account and order a replacement. Your remaining days come with you. Tell your roommate it's a metaphor.",
+  },
+  {
+    q: "What happens when my days run out?",
+    a: "The Key stops connecting and the window closes. Add more days whenever: before the deadline, after the all-nighter, or during the walk to class. No subscription, no auto-renewal, no surprise charge.",
+  },
+  {
+    q: "How does the student discount work?",
+    a: "Verify with a school email at checkout and everything is 50% off: $50 a day, $100 a week. Yes, the same school that requires the Windows app. Consider it a rebate for the group projects.",
+  },
+  {
+    q: "Is this allowed by my school?",
+    a: "You're not skipping the app. You're running it on a real Windows 10 PC, exactly as it was built. Every school is different, so follow yours, including exam rules. We can't speak for your professor, and honestly, neither can the syllabus.",
+  },
+  {
+    q: "How fast does the Key ship?",
+    a: "Free, in 2–4 days. Faster than most grade appeals, slower than your group chat inventing a deadline.",
+  },
 ] as const;
 
-/** The apps students run through Responding Unlocked Browser. */
+/** The apps students run through the Unlocked Browser. */
 export const apps = [
-  { name: "Canvas", kind: "School", blurb: "Classes, assignments and grades." },
-  { name: "LockDown Browser", kind: "School", blurb: "The Windows exam app your school uses." },
-  { name: "Minecraft", kind: "Games", blurb: "Java Edition and mods, even on a Chromebook." },
-  { name: "Photoshop", kind: "Adobe", blurb: "Edit photos and designs." },
-  { name: "Premiere Pro", kind: "Adobe", blurb: "Edit video." },
-  { name: "Illustrator", kind: "Adobe", blurb: "Logos, posters and vector art." },
-  { name: "Microsoft Office", kind: "School", blurb: "Word, Excel and PowerPoint for Windows." },
-  { name: "SolidWorks", kind: "Engineering", blurb: "3D design for engineering classes." },
-  { name: "MATLAB", kind: "Engineering", blurb: "Math and data for STEM classes." },
+  { name: "Canvas", kind: "School", blurb: "Classes, assignments, grades and the 11:58 p.m. panic." },
+  { name: "LockDown Browser", kind: "School", blurb: "The Windows exam app your school swears by. Runs in the window. On Windows. As intended." },
+  { name: "Minecraft", kind: "Games", blurb: "Java Edition and mods, even on the Linux laptop you were 'gifted'." },
+  { name: "Photoshop", kind: "Adobe", blurb: "For editing photos, and your major." },
+  { name: "Premiere Pro", kind: "Adobe", blurb: "Video projects, 4 a.m. renders, one timeline." },
+  { name: "Illustrator", kind: "Adobe", blurb: "Logos, posters, vector art and a professor's very specific taste." },
+  { name: "Microsoft Office", kind: "School", blurb: "Word, Excel and PowerPoint for Windows: every button present." },
+  { name: "SolidWorks", kind: "Engineering", blurb: "3D design for engineering classes and Mac users done with workarounds." },
+  { name: "MATLAB", kind: "Engineering", blurb: "Math, data, and the one plot your report absolutely needs." },
+] as const;
+
+/** What students run through the Unlocked Browser, grouped for the home page. */
+export const appGroups = [
+  { kind: "Exams", apps: "LockDown Browser, Canvas: in Windows, where they were built to run" },
+  { kind: "Design", apps: "Photoshop, Premiere Pro, Illustrator: the full versions" },
+  { kind: "Engineering", apps: "SolidWorks, MATLAB: two reasons not to switch to a Mac" },
+  { kind: "Office", apps: "Word, Excel, PowerPoint: every button, not the web version" },
+  { kind: "Games", apps: "Minecraft Java Edition, mods included. Priorities negotiable." },
 ] as const;
 
 /** Included with every plan. */
 export const membershipPerks = [
-  "Unlocked Key included",
-  "Free shipping",
-  "Windows 11 Pro cloud PC",
-  "Your apps and files stay saved",
-  "Free replacement if your Key breaks",
+  "Your Key included",
+  "Free shipping in 2–4 days",
+  "Windows 10 Pro PC in a window",
+  "Your apps and files wait for you",
+  "Free replacement if your Key dies",
 ] as const;
 
 export const shippingDays = "2–4 days";
@@ -89,8 +140,8 @@ export type Plan = {
 };
 
 export const plans: Plan[] = [
-  { id: "day", name: "Day", unit: "day", days: 1, price: 100, max: 30, blurb: "For one exam, one project or one late night." },
-  { id: "week", name: "Week", unit: "week", days: 7, price: 200, max: 16, blurb: "For finals week or a big project.", popular: true },
+  { id: "day", name: "Day", unit: "day", days: 1, price: 100, max: 30, blurb: "One deadline, one exam, or one \"wait, that's due when?\" moment." },
+  { id: "week", name: "Week", unit: "week", days: 7, price: 200, max: 16, blurb: "Finals week, midterm season, or seven days of swearing you started early.", popular: true },
 ];
 
 export const getPlan = (id?: string | null) => plans.find((p) => p.id === id) ?? plans[1];
