@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, GraduationCap } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Section, SectionHeading } from "@/components/brand/section-heading";
 import { membershipPerks, plans, studentPrice, type Plan } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -21,11 +21,11 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       <div className="mt-6">
         <p className="flex items-baseline gap-2">
-          <span className="text-6xl font-semibold tracking-tight">${plan.price}</span>
+          <span className="text-6xl font-semibold tracking-tight">${studentPrice(plan.price)}</span>
           <span className="text-lg text-muted-foreground">/ {plan.unit}</span>
         </p>
-        <p className="mt-3 inline-flex rounded-full bg-brand-butter px-3 py-1 text-sm font-semibold text-brand-navy">
-          Students: ${studentPrice(plan.price)} / {plan.unit}
+        <p className="mt-3 text-sm text-muted-foreground">
+          With a school email. ${plan.price} / {plan.unit} without.
         </p>
       </div>
 
@@ -52,21 +52,13 @@ export default function PricingSection({ id }: PricingSectionProps) {
       <SectionHeading
         eyebrow="Pricing"
         title="Pay by the day or the week."
-        description="The USB Key and shipping are included. Students get 50% off."
+        description="Student prices, verified with your school email at checkout. The USB Key and shipping are included."
       />
 
       <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
         {plans.map((plan) => (
           <PlanCard key={plan.id} plan={plan} />
         ))}
-      </div>
-
-      <div className="mx-auto mt-5 flex max-w-3xl items-start gap-4 rounded-3xl bg-brand-butter p-6 text-brand-navy">
-        <GraduationCap className="mt-0.5 size-6 shrink-0" aria-hidden />
-        <p>
-          <strong>Students get 50% off everything.</strong> Verify with your school email at checkout and pay $
-          {studentPrice(plans[0].price)} a day or ${studentPrice(plans[1].price)} a week.
-        </p>
       </div>
 
       <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
