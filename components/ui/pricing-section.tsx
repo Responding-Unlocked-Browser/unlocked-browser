@@ -21,11 +21,11 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       <div className="mt-6">
         <p className="flex items-baseline gap-2">
-          <span className="text-6xl font-semibold tracking-tight">${studentPrice(plan.price)}</span>
+          <span className="text-6xl font-semibold tracking-tight">${plan.price}</span>
           <span className="text-lg text-muted-foreground">/ {plan.unit}</span>
         </p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Student price. <span className="line-through">${plan.price}</span> without a student email.
+        <p className="mt-3 inline-flex rounded-full bg-brand-butter px-3 py-1 text-sm font-semibold text-brand-navy">
+          Students: ${studentPrice(plan.price)} / {plan.unit}
         </p>
       </div>
 
@@ -64,8 +64,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
       <div className="mx-auto mt-5 flex max-w-3xl items-start gap-4 rounded-3xl bg-brand-butter p-6 text-brand-navy">
         <GraduationCap className="mt-0.5 size-6 shrink-0" aria-hidden />
         <p>
-          <strong>Student? Get 50% off.</strong> Verify with your school email at checkout. Not a student? It&apos;s ${plans[0].price} a
-          day or ${plans[1].price} a week.
+          <strong>Students get 50% off everything.</strong> Verify with your school email at checkout and pay $
+          {studentPrice(plans[0].price)} a day or ${studentPrice(plans[1].price)} a week.
         </p>
       </div>
 

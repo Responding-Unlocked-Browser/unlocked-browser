@@ -11,7 +11,7 @@
 // AUDIENCE: students. The pitch: your laptop (Chromebook, MacBook, cheap school laptop) runs every app
 // your classes need — Canvas, Minecraft, the Adobe suite, Office, SolidWorks — through the SuperVM Key.
 // BUSINESS MODEL (Whoop-style): you buy days or weeks of access; the Key ships free with it. The Key is the hero object.
-// PRICES (set by the user 2026-11-21): $100 a day, $200 a week. Verified students get 50% off ($50 / $100).
+// PRICES (set by the user 2026-11-21): $100 a day, $200 a week. Verified students get 50% off everything ($50 a day / $100 a week).
 // LockDown Browser: user wants it listed for marketing. Keep wording neutral (compatibility only) — never imply
 // evading or bypassing exam proctoring.
 

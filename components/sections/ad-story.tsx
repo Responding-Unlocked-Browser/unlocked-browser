@@ -139,7 +139,7 @@ export function AdFinal() {
           Your laptop. <span className="text-brand-yellow">Now with Windows.</span>
         </>
       }
-      body={`$${day.price} a day or $${week.price} a week. Students pay half. The Key is included.`}
+      body={`$${day.price} a day or $${week.price} a week. Students get 50% off. The Key is included.`}
     >
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <PrimaryButton href="#pricing">Get your Key</PrimaryButton>
