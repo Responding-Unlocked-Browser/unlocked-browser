@@ -24,14 +24,14 @@ export function NotFound() {
         </p>
 
         <div className="-mt-2 w-full max-w-xs opacity-80">
-          <SuperKey live={false} keyId="RUB-0000-0404" title="A Key with nothing on it" />
+          <SuperKey live={false} keyId="RUB-0000-0404" title="A Unlocked Key with nothing on it" />
         </div>
 
         <h1 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           This page isn&apos;t on your <mark className="marker">Key</mark>.
         </h1>
         <p className="mt-3 max-w-md text-pretty text-muted-foreground">
-          Wrong link, dead page, or it graduated early. Happens. Everything else is one click away.
+          It might have moved, or the link has a typo. Everything else is one click away.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -45,7 +45,7 @@ export function NotFound() {
             href="/features"
             className="inline-flex items-center gap-2 rounded-full border border-brand-navy/15 bg-card px-6 py-3 font-semibold text-brand-navy transition-colors hover:border-brand-blue/40 hover:bg-brand-ice focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           >
-            What the Key does <ArrowRight className="size-4" />
+            See what the Key does <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>

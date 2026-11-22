@@ -2,7 +2,6 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { site } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Responding Unlocked Browser | Windows 10 in a window",
-  description: site.description,
+  title: "Responding Unlocked Browser — Your Windows PC in the cloud",
+  description: "A cloud Windows PC that unlocks with a USB passkey. Plug in, and Windows opens for the days you bought.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

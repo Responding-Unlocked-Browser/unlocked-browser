@@ -4,8 +4,8 @@ import CheckoutClient from "@/components/sections/checkout-client";
 import { clampQty, getPlan } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Checkout | Unlocked Browser",
-  description: "Your Key ships free. Pick your days, verify your school email, and open a real Windows 10 PC in a window on the laptop you already own.",
+  title: "Checkout — Responding Unlocked Browser",
+  description: "Your Unlocked Key ships free with every order. Students get 50% off.",
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;

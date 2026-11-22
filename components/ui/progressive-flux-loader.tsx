@@ -40,7 +40,7 @@ export interface ProgressiveFluxLoaderProps {
    * via the `--flux-from` / `--flux-to` CSS variables.
    */
   gradient?: string;
-  /** Fires once when progress reaches `100`, in both controlled and uncontrolled modes. */
+  /** Fires once when progress reaches `100` — in both controlled and uncontrolled modes. */
   onComplete?: () => void;
   /** Classes for the root wrapper. */
   className?: string;

@@ -5,15 +5,7 @@ import { faq } from "@/lib/site";
 export default function FaqSection() {
   return (
     <Section id="faq" tone="ice">
-      <SectionHeading
-        eyebrow="FAQ"
-        title={
-          <>
-            Questions, answered with a <mark className="marker">straight face</mark>.
-          </>
-        }
-        description="It's a Windows 10 PC in a window. Here's everything else."
-      />
+      <SectionHeading eyebrow="FAQ" title="Questions" />
       <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-3">
         {faq.map(({ q, a }) => (
           <details key={q} className="group rounded-2xl border border-border bg-card px-6 py-5 open:shadow-sm">
@@ -25,10 +17,6 @@ export default function FaqSection() {
           </details>
         ))}
       </div>
-      <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-muted-foreground">
-        Inside the window is a real Windows 10 PC that runs your Windows apps. Follow your school&apos;s rules, including
-        exam rules.
-      </p>
     </Section>
   );
 }

@@ -1,23 +1,21 @@
-import HeroSection from "@/components/sections/hero-section";
-import AppsSection from "@/components/sections/apps-section";
-import StepsSection from "@/components/sections/steps-section";
-import FaqSection from "@/components/sections/faq-section";
+import { AdApps, AdFinal, AdHero, AdSteps, AdStudents } from "@/components/sections/ad-story";
 import PricingPreviewSection from "@/components/sections/pricing-preview-section";
+import FaqSection from "@/components/sections/faq-section";
 import AboutSection from "@/components/sections/about-section";
 
-// Four blocks, in the order a student asks the questions:
-// what is it → is it for me → how does it work → what does it cost.
-// The page ends on the offer; the questions sit just before it.
+// Told like a TV ad: one photo, one sentence per screen.
+// What it is → the 3 steps → the apps → student discount → price → questions → get your Key.
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <AppsSection />
-      <StepsSection />
-      <FaqSection />
-      {/* What the app is + how sign-in data is used: required by Google's OAuth branding review. */}
-      <AboutSection />
+      <AdHero />
+      <AdSteps />
+      <AdApps />
+      <AdStudents />
       <PricingPreviewSection />
+      <FaqSection />
+      <AboutSection />
+      <AdFinal />
     </>
   );
 }

@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@clerk/ui/themes/shadcn.css";
 
-/* Single (light) mode only. The .dark class is never applied, so dark: variants are inert. */
+/* Single (light) mode only — the .dark class is never applied, so dark: variants are inert. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
