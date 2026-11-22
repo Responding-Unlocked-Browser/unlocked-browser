@@ -16,9 +16,8 @@ copy. Do not lead with "cloud PC", "remote desktop", "streaming" or "server" eit
 > A real Windows 10 PC. In a window. On your desktop.
 
 The window is the product, the promise and the joke. It is not full screen. It is not a takeover. It sits there like any
-other app, so **the rest of your desktop is still yours**. Say that once, plainly, and stop. Do not list screenshots,
-alt-tab, tab switching or multitasking as features. The reader should work those out from "it's just a window" and feel
-clever for doing so. The visual (browser window + Notes window behind it) has to make the same point before they read.
+other app, so **the rest of your desktop is still yours**. Say that once, plainly, and stop. Don't pitch the window as a way to do anything during an exam.
+The visual (browser window + Notes window behind it) shows the same thing: your desktop is still there.
 
 Where the cloud goes:
 - Hero, apps, pricing, checkout, dashboard, footer: **window language only**, no VM/cloud/streaming infrastructure talk.
@@ -29,9 +28,8 @@ Where the cloud goes:
 All facts/prices: `lib/site.ts` (`site`, `apps`, `appGroups`, `faq`, `plans`, `membershipPerks`, `howItWorksNote`,
 `priceFor`, `studentPrice`…). Never hardcode prices or shared copy elsewhere.
 
-LockDown Browser IS listed (user's call) and the product is *clearly built around it*: describe it as compatible Windows
-software, wink hard, but never claim to defeat monitoring or proctoring. The joke is the implication; the claim is the
-legal risk. See **Copy** below.
+LockDown Browser IS listed (user's call) as compatible Windows software, plainly. Never claim, hint or joke that the
+product gets around exam monitoring or proctoring. See **Copy** below.
 
 ## Copy
 Voice: dry, deadpan, confident. Short sentences. One punchline, then move on. Write like a student who has already
@@ -39,20 +37,16 @@ survived the semester and is doing you a favour by explaining it. Audience: 18�
 corporate speak and to being talked down to. Contractions always. No exclamation marks. No emoji. No "revolutionary",
 "seamless", "supercharge", "unlock your potential".
 
-The running joke: **Responding Unlocked Browser is obviously the answer to LockDown Browser, but we only ever sell a
-window with a Windows 10 PC in it.** Plausible deniability is the brand. Use "officially / unofficially", "supposedly
-for school", "we'll let you connect the dots", "the implication is yours". Name LockDown Browser plainly in the hero,
-the app list and the FAQ: clarity sells. Never write the claims **"bypass", "undetected", "beats proctoring",
-"undetectable", "cheat-proof", "hack"** as product claims; the FAQ may ask "is this a bypass?" and answer with the
-official claim instead of a yes. The honest line is: *it's a real Windows 10 PC, LockDown Browser is a Windows app,
-and they were built for each other.* Say that; let the customer do the rest.
+LockDown Browser: name it plainly in the app list and the FAQ as a Windows app that runs on a real Windows 10 PC.
+No "officially / unofficially", no "connect the dots", no "the implication is yours", and never "bypass",
+"undetected", "beats proctoring", "undetectable", "cheat-proof" or "hack", not even as a joke or a question.
+Marketing the product as a way around exams is a legal and payments risk (Stripe, Google sign-in review, schools).
+The honest line: *it's a real Windows 10 PC; your school's exam rules and monitoring still apply.*
 
-The inference rule: **describe the window, never the exploit.** "Not full screen, not a takeover", "like any other
-app", "your desktop stays yours", "move it, resize it, minimise it". Do not write "you can screenshot", "switch
-windows", "alt-tab", "multitask" or "look things up". If the reader has to say "wait, so I could…" you got it right.
+Describe the window as a convenience: "not full screen, not a takeover", "like any other app", "move it, resize it,
+minimise it". Never tie it to exams, monitoring or proctoring.
 
-Thesis lines: "It's not a trick. It's a window." / "A whole PC. In one window." / "That's the whole claim. The rest is
-implication." / footer: "The implication is yours."
+Thesis lines: "It's not a trick. It's a window." / "A whole PC. In one window."
 
 Name: **Responding Unlocked Browser** (metadata, legal, footer copyright). **Unlocked Browser** in tight UI (header,
 dashboard sidebar, page titles). The hardware is always **the Key** / **your Key**, never "the SuperVM Key". Never

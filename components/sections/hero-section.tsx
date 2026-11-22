@@ -20,7 +20,7 @@ function WindowsMark({ className }: { className?: string }) {
 /**
  * The product in one picture: the Key goes into your laptop, a browser window opens on your desktop,
  * and inside that window is a whole Windows 10 PC. The Notes window behind it is the point: the rest
- * of your desktop is still there. Screenshots and window switching are for the viewer to work out.
+ * of your desktop is still there.
  */
 function HeroDevice() {
   return (
@@ -143,7 +143,7 @@ export default function HeroSection() {
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <div className="flex flex-col items-start gap-6">
           <h1 className="text-balance text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-5xl xl:text-6xl">
-            <span className="block">Your exam needs Windows.</span>
+            <span className="block">Your classes need Windows.</span>
             <span className="block">Your laptop doesn&apos;t have it.</span>
             <span className="block">
               <mark className="marker px-0!">We do.</mark>

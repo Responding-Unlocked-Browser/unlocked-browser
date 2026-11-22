@@ -41,8 +41,7 @@ export default function SiteFooter() {
             <Logo markClassName="size-8" className="text-lg" />
           </Link>
           <p className="max-w-xs text-sm text-muted-foreground">
-            {site.tagline} A real Windows 10 PC, in a window on your desktop, unlocked by a USB Key. The rest is
-            implication.
+            {site.tagline} A real Windows 10 PC, in a window on your desktop, unlocked by a USB Key.
           </p>
         </div>
         {columns.map((col) => (
@@ -57,7 +56,7 @@ export default function SiteFooter() {
         ))}
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
-        © {site.name}. Windows is a trademark of Microsoft. App names belong to their owners. The implication is yours.
+        © {site.name}. Windows is a trademark of Microsoft. App names belong to their owners.
       </p>
     </footer>
   );

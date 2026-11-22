@@ -9,10 +9,10 @@ export default function AboutSection() {
         <div>
           <h2 className="text-3xl font-semibold tracking-tight">What is {site.name}?</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            {site.name} rents students a Windows 11 computer that runs in the cloud. You get a USB drive, the Unlocked
-            Key, which pairs to your laptop. Plug it in, click Connect, and you can use Windows apps such as Canvas,
-            LockDown Browser, Minecraft, Microsoft Office and Adobe apps on a Mac, Chromebook or any other laptop. You pay
-            by the day or the week, and verified students get 50% off.
+            {site.name} rents students a real Windows 10 PC that opens in a window on their desktop. You get a USB
+            drive, the Key, which pairs to your laptop. Plug it in, click Connect, and you can use Windows apps such as
+            Canvas, LockDown Browser, Minecraft, Microsoft Office and Adobe apps on a Mac or Linux laptop. You pay by the
+            day or the week, and verified students get 50% off.
           </p>
         </div>
         <div>

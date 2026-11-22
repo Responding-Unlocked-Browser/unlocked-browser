@@ -12,7 +12,7 @@ export default function FaqSection() {
             Questions, answered with a <mark className="marker">straight face</mark>.
           </>
         }
-        description="Officially, it's a Windows 10 PC in a window. Unofficially, you're already connecting dots."
+        description="It's a Windows 10 PC in a window. Here's everything else."
       />
       <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-3">
         {faq.map(({ q, a }) => (
@@ -26,8 +26,8 @@ export default function FaqSection() {
         ))}
       </div>
       <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-muted-foreground">
-        Inside the window is a real Windows 10 PC. LockDown Browser is a Windows app. That&apos;s the whole claim. The rest
-        is implication.
+        Inside the window is a real Windows 10 PC that runs your Windows apps. Follow your school&apos;s rules, including
+        exam rules.
       </p>
     </Section>
   );

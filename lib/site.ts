@@ -13,10 +13,9 @@
 // BUSINESS MODEL (Whoop-style): you buy days or weeks of access; the Key ships free with it. The Key is the hero object.
 // PRICES (set by the user 2026-11-21): $100 a day, $200 a week. Verified students get 50% off everything ($50 a day / $100 a week).
 // COPY RULE: lead with the window, not the VM. Never say "VM" or "virtual machine"; say "PC in a window". Cloud only
-// appears in How it works and the terms, once the reader already pictures a window. People should work out for
-// themselves that they can switch windows and screenshot; never list those as features.
-// LockDown Browser: list it as compatible Windows software. The copy winks hard ("it's a Windows PC, connect the dots")
-// but never claims to defeat monitoring or proctoring. The joke is the implication; the claim is the legal risk.
+// appears in How it works and the terms, once the reader already pictures a window.
+// LockDown Browser: list it as compatible Windows software, plainly. Never claim, hint or joke that the product gets
+// around exam monitoring or proctoring: no "bypass", no "wink", no "connect the dots". Exam rules always apply.
 
 export const site = {
   name: "Responding Unlocked Browser",
@@ -57,8 +56,8 @@ export const faq = [
     a: "Days or weeks on a real Windows 10 PC that opens in a window on your desktop, plus a USB Key that unlocks it. The Key ships free and is included. Plug it in, click Connect, and the window is yours until the days run out.",
   },
   {
-    q: "So... is this a LockDown Browser bypass?",
-    a: "Officially: it's a real Windows 10 PC in a window, and LockDown Browser is a Windows app that runs on Windows PCs. Unofficially: read that sentence again, a little slower.",
+    q: "Does LockDown Browser work in it?",
+    a: "It's a Windows app, and this is a real Windows 10 PC, so you can install and run it like on any Windows PC. It isn't a way around anything: your school's exam rules and its monitoring still apply.",
   },
   {
     q: "I have a MacBook / Linux laptop. Does it still work?",
