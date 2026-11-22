@@ -17,18 +17,16 @@
 
 export const site = {
   name: "SuperVM",
-  tagline: "Windows on any laptop.",
+  tagline: "The PC your classes require. Without buying one.",
   description:
-    "A Windows PC in the cloud, unlocked by a USB Key. Plug the Key into your laptop, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe.",
+    "A Windows PC in the cloud, unlocked by a USB Key. Plug the Key into your laptop, click Connect, and run Photoshop, SolidWorks, MATLAB and Office.",
   email: "hello@respondingunlockedbrowser.com",
   nav: [
     { label: "How it works", href: "/#how-it-works" },
-    { label: "Apps", href: "/#apps" },
     { label: "Pricing", href: "/#pricing" },
-    { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Pick days or weeks", body: "$100 a day or $200 a week. Students get 50% off. The USB Key is included." },
+    { step: 1, title: "Pick days or weeks", body: "Buy only the time you need. The USB Key is included." },
     { step: 2, title: "Get your Key in the mail", body: "It ships free and arrives in 2–4 days." },
     { step: 3, title: "Plug in and click Connect", body: "Windows opens on your laptop. Your apps are ready to use." },
   ],
@@ -46,7 +44,7 @@ export const faq = [
   { q: "What am I buying?", a: "Days or weeks on a Windows PC that runs in the cloud, plus a USB Key that unlocks it. The Key is included." },
   { q: "How does the student discount work?", a: "Verify with your school email at checkout and you pay 50% less: $50 a day or $100 a week." },
   { q: "Which laptops work?", a: "Any laptop with a USB port and internet: Mac, Chromebook, Linux or Windows. The Key pairs to the first laptop you plug it into." },
-  { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Canvas, LockDown Browser, Minecraft, Photoshop, Premiere Pro, Office, SolidWorks and MATLAB. Always follow your school's rules for exams." },
+  { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Photoshop, Premiere Pro, Office, SolidWorks, MATLAB and Minecraft." },
   { q: "Can someone else use my Key?", a: "No. It works only with your laptop and your password. If you lose it, lock it from your account and order a replacement." },
   { q: "What happens when my days run out?", a: "Your Key stops connecting until you add more days." },
   { q: "How fast does the Key ship?", a: "Free shipping, 2–4 days." },
@@ -63,6 +61,16 @@ export const apps = [
   { name: "Microsoft Office", kind: "School", blurb: "Word, Excel and PowerPoint for Windows." },
   { name: "SolidWorks", kind: "Engineering", blurb: "3D design for engineering classes." },
   { name: "MATLAB", kind: "Engineering", blurb: "Math and data for STEM classes." },
+] as const;
+
+/** What students run through SuperVM, grouped for the home page. */
+export const appGroups = [
+  { kind: "Design", apps: "Photoshop, Premiere Pro, Illustrator" },
+  { kind: "Engineering", apps: "SolidWorks, MATLAB" },
+  { kind: "Office", apps: "Word, Excel and PowerPoint for Windows" },
+  { kind: "Games", apps: "Minecraft Java Edition, with mods" },
+  // Placeholder row: this copy is left to the team.
+  { kind: "Lorem ipsum", apps: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
 ] as const;
 
 /** Included with every plan. */
@@ -89,7 +97,7 @@ export type Plan = {
 };
 
 export const plans: Plan[] = [
-  { id: "day", name: "Day", unit: "day", days: 1, price: 100, max: 30, blurb: "For one exam, one project or one late night." },
+  { id: "day", name: "Day", unit: "day", days: 1, price: 100, max: 30, blurb: "For one project or one late night." },
   { id: "week", name: "Week", unit: "week", days: 7, price: 200, max: 16, blurb: "For finals week or a big project.", popular: true },
 ];
 
