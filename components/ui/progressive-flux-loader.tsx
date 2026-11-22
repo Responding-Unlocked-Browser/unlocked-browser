@@ -35,12 +35,12 @@ export interface ProgressiveFluxLoaderProps {
   /** Show the animated phase label above the bar. Default `true`. */
   showLabel?: boolean;
   /**
-   * CSS background for the bar fill. Defaults to the SuperVM brand blue → sky
+   * CSS background for the bar fill. Defaults to the Responding Unlocked Browser brand blue → sky
    * flux gradient. Pass any CSS background to replace it, or recolor the default
    * via the `--flux-from` / `--flux-to` CSS variables.
    */
   gradient?: string;
-  /** Fires once when progress reaches `100` — in both controlled and uncontrolled modes. */
+  /** Fires once when progress reaches `100`, in both controlled and uncontrolled modes. */
   onComplete?: () => void;
   /** Classes for the root wrapper. */
   className?: string;

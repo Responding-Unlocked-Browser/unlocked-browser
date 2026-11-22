@@ -24,7 +24,7 @@ type SuperKeyProps = {
 };
 
 /**
- * The SuperVM Key — the hero object of the brand. A USB-C flash drive with a
+ * The Key, the hero object of the Responding Unlocked Browser brand. A USB-C flash drive with a
  * yellow band, the globe-and-padlock mark, a status LED and a lanyard loop.
  * Pure SVG: scales to any width, no assets.
  */
@@ -32,10 +32,10 @@ export function SuperKey({
   colorway = "midnight",
   float = false,
   live = true,
-  keyId = "SVM-4F2A-91C7",
+  keyId = "RUB-4F2A-91C7",
   shadow = true,
   className,
-  title = "The SuperVM Key",
+  title = "The Responding Unlocked Browser Key",
 }: SuperKeyProps) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const c = keyColorways[colorway];
@@ -115,7 +115,7 @@ export function SuperKey({
           <path d="M19.5 18v-3.2a3 3 0 0 1 5.8-1.1" strokeWidth="1.8" />
         </g>
         <text x="132" y="86" fontSize="14" fontWeight="700" letterSpacing="3" fill={markInk} fontFamily="var(--font-sans), ui-sans-serif, system-ui">
-          SUPERVM
+          UNLOCKED
         </text>
         <text x="133" y="102" fontSize="7.5" letterSpacing="1.4" fill={markInk} opacity=".7" fontFamily="ui-monospace, Menlo, monospace">
           {keyId}

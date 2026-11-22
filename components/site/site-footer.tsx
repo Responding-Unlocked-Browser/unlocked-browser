@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 // Plain footer (pattern: 21st.dev meschacirung/footer-2): brand, three link columns, legal line.
 const columns = [
   {
-    title: "SuperVM",
+    title: "Unlocked Browser",
     links: [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Apps", href: "/#apps" },
@@ -40,7 +40,10 @@ export default function SiteFooter() {
           <Link href="/" aria-label={`${site.name} home`} className="w-fit">
             <Logo markClassName="size-8" className="text-lg" />
           </Link>
-          <p className="max-w-xs text-sm text-muted-foreground">{site.tagline} A cloud Windows PC, unlocked by your USB Key.</p>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            {site.tagline} A real Windows 10 PC, in a window on your desktop, unlocked by a USB Key. The rest is
+            implication.
+          </p>
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3 text-sm">
@@ -54,7 +57,7 @@ export default function SiteFooter() {
         ))}
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
-        © {site.name}. Windows is a trademark of Microsoft. App names belong to their owners.
+        © {site.name}. Windows is a trademark of Microsoft. App names belong to their owners. The implication is yours.
       </p>
     </footer>
   );

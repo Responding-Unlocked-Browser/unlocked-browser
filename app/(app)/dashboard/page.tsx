@@ -5,7 +5,7 @@ import { clampQty, getPlan, planLabel } from "@/lib/site";
 import { api } from "@/lib/api";
 import { auth } from "@clerk/nextjs/server";
 
-export const metadata: Metadata = { title: "Dashboard — SuperVM" };
+export const metadata: Metadata = { title: "Dashboard | Unlocked Browser" };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 

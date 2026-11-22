@@ -53,11 +53,14 @@ export default function SiteHeader() {
           <Link
             href="/"
             aria-label={`${site.name} home`}
-            className="flex items-center gap-2.5 rounded-full text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="flex items-center gap-2 rounded-full text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-2.5"
             onClick={() => setOpen(false)}
           >
-            <LogoMark className="size-9" title={site.name} />
-            <span className="text-[22px] font-semibold tracking-[-0.035em]">{site.name}</span>
+            <LogoMark className="size-9 sm:size-10" title={site.name} />
+            <span className="flex flex-col leading-none">
+              <span className="text-[7px] font-semibold uppercase tracking-[0.2em] text-brand-blue sm:text-[9px]">{site.wordmark.top}</span>
+              <span className="mt-0.5 whitespace-nowrap text-[13px] font-semibold tracking-[-0.035em] sm:text-[17px] lg:text-[20px]">{site.wordmark.bottom}</span>
+            </span>
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -100,7 +103,7 @@ export default function SiteHeader() {
             )}
             <Link
               href={CTA.href}
-              className="group hidden h-10 items-center gap-2 rounded-full bg-brand-yellow px-5 text-[15px] font-semibold text-brand-navy shadow-[0_8px_24px_-12px_rgb(242_183_5/0.8)] transition-colors hover:bg-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring min-[400px]:inline-flex lg:h-11"
+              className="group hidden h-10 items-center gap-2 rounded-full bg-brand-yellow px-5 text-[15px] font-semibold text-brand-navy shadow-[0_8px_24px_-12px_rgb(242_183_5/0.8)] transition-colors hover:bg-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring min-[480px]:inline-flex lg:h-11"
             >
               {CTA.label}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden />
