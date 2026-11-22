@@ -17,12 +17,15 @@ import * as React from "react"
 
 /* ===================== the water card ===================== */
 
-export type NimbusCardTheme = "sky" | "glass" | "deep"
+export type NimbusCardTheme = "blue" | "ice" | "navy"
 
 export const CARD_THEMES: Record<NimbusCardTheme, { a: number[]; b: number[]; w: number[]; fg: string; soft: string; back: string }> = {
-  sky: { a: [0.2, 0.62, 1], b: [0.0, 0.3, 0.82], w: [0.5, 0.92, 1], fg: "#FFFFFF", soft: "rgba(255,255,255,.72)", back: "linear-gradient(160deg,#2E9BFF,#0050CC)" },
-  glass: { a: [0.93, 0.97, 1], b: [0.72, 0.87, 0.99], w: [0.2, 0.74, 1], fg: "#0B132B", soft: "rgba(11,19,43,.62)", back: "linear-gradient(160deg,#EEF7FF,#B9DCF8)" },
-  deep: { a: [0.09, 0.15, 0.32], b: [0.02, 0.04, 0.12], w: [0.0, 0.6, 1], fg: "#F1F7FF", soft: "rgba(241,247,255,.66)", back: "linear-gradient(160deg,#16244A,#050A1C)" },
+  // brand blue body, sky water
+  blue: { a: [0.2, 0.4, 0.95], b: [0.07, 0.2, 0.62], w: [0.42, 0.58, 1], fg: "#FFFFFF", soft: "rgba(255,255,255,.74)", back: "linear-gradient(160deg,#3366F2,#12339E)" },
+  // ice body, brand-yellow water (the Key band)
+  ice: { a: [0.96, 0.97, 1], b: [0.86, 0.89, 0.98], w: [1, 0.83, 0.23], fg: "#0A1633", soft: "rgba(10,22,51,.62)", back: "linear-gradient(160deg,#F4F7FF,#DCE4FA)" },
+  // navy body, brand-blue water
+  navy: { a: [0.07, 0.13, 0.3], b: [0.024, 0.055, 0.133], w: [0.12, 0.31, 0.88], fg: "#EAF0FF", soft: "rgba(234,240,255,.68)", back: "linear-gradient(160deg,#16245A,#060E22)" },
 }
 
 const CARD_VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
@@ -48,9 +51,9 @@ void main(){
  float under=smoothstep(-.8,.8,sd);
  float depth=clamp(sd/uRes.y,0.,1.);
  vec2 n=vec2(surfY(p.x+1.)-s,1.);
- vec3 wc=mix(uW,uW*vec3(.35,.6,.85),depth*1.3);
+ vec3 wc=mix(uW,uW*uW,depth*1.3);
  float cs=caus(p*.042+vec2(uSlope*3.,uTime*.05),uTime*.9);
- wc+=vec3(.8,.96,1.)*smoothstep(.55,1.,cs)*.38*(1.-depth*.7);
+ wc+=vec3(.96,.97,1.)*smoothstep(.55,1.,cs)*.38*(1.-depth*.7);
  float bub=0.;
  for(int i=0;i<7;i++){float fi=float(i);float bx=uRes.x*(.1+.8*hash(vec2(fi,3.1)));float sp=30.+40.*hash(vec2(fi,7.7));
   float by=uRes.y-mod(uTime*sp+hash(vec2(fi,1.3))*uRes.y,uRes.y*1.2);float br=1.2+2.2*hash(vec2(fi,9.1));
@@ -59,9 +62,9 @@ void main(){
  wc+=vec3(1.)*bub*uBub;
  col=mix(col,mix(col,wc,.74),under);
  col+=vec3(1.)*(exp(-pow(sd+1.,2.)/2.)*.75+exp(-pow(sd-3.5,2.)/12.)*.14);
- col=mix(col,col+vec3(-.02,.06,.03),uOk);
+ col=mix(col,col+vec3(.05,.04,-.03),uOk);
  float ang=dot(uv-.5,normalize(vec2(1.,.55)))+uTilt.x*.32-uTilt.y*.22;
- vec3 irid=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+ang*1.7+uTime*.03));
+ vec3 irid=mix(vec3(.42,.58,1.),vec3(1.,.83,.23),.5+.5*cos(6.2831*(ang*1.7+uTime*.03)));
  float sheen=exp(-pow((ang-.06)/.07,2.))*.2+exp(-pow((ang+.3)/.025,2.))*.1;
  col+=mix(vec3(1.),irid,.5)*sheen;
  float rim=smoothstep(-7.,0.,d);
@@ -123,10 +126,10 @@ export type WaterCardProps = {
 const Chip = () => (
   <svg viewBox="0 0 40 30" width="100%" height="100%" aria-hidden="true">
     <defs>
-      <linearGradient id="nc-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F6E7B0" /><stop offset=".5" stopColor="#D9B865" /><stop offset="1" stopColor="#F3DE98" /></linearGradient>
+      <linearGradient id="nc-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF5CC" /><stop offset=".5" stopColor="#F2B705" /><stop offset="1" stopColor="#FFE27A" /></linearGradient>
     </defs>
-    <rect x=".5" y=".5" width="39" height="29" rx="6" fill="url(#nc-chip)" stroke="rgba(120,90,20,.35)" />
-    <path d="M14 .5v29M26 .5v29M.5 10h13.5M26 10h13.5M.5 20h13.5M26 20h13.5M14 15h12" stroke="rgba(120,90,20,.38)" fill="none" />
+    <rect x=".5" y=".5" width="39" height="29" rx="6" fill="url(#nc-chip)" stroke="rgba(10,22,51,.22)" />
+    <path d="M14 .5v29M26 .5v29M.5 10h13.5M26 10h13.5M.5 20h13.5M26 20h13.5M14 15h12" stroke="rgba(10,22,51,.26)" fill="none" />
   </svg>
 )
 
@@ -136,9 +139,11 @@ const Contactless = () => (
   </svg>
 )
 
-const Cloud = () => (
-  <svg viewBox="0 0 28 18" width="100%" height="100%" aria-hidden="true">
-    <path d="M7.5 17h13.2a5.3 5.3 0 0 0 .8-10.5A7.2 7.2 0 0 0 7.8 5.4 5.8 5.8 0 0 0 7.5 17Z" fill="currentColor" opacity=".92" />
+const Mark = () => (
+  <svg viewBox="0 0 32 32" width="100%" height="100%" fill="none" aria-hidden="true">
+    <g stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="14" cy="14" r="11" /><ellipse cx="14" cy="14" rx="4.6" ry="11" /><path d="M3.4 10.5h21.2M3.4 17.5h11" /></g>
+    <rect x="16.5" y="18" width="12" height="10" rx="2.4" fill="currentColor" />
+    <path d="M19.5 18v-3.2a3 3 0 0 1 5.8-1.1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 )
 
@@ -336,7 +341,7 @@ export const WaterCard = React.forwardRef<WaterCardHandle, WaterCardProps>(funct
           </div>
           <div className="nc-ui">
             <div className="nc-top">
-              <span className="nc-logo"><span className="nc-cloud"><Cloud /></span>supervm</span>
+              <span className="nc-logo"><span className="nc-cloud"><Mark /></span>supervm</span>
               <span className="nc-cl"><Contactless /></span>
             </div>
             <span className="nc-chip"><Chip /></span>
@@ -360,35 +365,35 @@ export const WaterCard = React.forwardRef<WaterCardHandle, WaterCardProps>(funct
 
 export const CARD_CSS = `
 .nc-scene{position:relative;perspective:1100px;flex:none;-webkit-tap-highlight-color:transparent}
-.nc-shadow{position:absolute;left:8%;right:8%;bottom:-6%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,40,100,.42),rgba(0,40,100,0));filter:blur(14px);z-index:0;pointer-events:none}
-.nc-scene[data-theme="deep"] .nc-shadow{background:radial-gradient(closest-side,rgba(0,10,40,.6),rgba(0,10,40,0))}
+.nc-shadow{position:absolute;left:8%;right:8%;bottom:-6%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,22,51,.4),rgba(10,22,51,0));filter:blur(14px);z-index:0;pointer-events:none}
+.nc-scene[data-theme="navy"] .nc-shadow{background:radial-gradient(closest-side,rgba(6,14,34,.6),rgba(6,14,34,0))}
 .nc-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;z-index:1}
 .nc-face{position:absolute;inset:0;border-radius:var(--nc-r);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:var(--nc-fg)}
 .nc-front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.nc-edge{position:absolute;inset:0;border-radius:var(--nc-r);transform:translateZ(-2.5px);background:rgba(160,200,235,.9);box-shadow:0 0 0 .6px rgba(255,255,255,.6)}
+.nc-edge{position:absolute;inset:0;border-radius:var(--nc-r);transform:translateZ(-2.5px);background:rgba(220,228,250,.92);box-shadow:0 0 0 .6px rgba(255,255,255,.6)}
 .nc-water{position:absolute;inset:0;display:block}
 .nc-fallback{display:none;position:absolute;inset:0}
 .nc-fallback>span{position:absolute;left:0;right:0;bottom:0;transition:height .6s ease}
 .nc-scene[data-gl="off"] .nc-water{display:none}
 .nc-scene[data-gl="off"] .nc-fallback{display:block}
-.nc-ui{position:absolute;inset:0;padding:7% 7.5% 6.5%;display:flex;flex-direction:column;font-family:ui-sans-serif,-apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;pointer-events:none}
+.nc-ui{position:absolute;inset:0;padding:7% 7.5% 6.5%;display:flex;flex-direction:column;font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;pointer-events:none}
 .nc-top{display:flex;justify-content:space-between;align-items:center}
 .nc-logo{display:inline-flex;align-items:center;gap:.35em;font-weight:650;font-size:1.06em;letter-spacing:-.02em}
-.nc-cloud{display:inline-block;width:1.55em;height:1em}
+.nc-cloud{display:inline-block;width:1.15em;height:1.15em}
 .nc-cl{display:inline-block;width:1.4em;height:1.4em;color:var(--nc-soft)}
 .nc-chip{display:block;width:13%;aspect-ratio:4/3;margin-top:8%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.nc-num{margin-top:auto;font-size:1.36em;font-weight:520;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 2px rgba(0,30,80,.18)}
+.nc-num{margin-top:auto;font-size:1.36em;font-weight:520;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 2px rgba(10,22,51,.18)}
 .nc-bottom{display:flex;align-items:flex-end;gap:7%;margin-top:5.5%}
 .nc-field{display:flex;flex-direction:column;gap:.25em;min-width:0}
 .nc-lbl{font-size:.56em;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--nc-soft)}
 .nc-val{font-size:.84em;font-weight:560;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nc-name{max-width:11em;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .nc-brand{margin-left:auto;font-weight:750;font-style:italic;font-size:1.02em;letter-spacing:.02em;white-space:nowrap}
-.nc-back{transform:translateZ(-5px) rotateY(180deg);background:var(--nc-back);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-family:ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif}
-.nc-stripe{position:absolute;left:0;right:0;top:12%;height:19%;background:linear-gradient(180deg,#0B132B,#1A2A50)}
+.nc-back{transform:translateZ(-5px) rotateY(180deg);background:var(--nc-back);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif}
+.nc-stripe{position:absolute;left:0;right:0;top:12%;height:19%;background:linear-gradient(180deg,#0A1633,#16245A)}
 .nc-sigrow{position:absolute;left:7%;right:7%;top:42%;display:flex;align-items:center;gap:4%}
-.nc-sig{flex:1;height:2.3em;border-radius:6px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.85) 0 6px,rgba(220,235,250,.85) 6px 12px)}
-.nc-cvc{min-width:3.6em;height:2.3em;display:grid;place-items:center;border-radius:6px;background:#fff;color:#0B132B;font-weight:650;font-style:italic;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.nc-sig{flex:1;height:2.3em;border-radius:6px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.85) 0 6px,rgba(234,240,255,.9) 6px 12px)}
+.nc-cvc{min-width:3.6em;height:2.3em;display:grid;place-items:center;border-radius:6px;background:#fff;color:#0A1633;font-weight:650;font-style:italic;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .nc-fine{position:absolute;left:7%;right:7%;bottom:8%;margin:0;font-size:.56em;color:var(--nc-soft);letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.nc-fallback>span{transition:none}}
 `
@@ -420,7 +425,6 @@ export type LiquidCheckoutProps = {
   cards?: LiquidWalletCard[]
   /** "auto" = form on wide screens, Wallet on narrow ones */
   layout?: "auto" | "form" | "wallet"
-  tone?: "light" | "dark"
   /** ms after success before the checkout is ready again (0 = stay) */
   resetAfter?: number
   sound?: boolean
@@ -431,18 +435,18 @@ export type LiquidCheckoutProps = {
 }
 
 const DEFAULT_CARDS: LiquidWalletCard[] = [
-  { id: "sky", label: "SuperVM Sky", theme: "sky", brand: "VISA", last4: "4242", holder: "Alex Rivera", expiry: "09/29" },
-  { id: "glass", label: "SuperVM Glass", theme: "glass", brand: "Mastercard", last4: "4444", holder: "Alex Rivera", expiry: "12/28" },
-  { id: "deep", label: "SuperVM Deep", theme: "deep", brand: "AMEX", last4: "0005", holder: "Alex Rivera", expiry: "01/30" },
+  { id: "blue", label: "SuperVM Blue", theme: "blue", brand: "VISA", last4: "4242", holder: "Alex Rivera", expiry: "09/29" },
+  { id: "ice", label: "SuperVM Ice", theme: "ice", brand: "Mastercard", last4: "4444", holder: "Alex Rivera", expiry: "12/28" },
+  { id: "navy", label: "SuperVM Navy", theme: "navy", brand: "AMEX", last4: "0005", holder: "Alex Rivera", expiry: "01/30" },
 ]
 
 /* ---------- card helpers ---------- */
 type Brand = { name: string; theme: NimbusCardTheme; groups: number[]; cvc: number }
 function brandOf(digits: string): Brand {
-  if (/^3[47]/.test(digits)) return { name: "AMEX", theme: "deep", groups: [4, 6, 5], cvc: 4 }
-  if (/^(5[1-5]|2[2-7])/.test(digits)) return { name: "Mastercard", theme: "glass", groups: [4, 4, 4, 4], cvc: 3 }
-  if (/^4/.test(digits)) return { name: "VISA", theme: "sky", groups: [4, 4, 4, 4], cvc: 3 }
-  return { name: "", theme: "sky", groups: [4, 4, 4, 4], cvc: 3 }
+  if (/^3[47]/.test(digits)) return { name: "AMEX", theme: "navy", groups: [4, 6, 5], cvc: 4 }
+  if (/^(5[1-5]|2[2-7])/.test(digits)) return { name: "Mastercard", theme: "ice", groups: [4, 4, 4, 4], cvc: 3 }
+  if (/^4/.test(digits)) return { name: "VISA", theme: "blue", groups: [4, 4, 4, 4], cvc: 3 }
+  return { name: "", theme: "blue", groups: [4, 4, 4, 4], cvc: 3 }
 }
 const maxLen = (b: Brand) => b.groups.reduce((a, n) => a + n, 0)
 function group(digits: string, b: Brand, fill = "") {
@@ -480,7 +484,7 @@ const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
 const FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uCard;uniform float uCardR;
 uniform vec4 uBox[2];uniform float uBoxR[2];uniform vec4 uSat[4];uniform vec4 uRip[6];uniform vec3 uMouse;uniform vec3 uFront;
-uniform float uDark;uniform float uAmb;uniform float uBlue;
+uniform float uAmb;uniform float uBlue;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 float dropD(vec2 p){float d=1e4;
@@ -506,23 +510,23 @@ void main(){
  float spec=pow(max(dot(reflect(-normalize(vec3(-.45,-.8,.85)),n),V),0.),70.);
  float spec2=pow(max(dot(reflect(-normalize(vec3(.6,.75,.7)),n),V),0.),22.)*.3;
  float fres=clamp((1.-n.z)*4.,0.,1.);
- vec3 irid=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+fres*.85+p.x*.0028+p.y*.0015+uTime*.035));
+ vec3 irid=mix(vec3(.42,.58,1.),vec3(1.,.83,.23),.5+.5*cos(6.2831*(fres*.85+p.x*.0028+p.y*.0015+uTime*.035)));
  float pm=smoothstep(1.,-1.,dp);float dm=smoothstep(1.,-1.,dd)*smoothstep(1.,-2.,dp);
- float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.11+.07*uDark+.08*uBlue);
- vec3 c=vec3(0.,.14,.36)*sh;float a=sh;
+ float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.11+.08*uBlue);
+ vec3 c=vec3(.04,.09,.2)*sh;float a=sh;
  float pa=clamp(pm*(fres*.5+spec*.9+spec2),0.,1.);
  c=mix(vec3(1.),irid,.5*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
- vec3 tint=mix(vec3(.80,.95,1.),vec3(.55,.82,1.),uDark);
+ vec3 tint=vec3(.92,.94,1.);
  float rim=dm*(1.-smoothstep(0.,8.,-dd));
  float cres=dm*smoothstep(.12,.55,dot(n.xy,normalize(vec2(.55,.85))))*smoothstep(0.,3.,-dd);
  float body=.5+.5*clamp(-n.y*3.,-1.,1.);
- float da=dm*(.26+.14*body)*(1.-.35*uDark);vec3 dc=mix(tint,vec3(1.),body*.6);
+ float da=dm*(.26+.14*body)*1.;vec3 dc=mix(tint,vec3(1.),body*.6);
  /* blue water while paying */
- vec3 bw=mix(vec3(.35,.86,1.),vec3(0.,.52,.98),clamp(.5-n.y*2.+th*.3,0.,1.));
+ vec3 bw=mix(vec3(.42,.58,1.),vec3(.12,.31,.88),clamp(.5-n.y*2.+th*.3,0.,1.));
  dc=mix(dc,bw,uBlue);da=mix(da,dm*.9,uBlue);
- float la=rim*.22;vec3 lc=mix(vec3(0.,.42,.78),vec3(.1,.55,.95),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
+ float la=rim*.22;vec3 lc=vec3(.12,.31,.88);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
  la=clamp(cres*.7+smoothstep(.6,1.,cs)*(.28+.25*uBlue)*th*dm,0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  la=clamp(dm*(spec*1.2+spec2*.5),0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  la=dm*smoothstep(-2.,0.,dd)*.4;dc=mix(vec3(1.),irid,.35)*la+dc*(1.-la);da=la+da*(1.-la);
@@ -558,14 +562,14 @@ function initGL(canvas: HTMLCanvasElement): GLC | null {
   gl.enableVertexAttribArray(loc)
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
   const u: Record<string, WebGLUniformLocation | null> = {}
-  for (const n of ["uRes", "uDpr", "uTime", "uCard", "uCardR", "uBox", "uBoxR", "uSat", "uRip", "uMouse", "uFront", "uDark", "uAmb", "uBlue"]) u[n] = gl.getUniformLocation(p, n)
+  for (const n of ["uRes", "uDpr", "uTime", "uCard", "uCardR", "uBox", "uBoxR", "uSat", "uRip", "uMouse", "uFront", "uAmb", "uBlue"]) u[n] = gl.getUniformLocation(p, n)
   return { gl, u }
 }
 
 type Phase = "edit" | "processing" | "success" | "error"
 
 /* ---------- the drop that lives on a glass panel ---------- */
-function useWater(panelRef: React.RefObject<HTMLElement | null>, canvasRef: React.RefObject<HTMLCanvasElement | null>, getTarget: () => Target | null, tone: "light" | "dark") {
+function useWater(panelRef: React.RefObject<HTMLElement | null>, canvasRef: React.RefObject<HTMLCanvasElement | null>, getTarget: () => Target | null) {
   const st = React.useRef({
     a: mkBox(), b: mkBox(), lead: 0 as 0 | 1, lagUntil: 0, sats: [] as Sat[], rips: [] as Rip[],
     mouse: { x: 0, y: 0, s: 0, on: false }, blue: 0, blueT: 0, moving: false, split: false, ready: false,
@@ -575,9 +579,6 @@ function useWater(panelRef: React.RefObject<HTMLElement | null>, canvasRef: Reac
   const targetRef = React.useRef(getTarget)
   // eslint-disable-next-line react-hooks/refs -- latest-props ref read only inside rAF loop
   targetRef.current = getTarget
-  const darkRef = React.useRef(0)
-  // eslint-disable-next-line react-hooks/refs -- latest-props ref read only inside rAF loop
-  darkRef.current = tone === "dark" ? 1 : 0
 
   const draw = React.useCallback(() => {
     const s = st.current
@@ -612,7 +613,6 @@ function useWater(panelRef: React.RefObject<HTMLElement | null>, canvasRef: Reac
     c.uniform4fv(u.uRip, rips)
     c.uniform3f(u.uMouse, s.mouse.x, s.mouse.y, s.mouse.s)
     c.uniform3f(u.uFront, head.x + head.w, s.reduce ? 0 : Math.min(Math.abs(head.vw) * 0.01, 3.5), 0)
-    c.uniform1f(u.uDark, darkRef.current)
     c.uniform1f(u.uAmb, s.reduce ? 0 : 1)
     c.uniform1f(u.uBlue, s.blue)
     c.clearColor(0, 0, 0, 0)
@@ -767,17 +767,15 @@ const Check = () => (
 
 /* ---------- styles ---------- */
 const LC_CSS = `
-.nimbus-pay{--p-fg:#0B132B;--p-soft:rgba(11,19,43,.6);--p-faint:rgba(11,19,43,.42);--p-line:rgba(11,19,43,.1);--p-tint:rgba(255,255,255,.18);--p-rim:rgba(255,255,255,.72);--p-err:#E5484D;
+.nimbus-pay{--p-fg:#0A1633;--p-soft:rgba(10,22,51,.6);--p-faint:rgba(10,22,51,.42);--p-line:rgba(10,22,51,.1);--p-tint:rgba(255,255,255,.18);--p-rim:rgba(255,255,255,.72);--p-err:#E5484D;
   position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:56px;width:100%;
-  font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--p-fg);-webkit-tap-highlight-color:transparent}
-.nimbus-pay[data-tone="dark"]{--p-fg:#F1F7FF;--p-soft:rgba(241,247,255,.66);--p-faint:rgba(241,247,255,.45);--p-line:rgba(241,247,255,.12);--p-tint:rgba(10,18,40,.3);--p-rim:rgba(255,255,255,.3)}
+  font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--p-fg);-webkit-tap-highlight-color:transparent}
 .nimbus-pay *{box-sizing:border-box}
 .lc-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
 .lc-panel{position:relative;isolation:isolate;width:380px;max-width:100%;padding:26px 24px 22px;border-radius:28px}
 .lc-glass{position:absolute;inset:0;border-radius:inherit;z-index:-2;background:var(--p-tint);
   -webkit-backdrop-filter:blur(14px) saturate(1.2) brightness(1.06);backdrop-filter:blur(14px) saturate(1.2) brightness(1.06);
-  box-shadow:inset 0 1px 1px var(--p-rim),inset 0 0 0 1px rgba(255,255,255,.2),0 22px 50px -24px rgba(0,40,90,.55),0 2px 6px rgba(0,40,90,.08)}
-.nimbus-pay[data-tone="dark"] .lc-glass{box-shadow:inset 0 1px 1px var(--p-rim),inset 0 0 0 1px rgba(255,255,255,.1),0 22px 50px -24px rgba(0,0,0,.7)}
+  box-shadow:inset 0 1px 1px var(--p-rim),inset 0 0 0 1px rgba(255,255,255,.2),0 22px 50px -24px rgba(10,22,51,.55),0 2px 6px rgba(10,22,51,.08)}
 .lc-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
 .nimbus-pay[data-gl="off"] .lc-water{display:none}
 .lc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
@@ -790,24 +788,25 @@ const LC_CSS = `
 .lc-f.lc-wide{grid-column:1/-1}
 .lc-l{font-size:12px;font-weight:600;color:var(--p-soft);letter-spacing:.01em}
 .lc-box{position:relative;display:flex;align-items:center;height:46px;border-radius:14px;
-  box-shadow:inset 0 0 0 1px var(--p-line),inset 0 1px 2px rgba(0,40,90,.06);background:rgba(255,255,255,.12);transition:box-shadow .25s}
-.nimbus-pay[data-tone="dark"] .lc-box{background:rgba(255,255,255,.04)}
+  box-shadow:inset 0 0 0 1px var(--p-line),inset 0 1px 2px rgba(10,22,51,.06);background:rgba(255,255,255,.12);transition:box-shadow .25s}
 .lc-box[data-invalid="true"]{box-shadow:inset 0 0 0 1.5px var(--p-err)}
-.lc-in{all:unset;box-sizing:border-box;width:100%;height:100%;padding:0 14px;font-size:15px;font-weight:520;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--p-fg);caret-color:#00A2FF}
+.lc-in{all:unset;box-sizing:border-box;width:100%;height:100%;padding:0 14px;font-size:15px;font-weight:520;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--p-fg);caret-color:#1F4FE0}
 .lc-in::placeholder{color:var(--p-faint);opacity:1}
 .lc-tag{position:absolute;right:12px;font-size:11px;font-weight:750;font-style:italic;letter-spacing:.02em;color:var(--p-soft);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .lc-tag[data-on="false"]{opacity:0;transform:scale(.6)}
 .lc-err{min-height:16px;margin-top:2px;font-size:12px;color:var(--p-err)}
 .lc-pay{position:relative;all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:4px;border-radius:999px;cursor:pointer;
   font-size:16px;font-weight:620;letter-spacing:-.01em;color:var(--p-fg);background-color:rgba(255,255,255,.2);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,162,255,.14),0 8px 20px -10px rgba(0,70,140,.45);transition:color .35s}
-.nimbus-pay[data-tone="dark"] .lc-pay{background-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.14),0 8px 20px -10px rgba(0,0,0,.6)}
-.lc-pay:focus-visible{outline:2px solid #00A2FF;outline-offset:3px}
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(242,183,5,.35),0 8px 20px -10px rgba(10,22,51,.35);transition:color .35s}
+.lc-pay:not([data-phase="processing"]):not([data-phase="success"]){background-color:rgba(255,212,59,.88);color:#0A1633}
+.lc-pay:not([data-phase="processing"]):not([data-phase="success"]):hover{background-color:rgba(242,183,5,.92)}
+.lc-pay[data-phase="processing"]{background-color:transparent}
+.lc-pay:focus-visible{outline:2px solid #1F4FE0;outline-offset:3px}
 .lc-pay{transition:color .35s,background-color .45s,box-shadow .45s}
 .lc-pay[data-phase="processing"],.lc-pay[data-phase="success"]{color:#fff;cursor:default}
 .nimbus-pay .lc-pay[data-phase="success"]{background-color:transparent;box-shadow:none}
 .lc-foot[data-ok="true"]{color:var(--p-fg);font-weight:600}
-.lc-ok-ico{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#18B26B;color:#fff}
+.lc-ok-ico{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1F4FE0;color:#fff}
 .lc-pay-label{display:inline-flex;align-items:center;gap:8px;transition:opacity .25s,transform .35s}
 .lc-pay[data-phase="success"] .lc-pay-label{gap:6px}
 .lc-check{stroke-dasharray:24;stroke-dashoffset:24;animation:lcDraw .5s .25s cubic-bezier(.3,0,.2,1) forwards}
@@ -821,7 +820,7 @@ const LC_CSS = `
 .nimbus-pay[data-layout="wallet"]{flex-direction:column;gap:22px}
 .lc-stack{position:relative;width:var(--lc-cw);margin:0 auto}
 .lc-slot{all:unset;position:absolute;left:0;top:0;cursor:pointer;border-radius:16px;transition:transform .6s cubic-bezier(.25,1.25,.35,1),filter .4s}
-.lc-slot:focus-visible{outline:2px solid #00A2FF;outline-offset:4px}
+.lc-slot:focus-visible{outline:2px solid #1F4FE0;outline-offset:4px}
 .lc-slot[aria-checked="false"]{filter:saturate(.9) brightness(.97)}
 .lc-rows{display:flex;flex-direction:column;margin-bottom:6px}
 .lc-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border-radius:16px;font-size:14px}
@@ -841,7 +840,6 @@ export function LiquidCheckout({
   onPay,
   cards = DEFAULT_CARDS,
   layout = "auto",
-  tone = "light",
   resetAfter = 3200,
   sound = false,
   note,
@@ -908,7 +906,7 @@ export function LiquidCheckout({
     return rel(boxRefs.current[focus] ?? boxRefs.current.number ?? null, 14, 2)
   }, [phase, mode, focus])
 
-  const water = useWater(panelRef, canvasRef, getTarget, tone)
+  const water = useWater(panelRef, canvasRef, getTarget)
 
   /* layout width */
   React.useLayoutEffect(() => {
@@ -1107,7 +1105,6 @@ export function LiquidCheckout({
     <div
       ref={rootRef}
       className={["nimbus-pay", className].filter(Boolean).join(" ")}
-      data-tone={tone}
       data-layout={mode}
       data-gl={water.gl ? "on" : "off"}
       style={{ ["--lc-cw" as string]: `${cw}px`, ...style }}
@@ -1212,7 +1209,7 @@ export function LiquidCheckout({
             <div className="lc-rows">
               <div className="lc-row" ref={rowRef}>
                 <span className="lc-row-k">Card</span>
-                <span className="lc-row-v"><span className="lc-mini" style={{ background: `var(--nc-back-${selected.theme}, ${selected.theme === "sky" ? "linear-gradient(160deg,#2E9BFF,#0050CC)" : selected.theme === "glass" ? "linear-gradient(160deg,#EEF7FF,#B9DCF8)" : "linear-gradient(160deg,#16244A,#050A1C)"})` }} />{selected.label} ·· {selected.last4}</span>
+                <span className="lc-row-v"><span className="lc-mini" style={{ background: CARD_THEMES[selected.theme].back }} />{selected.label} ·· {selected.last4}</span>
               </div>
               <div className="lc-row"><span className="lc-row-k">Total</span><span className="lc-row-v">{money}</span></div>
             </div>

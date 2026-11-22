@@ -3,8 +3,8 @@
 import * as React from "react"
 
 /**
- * Sticker Slap Footer — a loud, friendly studio footer: a cream frame, a
- * cobalt panel with three columns (jobs, office, contact), and a giant fat
+ * Sticker Slap Footer — a loud, friendly footer: a pale-blue frame, a
+ * brand-blue panel (SuperVM palette only: blue, navy, yellow, white) with three columns (jobs, office, contact), and a giant fat
  * script wordmark sinking into the bottom edge with die-cut stickers slapped
  * all over it.
  *
@@ -372,9 +372,9 @@ const CSS =
   ".ssf-st.is-drag{z-index:9}" +
   ".ssf-st.is-drag .ssf-st-btn{cursor:grabbing;transition:rotate .12s linear}" +
   ".ssf-st-lift{display:block;transition:transform .35s cubic-bezier(.2,1.5,.3,1),filter .35s}" +
-  ".ssf-st-lift{filter:drop-shadow(0 1px .5px rgba(10,16,60,.28)) drop-shadow(0 4px 6px rgba(10,16,60,.18))}" +
-  ".ssf-st-btn:hover .ssf-st-lift,.ssf-st-btn:focus-visible .ssf-st-lift{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 2px 1px rgba(10,16,60,.2)) drop-shadow(0 14px 16px rgba(10,16,60,.3))}" +
-  ".ssf-st.is-drag .ssf-st-lift{transform:translateY(-7%) scale(1.12);filter:drop-shadow(0 2px 1px rgba(10,16,60,.16)) drop-shadow(0 22px 22px rgba(10,16,60,.34))}" +
+  ".ssf-st-lift{filter:drop-shadow(0 1px .5px rgba(10,22,51,.28)) drop-shadow(0 4px 6px rgba(10,22,51,.18))}" +
+  ".ssf-st-btn:hover .ssf-st-lift,.ssf-st-btn:focus-visible .ssf-st-lift{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 2px 1px rgba(10,22,51,.2)) drop-shadow(0 14px 16px rgba(10,22,51,.3))}" +
+  ".ssf-st.is-drag .ssf-st-lift{transform:translateY(-7%) scale(1.12);filter:drop-shadow(0 2px 1px rgba(10,22,51,.16)) drop-shadow(0 22px 22px rgba(10,22,51,.34))}" +
   ".ssf-st-slap{display:block}" +
   ".ssf-st svg{width:100%;height:auto}" +
   ".ssf-sheen{transform:translateX(-130%);transition:transform 0s}" +
@@ -384,7 +384,7 @@ const CSS =
   ".ssf-credits{position:absolute;z-index:6;right:clamp(10px,1.2cqw,16px);bottom:clamp(10px,1.2cqw,16px)}" +
   ".ssf-pill{display:block;padding:.3em .8em .34em;border-radius:999px;background:var(--ssf-ink);color:var(--ssf-paper);font-size:clamp(12px,1cqw,14px);font-weight:600;transition:transform .4s cubic-bezier(.2,1.6,.3,1),background .2s}" +
   ".ssf-pill:hover{transform:rotate(-5deg) scale(1.06)}" +
-  ".ssf-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,80cqw);padding:14px 16px;border-radius:16px;background:var(--ssf-paper);color:var(--ssf-ink);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(10,16,60,.35);transform-origin:90% 100%;animation:ssf-popin .45s cubic-bezier(.2,1.5,.3,1)}" +
+  ".ssf-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,80cqw);padding:14px 16px;border-radius:16px;background:var(--ssf-paper);color:var(--ssf-ink);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(10,22,51,.35);transform-origin:90% 100%;animation:ssf-popin .45s cubic-bezier(.2,1.5,.3,1)}" +
   ".ssf-pop li{display:flex;flex-direction:column;padding:6px 0;font-size:13px;line-height:1.3}" +
   ".ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}" +
   ".ssf-pop b{font-size:11px;font-weight:600;opacity:.6;text-transform:lowercase}" +
@@ -463,9 +463,9 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         shape: <path d={BURST} />,
         art: (
           <>
-            <path d={BURST} fill="#ff6a2b" />
-            <path d={starPath(13, 44, 33, 60, 60, 0.2, 4)} fill="#ff8a4c" />
-            <ScriptText text={text ?? "wow"} cx={60} cy={58} w={62} color="#1b1230" stroke={3.4} />
+            <path d={BURST} fill="#F2B705" />
+            <path d={starPath(13, 44, 33, 60, 60, 0.2, 4)} fill="#FFD43B" />
+            <ScriptText text={text ?? "wow"} cx={60} cy={58} w={62} color="#0A1633" stroke={3.4} />
           </>
         ),
       }
@@ -474,7 +474,7 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         shape: <circle cx="60" cy="60" r="50" />,
         art: (
           <>
-            <circle cx="60" cy="60" r="50" fill="#9ab8ff" />
+            <circle cx="60" cy="60" r="50" fill="#1F4FE0" />
             <circle cx="60" cy="60" r="40" fill="none" stroke="#fff" strokeWidth="3" opacity=".9" />
             <ellipse cx="47" cy="50" rx="4" ry="7.5" fill="#fff" />
             <ellipse cx="73" cy="50" rx="4" ry="7.5" fill="#fff" />
@@ -493,10 +493,10 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         ),
         art: (
           <>
-            <path d={HEART} fill="#b0245e" />
+            <path d={HEART} fill="#1F4FE0" />
             <path d="M30 42Q32 30 45 29" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" opacity=".9" />
-            <path d={sparkle(100, 20, 14)} fill="#ffd0e3" />
-            <path d={sparkle(18, 92, 10)} fill="#ffd0e3" />
+            <path d={sparkle(100, 20, 14)} fill="#FFD43B" />
+            <path d={sparkle(18, 92, 10)} fill="#FFD43B" />
           </>
         ),
       }
@@ -505,8 +505,8 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         shape: <path d={BUBBLE} />,
         art: (
           <>
-            <path d={BUBBLE} fill="#ffb6e1" />
-            <ScriptText text={text ?? "hi!"} cx={60} cy={53} w={text ? 76 : 44} color="#8a1550" stroke={3.6} />
+            <path d={BUBBLE} fill="#FFD43B" />
+            <ScriptText text={text ?? "hi!"} cx={60} cy={53} w={text ? 76 : 44} color="#0A1633" stroke={3.6} />
           </>
         ),
       }
@@ -518,11 +518,11 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         shape: <>{petals}</>,
         art: (
           <>
-            <g fill="#ffd23f">{petals}</g>
-            <circle cx="60" cy="60" r="19" fill="#ff6a2b" />
-            <circle cx="53.5" cy="57" r="2.6" fill="#1b1230" />
-            <circle cx="66.5" cy="57" r="2.6" fill="#1b1230" />
-            <path d="M53 65Q60 71 67 65" fill="none" stroke="#1b1230" strokeWidth="3" strokeLinecap="round" />
+            <g fill="#FFD43B">{petals}</g>
+            <circle cx="60" cy="60" r="19" fill="#1F4FE0" />
+            <circle cx="53.5" cy="57" r="2.6" fill="#FFFFFF" />
+            <circle cx="66.5" cy="57" r="2.6" fill="#FFFFFF" />
+            <path d="M53 65Q60 71 67 65" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
           </>
         ),
       }
@@ -537,13 +537,13 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         ),
         art: (
           <>
-            <rect x="12" y="36" width="96" height="66" rx="16" fill="#1d1c22" />
-            <rect x="38" y="24" width="36" height="20" rx="6" fill="#1d1c22" />
+            <rect x="12" y="36" width="96" height="66" rx="16" fill="#0A1633" />
+            <rect x="38" y="24" width="36" height="20" rx="6" fill="#0A1633" />
             <circle cx="60" cy="70" r="24" fill="#fff" />
-            <circle cx="60" cy="70" r="17" fill="#1d1c22" />
-            <circle cx="60" cy="70" r="11" fill="#5b7cff" />
+            <circle cx="60" cy="70" r="17" fill="#0A1633" />
+            <circle cx="60" cy="70" r="11" fill="#6C95FF" />
             <circle cx="55" cy="65" r="4" fill="#fff" />
-            <rect x="86" y="46" width="12" height="7" rx="3" fill="#ffd23f" />
+            <rect x="86" y="46" width="12" height="7" rx="3" fill="#FFD43B" />
             <path d="M22 50H30" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".5" />
           </>
         ),
@@ -554,7 +554,7 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
         shape: <path d={BOLT} />,
         art: (
           <>
-            <path d={BOLT} fill="#ffd23f" />
+            <path d={BOLT} fill="#FFD43B" />
             <path d="M66 20L38 58" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".75" />
           </>
         ),
@@ -601,7 +601,7 @@ const linkProps = (href?: string) => ({
 type Placed = { x: number; y: number }
 
 export default function StickerSlapFooter({
-  wordmark = "sunny",
+  wordmark = "supervm",
   homeHref = "#",
   navLabel = "work",
   navHref = "#",
@@ -622,12 +622,12 @@ export default function StickerSlapFooter({
   credits = DEFAULT_CREDITS,
   height = "100svh",
   wordmarkMaxHeight = "50svh",
-  paper = "#f1ece4",
-  panel = "#4a6cf0",
-  ink = "#141414",
-  cream,
-  accent = "#ff6a2b",
-  fontSans = "'DM Sans', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  paper = "#EAF0FF",
+  panel = "#1F4FE0",
+  ink = "#0A1633",
+  cream = "#FFFFFF",
+  accent = "#FFD43B",
+  fontSans = "var(--font-sans), ui-sans-serif, system-ui, sans-serif",
   onStickerMove,
   className = "",
 }: StickerSlapFooterProps) {

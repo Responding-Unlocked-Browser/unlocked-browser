@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Single (light) mode only — the .dark class is never applied, so dark: variants are inert. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -102,40 +103,6 @@
   --sidebar-ring: #1F4FE0;
 }
 
-.dark {
-  --background: #060E22;
-  --foreground: #EEF2FF;
-  --card: #0D1A3A;
-  --card-foreground: #EEF2FF;
-  --popover: #0D1A3A;
-  --popover-foreground: #EEF2FF;
-  --primary: #6C95FF;
-  --primary-foreground: #060E22;
-  --secondary: #132652;
-  --secondary-foreground: #EEF2FF;
-  --muted: #10203F;
-  --muted-foreground: #9AA8CC;
-  --accent: #FFD43B;
-  --accent-foreground: #0A1633;
-  --destructive: #FF6B6F;
-  --border: rgb(255 255 255 / 0.1);
-  --input: rgb(255 255 255 / 0.14);
-  --ring: #6C95FF;
-  --chart-1: #6C95FF;
-  --chart-2: #FFD43B;
-  --chart-3: #1F4FE0;
-  --chart-4: #F2B705;
-  --chart-5: #EAF0FF;
-  --sidebar: #0D1A3A;
-  --sidebar-foreground: #EEF2FF;
-  --sidebar-primary: #6C95FF;
-  --sidebar-primary-foreground: #060E22;
-  --sidebar-accent: #132652;
-  --sidebar-accent-foreground: #EEF2FF;
-  --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #6C95FF;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -147,14 +114,6 @@
     @apply font-sans;
   }
 }
-/* ---- Marquee (3d-testimonials) ---- */
-@theme inline {
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-}
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap))); } }
-@keyframes marquee-vertical { from { transform: translateY(0); } to { transform: translateY(calc(-100% - var(--gap))); } }
-
 /* ---- Sign-in page ---- */
 @keyframes fadeSlideIn { to { opacity: 1; filter: blur(0px); transform: translateY(0px); } }
 @keyframes slideRightIn { to { opacity: 1; filter: blur(0px); transform: translateX(0px); } }
@@ -172,7 +131,6 @@
 .custom-checkbox:checked::after { content: ""; width: .35rem; height: .6rem; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
 @media (prefers-reduced-motion: reduce) { .animate-element, .animate-slide-right, .animate-testimonial { animation: none; opacity: 1; filter: none; transform: none; } }
 
-@keyframes security-key-off { to { opacity: 0; } }
 
 /* ---- Brand helpers ---- */
 /* Yellow marker highlight behind a word: <mark className="marker">key</mark> */

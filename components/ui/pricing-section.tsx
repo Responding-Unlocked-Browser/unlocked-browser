@@ -1,89 +1,104 @@
 "use client";
 
 import Link from "next/link";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { TimelineContent } from "@/components/ui/timeline-animation";
 import NumberFlow from "@number-flow/react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { TimelineContent } from "@/components/ui/timeline-animation";
+import { SuperKey } from "@/components/brand/super-key";
+import { Section, SectionHeading } from "@/components/brand/section-heading";
 import {
-  Calendar,
-  CheckCheck,
-  Cpu,
-  HardDrive,
-  History,
-  KeyRound,
-  LifeBuoy,
-  MonitorSmartphone,
-} from "lucide-react";
-import { motion } from "motion/react";
-import { useRef, useState, type ReactNode } from "react";
-import { maxDays, minDays, passes, priceForDays, pricePerDay, shippingDays } from "@/lib/site";
+  maxDays,
+  membershipPerks,
+  minDays,
+  passes,
+  priceForDays,
+  pricePerDay,
+  shippingDays,
+  type Pass,
+} from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-function featureIcon(text: string): ReactNode {
-  const t = text.toLowerCase();
-  if (t.includes("days of access")) return <Calendar size={20} />;
-  if (t.includes("key")) return <KeyRound size={20} />;
-  if (t.includes("storage")) return <HardDrive size={20} />;
-  if (t.includes("support")) return <LifeBuoy size={20} />;
-  if (t.includes("snapshot") || t.includes("backup")) return <History size={20} />;
-  if (t.includes("gpu") || t.includes("windows")) return <Cpu size={20} />;
-  return <MonitorSmartphone size={20} />;
-}
-
-const INCLUDES = [
-  "Every pass includes:",
-  "A new SuperVM Key, shipped free",
-  "Pairs to one computer — can't be cloned",
-  "One click into Windows 11 Pro",
-];
-
-type Mode = "passes" | "custom";
-
-const ModeSwitch = ({ onSwitch }: { onSwitch: (mode: Mode) => void }) => {
-  const [selected, setSelected] = useState<Mode>("passes");
-
-  const handleSwitch = (value: Mode) => {
-    setSelected(value);
-    onSwitch(value);
-  };
-
-  const pill = (value: Mode, label: ReactNode) => (
-    <button
-      type="button"
-      onClick={() => handleSwitch(value)}
-      aria-pressed={selected === value}
-      className={`relative z-10 w-fit sm:h-12 h-10 flex-shrink-0 rounded-full sm:px-6 px-3 sm:py-2 py-1 font-medium transition-colors ${
-        selected === value ? "text-white" : "text-muted-foreground hover:text-black"
-      }`}
-    >
-      {selected === value && (
-        <motion.span
-          layoutId={"mode-switch"}
-          className="absolute top-0 left-0 sm:h-12 h-10 w-full rounded-full border-4 shadow-sm shadow-blue-600 border-blue-600 bg-gradient-to-t from-blue-500 via-blue-400 to-blue-600"
-          transition={{ type: "spring", stiffness: 500, damping: 30 }}
-        />
-      )}
-      {label}
-    </button>
-  );
-
-  return (
-    <div className="flex justify-center">
-      <div className="relative z-50 mx-auto flex w-fit rounded-full bg-neutral-50 border border-gray-200 p-1">
-        {pill("passes", <span className="relative">Passes</span>)}
-        {pill(
-          "custom",
-          <span className="relative flex items-center gap-2">
-            Custom length
-            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-black">
-              {minDays}–{maxDays} days
-            </span>
-          </span>,
-        )}
-      </div>
-    </div>
-  );
+const reveal = {
+  visible: (i: number) => ({ y: 0, opacity: 1, filter: "blur(0px)", transition: { delay: i * 0.12, duration: 0.5 } }),
+  hidden: { y: 16, opacity: 0, filter: "blur(6px)" },
 };
 
+const lengthLabel: Record<Pass["id"], string> = {
+  month: "30 days",
+  semester: "About 4 months",
+  year: "12 months",
+};
+
+/* ---------- the product shot ---------- */
+
+function MembershipCard({ pass }: { pass: Pass }) {
+  const popular = !!pass.popular;
+  return (
+    <div
+      className={cn(
+        "relative flex h-full flex-col rounded-3xl border bg-card p-7",
+        popular ? "border-transparent ring-2 ring-brand-yellow shadow-[0_24px_60px_-30px_rgba(10,22,51,0.45)] lg:-translate-y-3" : "border-border",
+      )}
+    >
+      {popular && (
+        <span className="absolute -top-3 left-7 rounded-full bg-brand-yellow px-3 py-1 text-xs font-semibold text-brand-navy shadow-sm">
+          Most popular
+        </span>
+      )}
+
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-2xl font-semibold tracking-tight text-foreground">{pass.name}</h3>
+          <p className="mt-1 text-sm font-medium text-brand-blue">{lengthLabel[pass.id]}</p>
+        </div>
+        <SuperKey
+          className="w-20 shrink-0 -rotate-6"
+          colorway={popular ? "sun" : "midnight"}
+          shadow={false}
+          live={false}
+          title="SuperVM Key included"
+        />
+      </div>
+
+      <p className="mt-4 text-sm text-muted-foreground">{pass.blurb}</p>
+
+      <div className="mt-6 flex items-baseline gap-1.5">
+        <span className="text-5xl font-semibold tracking-tight text-foreground tabular-nums">${pass.price}</span>
+        <span className="text-sm text-muted-foreground">/ {pass.days} days</span>
+      </div>
+      <p className="mt-1 text-sm text-muted-foreground">
+        <span className="font-semibold text-foreground">${pricePerDay(pass)}</span> a day · Key ships free
+      </p>
+
+      <Link
+        href={`/checkout?pass=${pass.id}`}
+        className={cn(
+          "mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
+          popular
+            ? "bg-brand-yellow text-brand-navy hover:bg-brand-amber"
+            : "bg-brand-navy text-white hover:bg-brand-blue",
+        )}
+      >
+        Join — Key included <ArrowRight className="size-4" />
+      </Link>
+
+      <ul className="mt-7 space-y-3 border-t border-border pt-6">
+        {pass.features.map((feature) => (
+          <li key={feature} className="flex items-start gap-3 text-sm text-foreground">
+            <span className="mt-0.5 grid size-5 shrink-0 place-content-center rounded-full bg-brand-ice text-brand-blue">
+              <Check className="size-3.5" strokeWidth={3} />
+            </span>
+            {feature}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ---------- custom length ---------- */
 function CustomLength() {
   const [unit, setUnit] = useState<"days" | "weeks">("weeks");
   const [days, setDays] = useState(14);
@@ -97,256 +112,185 @@ function CustomLength() {
   const price = priceForDays(days);
 
   return (
-    <Card className="mx-auto max-w-xl border-neutral-200 bg-white ring-2 ring-blue-500">
-      <CardHeader className="text-left">
-        <h3 className="text-2xl font-semibold text-gray-900">Choose your own length</h3>
-        <p className="text-sm text-gray-600">
-          Need Windows for an odd number of days? Pick exactly how long. Your SuperVM Key ships
-          loaded with that many days — key and shipping included.
+    <div className="mx-auto mt-6 max-w-2xl rounded-3xl border border-border bg-card p-6 sm:p-8">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-xl font-semibold tracking-tight text-foreground">Pick your own length</h3>
+        <p className="text-sm text-muted-foreground">
+          Between {minDays} and {maxDays} days. Your SuperVM Key still ships free in {shippingDays}.
         </p>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="flex items-center justify-between gap-4">
-          <div className="inline-flex rounded-full border border-gray-200 bg-neutral-50 p-1 text-sm">
-            {(["days", "weeks"] as const).map((u) => (
-              <button
-                key={u}
-                type="button"
-                aria-pressed={unit === u}
-                onClick={() => {
-                  setUnit(u);
-                  if (u === "weeks") setDays(Math.max(7, Math.round(days / 7) * 7));
-                }}
-                className={`rounded-full px-4 py-1.5 font-medium capitalize transition-colors ${
-                  unit === u ? "bg-blue-600 text-white" : "text-gray-600 hover:text-black"
-                }`}
-              >
-                {u}
-              </button>
-            ))}
-          </div>
-          <label className="flex items-center gap-2 text-sm text-gray-600">
-            <input
-              type="number"
-              min={min}
-              max={max}
-              value={amount}
-              onChange={(e) => setAmount(parseInt(e.target.value, 10))}
-              className="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-right text-base font-semibold text-gray-900 tabular-nums"
-              aria-label={`Number of ${unit}`}
-            />
-            {unit}
-          </label>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="inline-flex rounded-full border border-border bg-background p-1 text-sm" role="group" aria-label="Unit">
+          {(["days", "weeks"] as const).map((u) => (
+            <button
+              key={u}
+              type="button"
+              aria-pressed={unit === u}
+              onClick={() => {
+                setUnit(u);
+                if (u === "weeks") setDays(Math.max(7, Math.round(days / 7) * 7));
+              }}
+              className={cn(
+                "rounded-full px-4 py-1.5 font-medium capitalize transition-colors",
+                unit === u ? "bg-brand-navy text-white" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {u}
+            </button>
+          ))}
         </div>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={amount}
-          onChange={(e) => setAmount(parseInt(e.target.value, 10))}
-          className="w-full accent-blue-600"
-          aria-label={`Number of ${unit}`}
-        />
-        <div className="flex items-end justify-between">
-          <div>
-            <span className="text-4xl font-semibold text-gray-900">
-              $<NumberFlow value={price} className="text-4xl font-semibold" />
+        <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="number"
+            min={min}
+            max={max}
+            value={amount}
+            onChange={(e) => setAmount(parseInt(e.target.value, 10))}
+            className="w-20 rounded-xl border border-border bg-background px-2 py-1.5 text-right text-base font-semibold text-foreground tabular-nums outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
+            aria-label={`Number of ${unit}`}
+          />
+          {unit}
+        </label>
+      </div>
+
+      <input
+        type="range"
+        min={min}
+        max={max}
+        value={amount}
+        onChange={(e) => setAmount(parseInt(e.target.value, 10))}
+        className="mt-5 w-full accent-brand-blue"
+        aria-label={`Number of ${unit}`}
+      />
+
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums">
+              $<NumberFlow value={price} />
             </span>
-            <span className="ml-1 text-gray-600">/{days} days</span>
-            <p className="text-xs text-gray-500">${(price / days).toFixed(2)}/day · key ships in {shippingDays}</p>
+            <span className="text-sm text-muted-foreground">/ {days} days</span>
           </div>
-          <Link
-            href={`/checkout?days=${days}`}
-            className="rounded-xl border border-blue-400 bg-gradient-to-t from-blue-500 to-blue-600 px-6 py-3 text-lg text-white shadow-lg shadow-blue-500"
-          >
-            Buy {days} days
-          </Link>
+          <p className="mt-1 text-sm text-muted-foreground">${(price / days).toFixed(2)} a day · Key included</p>
         </div>
-      </CardContent>
-    </Card>
+        <Link
+          href={`/checkout?days=${days}`}
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-yellow px-6 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        >
+          Join for {days} days <ArrowRight className="size-4" />
+        </Link>
+      </div>
+    </div>
   );
 }
 
 export interface PricingSectionProps {
-  /** Smaller top padding and no full-screen height, for embedding on the landing page. */
+  /** Landing-page embed: tighter, links to /pricing instead of the custom picker. */
   compact?: boolean;
-  /** Override the heading text before the highlighted word. */
-  heading?: string;
-  /** Highlighted word at the end of the heading. */
-  highlight?: string;
-  /** Sub-heading under the title. */
-  subheading?: string;
   id?: string;
 }
 
-export default function PricingSection({
-  compact = false,
-  heading = "Pick how many days you",
-  highlight = "need",
-  subheading = "Choose how many days or weeks you need. We ship your SuperVM Key, you plug it in, and you\u2019re one click from Windows. Key and shipping included.",
-  id,
-}: PricingSectionProps) {
-  const [mode, setMode] = useState<Mode>("passes");
-  const pricingRef = useRef<HTMLDivElement>(null);
+export default function PricingSection({ compact = false, id }: PricingSectionProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [custom, setCustom] = useState(false);
 
-  const revealVariants = {
-    visible: (i: number) => ({
-      y: 0,
-      opacity: 1,
-      filter: "blur(0px)",
-      transition: { delay: i * 0.25, duration: 0.5 },
-    }),
-    hidden: { filter: "blur(10px)", y: -20, opacity: 0 },
-  };
+  // Deep link (/pricing#custom-days, e.g. from checkout) opens the picker.
+  useEffect(() => {
+    if (compact) return;
+    const sync = () => {
+      if (window.location.hash === "#custom-days") setCustom(true);
+    };
+    const raf = requestAnimationFrame(sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, [compact]);
 
   return (
-    <section
-      id={id}
-      className={`px-4 ${compact ? "py-20" : "pt-20 pb-16 min-h-screen"} mx-auto relative overflow-hidden bg-neutral-100`}
-      ref={pricingRef}
-    >
-      <div
-        className="pointer-events-none absolute top-0 left-[10%] right-[10%] w-[80%] h-full z-0"
-        style={{
-          backgroundImage: `radial-gradient(circle at center, #206ce8 0%, transparent 70%)`,
-          opacity: 0.6,
-          mixBlendMode: "multiply",
-        }}
-      />
-
-      <div className="relative text-center mb-6 max-w-3xl mx-auto">
-        <TimelineContent
-          as="h2"
-          animationNum={0}
-          timelineRef={pricingRef}
-          customVariants={revealVariants}
-          className="md:text-6xl sm:text-4xl text-3xl font-medium text-gray-900 mb-4"
-        >
-          {heading}{" "}
-          <TimelineContent
-            as="span"
-            animationNum={1}
-            timelineRef={pricingRef}
-            customVariants={revealVariants}
-            className="border border-dashed border-blue-500 px-2 py-1 rounded-xl bg-blue-100 inline-block"
-          >
-            {highlight}
-          </TimelineContent>
+    <Section id={id} className="overflow-hidden">
+      <div ref={ref}>
+        <TimelineContent as="div" animationNum={0} timelineRef={ref} customVariants={reveal}>
+          <SectionHeading
+            eyebrow="Pricing"
+            title={<>Pick how long you need <mark className="marker">Windows</mark>.</>}
+            description="Every membership includes the USB Key, free shipping and your cloud Windows PC."
+          />
         </TimelineContent>
 
-        <TimelineContent
-          as="p"
-          animationNum={2}
-          timelineRef={pricingRef}
-          customVariants={revealVariants}
-          className="sm:text-base text-sm text-gray-600 sm:w-[70%] w-[85%] mx-auto"
-        >
-          {subheading}
-        </TimelineContent>
-      </div>
-
-      <TimelineContent
-        as="div"
-        animationNum={3}
-        timelineRef={pricingRef}
-        customVariants={revealVariants}
-        className="relative"
-      >
-        <ModeSwitch onSwitch={setMode} />
-      </TimelineContent>
-
-      {mode === "custom" ? (
-        <div className="relative py-6">
-          <CustomLength />
-        </div>
-      ) : (
-      <div className="relative grid md:grid-cols-2 xl:grid-cols-4 max-w-7xl gap-4 py-6 mx-auto">
-        {passes.map((pass, index) => {
-          const total = pass.price;
-          const href = `/checkout?pass=${pass.id}`;
-          return (
-            <TimelineContent
-              key={pass.id}
-              as="div"
-              animationNum={4 + index}
-              timelineRef={pricingRef}
-              customVariants={revealVariants}
-            >
-              <Card
-                className={`relative h-full border-neutral-200 ${
-                  pass.popular ? "ring-2 ring-blue-500 bg-blue-50" : "bg-white"
-                }`}
-              >
-                <CardHeader className="text-left">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-2xl font-semibold text-gray-900 mb-2">{pass.name}</h3>
-                    {pass.popular ? (
-                      <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">
-                        Popular
-                      </span>
-                    ) : (
-                      <span className="bg-emerald-50 border border-emerald-300 text-emerald-700 px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap">
-                        Key included
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm text-gray-600 mb-4">{pass.blurb}</p>
-                  <div className="flex items-baseline">
-                    <span className="text-4xl font-semibold text-gray-900">
-                      $<NumberFlow value={total} className="text-4xl font-semibold" />
-                    </span>
-                    <span className="text-gray-600 ml-1">/{pass.days} days</span>
-                  </div>
-                  <p className="text-xs text-gray-500">
-                    ${pricePerDay(pass)}/day · key ships in {shippingDays}
-                  </p>
-                </CardHeader>
-
-                <CardContent className="pt-0">
-                  <Link
-                    href={href}
-                    className={`block w-full text-center mb-6 p-4 text-lg rounded-xl text-white ${
-                      pass.popular
-                        ? "bg-gradient-to-t from-blue-500 to-blue-600 shadow-lg shadow-blue-500 border border-blue-400"
-                        : "bg-gradient-to-t from-neutral-900 to-neutral-600 shadow-lg shadow-neutral-900 border border-neutral-700"
-                    }`}
-                  >
-                    Get {pass.days} days
-                  </Link>
-                  <ul className="space-y-2 font-semibold py-5">
-                    {pass.features.map((feature) => (
-                      <li key={feature} className="flex items-center">
-                        <span className="text-neutral-800 grid place-content-center mt-0.5 mr-3">
-                          {featureIcon(feature)}
-                        </span>
-                        <span className="text-sm text-gray-600">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {!compact && (
-                    <div className="space-y-3 pt-4 border-t border-neutral-200">
-                      <h4 className="font-medium text-base text-gray-900 mb-3">{INCLUDES[0]}</h4>
-                      <ul className="space-y-2 font-semibold">
-                        {INCLUDES.slice(1).map((feature) => (
-                          <li key={feature} className="flex items-center">
-                            <span className="h-6 w-6 bg-green-50 border border-blue-500 rounded-full grid place-content-center mt-0.5 mr-3">
-                              <CheckCheck className="h-4 w-4 text-blue-500" />
-                            </span>
-                            <span className="text-sm text-gray-600">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+        {/* memberships */}
+        <div className="mt-16 grid gap-6 md:grid-cols-3 lg:mt-20">
+          {passes.map((pass, i) => (
+            <TimelineContent key={pass.id} as="div" animationNum={2 + i} timelineRef={ref} customVariants={reveal}>
+              <MembershipCard pass={pass} />
             </TimelineContent>
-          );
-        })}
+          ))}
+        </div>
+
+        {/* everything included */}
+        <TimelineContent
+          as="div"
+          animationNum={5}
+          timelineRef={ref}
+          customVariants={reveal}
+          className="mt-10 rounded-3xl bg-brand-ice p-6 sm:p-8"
+        >
+          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-blue">Everything included</h3>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {membershipPerks.map((perk) => (
+              <li key={perk} className="flex items-start gap-2.5 text-sm font-medium text-brand-navy">
+                <span className="mt-0.5 grid size-5 shrink-0 place-content-center rounded-full bg-brand-yellow text-brand-navy">
+                  <Check className="size-3.5" strokeWidth={3} />
+                </span>
+                {perk}
+              </li>
+            ))}
+          </ul>
+        </TimelineContent>
+
+        {/* custom length */}
+        <div id="custom-days" className="mt-10 scroll-mt-28 text-center">
+          {compact ? (
+            <Link
+              href="/pricing#custom-days"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:underline"
+            >
+              Need a specific number of days? <ArrowRight className="size-4" />
+            </Link>
+          ) : (
+            <>
+              <button
+                type="button"
+                aria-expanded={custom}
+                aria-controls="custom-days-panel"
+                onClick={() => setCustom((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-brand-blue hover:text-brand-blue"
+              >
+                Need a specific number of days?
+                <ChevronDown className={cn("size-4 transition-transform", custom && "rotate-180")} />
+              </button>
+              <AnimatePresence initial={false}>
+                {custom && (
+                  <motion.div
+                    id="custom-days-panel"
+                    key="custom"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="overflow-hidden text-left"
+                  >
+                    <CustomLength />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </>
+          )}
+        </div>
       </div>
-      )}
-    </section>
+    </Section>
   );
 }
 

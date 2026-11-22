@@ -18,10 +18,10 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   let purchase: { label: string; days: number } | null = null;
   if (Number.isFinite(daysParam) && daysParam > 0) {
     const days = Math.round(Math.min(maxDays, Math.max(minDays, daysParam)));
-    purchase = { label: `${days}-day pass`, days };
+    purchase = { label: `${days}-day membership`, days };
   } else if (activated) {
     const pass = getPass(activated);
-    purchase = { label: `${pass.name} pass`, days: pass.days };
+    purchase = { label: `${pass.name} membership`, days: pass.days };
   }
 
   return <DashboardClient purchase={purchase} />;

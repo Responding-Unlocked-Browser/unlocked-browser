@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, KeyRound, LockKeyhole, Truck } from "lucide-react";
+import { CheckCircle2, LockKeyhole, Truck } from "lucide-react";
 import { LiquidCheckout } from "@/components/ui/liquid-glass-checkout";
-import { LogoMark } from "@/components/site/logo";
+import { SuperKey } from "@/components/brand/super-key";
 import { getPass, passes, priceForDays, shippingDays } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type Props = { passId?: string; days?: number };
 
@@ -23,7 +24,7 @@ export default function CheckoutClient({ passId, days: customDays }: Props) {
   const pass = customDays ? null : getPass(passId);
   const days = pass ? pass.days : customDays!;
   const total = pass ? pass.price : priceForDays(days);
-  const name = pass ? pass.name : `${days} days`;
+  const name = pass ? `${pass.name} membership` : `${days}-day membership`;
   const activated = pass ? pass.id : `${days}d`;
 
   const [address, setAddress] = useState<Record<string, string>>({});
@@ -34,7 +35,7 @@ export default function CheckoutClient({ passId, days: customDays }: Props) {
 
   const onPay = async () => {
     if (missing.length) {
-      setShippingError(`Add your ${missing[0].label.toLowerCase()} so we can ship your key.`);
+      setShippingError(`Add your ${missing[0].label.toLowerCase()} so we can ship your Key.`);
       throw new Error("Add a shipping address first.");
     }
     setShippingError("");
@@ -44,73 +45,97 @@ export default function CheckoutClient({ passId, days: customDays }: Props) {
   };
 
   return (
-    <section className="min-h-[calc(100dvh-80px)] w-full bg-[#DCEBF5] px-4 py-16 text-[#0B132B]">
-      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+    <section className="min-h-[calc(100dvh-80px)] w-full bg-brand-ice/60 px-5 py-16 text-foreground sm:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
         <aside className="space-y-5">
-          <div className="rounded-3xl border border-white/60 bg-white/50 p-6 shadow-sm backdrop-blur">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#0B132B]/50">
-              <LogoMark className="size-5 text-[#0B132B]" /> Order summary
+          {/* order summary — the Key is the product */}
+          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+            <div className="relative bg-brand-navy px-6 pb-5 pt-6 text-white">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_45%,rgba(108,149,255,0.35),transparent_70%)]"
+              />
+              <span className="relative text-xs font-semibold uppercase tracking-[0.18em] text-brand-yellow">Order summary</span>
+              <SuperKey float className="relative mx-auto mt-4 max-w-[260px]" title="Your SuperVM Key" />
+              <p className="relative mt-3 flex items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium">
+                <Truck className="size-4 shrink-0 text-brand-yellow" />
+                Your Key ships free in {shippingDays}
+              </p>
             </div>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight">{name} of Windows</h1>
-            <p className="text-sm text-[#0B132B]/60">
-              {days} days · ${(total / days).toFixed(2)}/day
-            </p>
 
-            <dl className="mt-6 space-y-3 text-sm">
-              <div className="flex justify-between">
-                <dt>Windows 11 Pro cloud PC ({days} days)</dt>
-                <dd className="font-medium tabular-nums">${total}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="flex items-center gap-1.5">
-                  <KeyRound className="size-4" /> SuperVM Key + shipping
-                </dt>
-                <dd className="font-medium">Included</dd>
-              </div>
-              <div className="flex justify-between border-t border-[#0B132B]/10 pt-3 text-base">
-                <dt className="font-semibold">Total</dt>
-                <dd className="font-semibold tabular-nums">${total}</dd>
-              </div>
-            </dl>
+            <div className="p-6">
+              <h1 className="text-2xl font-semibold tracking-tight">{name}</h1>
+              <p className="text-sm text-muted-foreground">
+                {days} days of Windows 11 Pro · ${(total / days).toFixed(2)}/day
+              </p>
 
-            <p className="mt-5 flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2 text-sm">
-              <Truck className="size-4 shrink-0" /> Your SuperVM Key ships in {shippingDays}
-            </p>
-            <p className="mt-2 flex items-start gap-2 rounded-xl bg-white/70 px-3 py-2 text-sm">
-              <LockKeyhole className="mt-0.5 size-4 shrink-0" />
-              You&apos;ll set your key password on first plug-in. The key then pairs to that one computer.
-            </p>
+              <dl className="mt-6 space-y-3 text-sm">
+                <div className="flex justify-between gap-4">
+                  <dt>{name}</dt>
+                  <dd className="font-medium tabular-nums">${total}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>SuperVM Key</dt>
+                  <dd className="rounded-full bg-brand-butter px-2 py-0.5 text-xs font-semibold text-brand-navy">Included</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>Shipping</dt>
+                  <dd className="font-medium">Free</dd>
+                </div>
+                <div className="flex justify-between border-t border-border pt-3 text-base">
+                  <dt className="font-semibold">Total today</dt>
+                  <dd className="font-semibold tabular-nums">${total}</dd>
+                </div>
+              </dl>
 
-            <div className="mt-5 text-xs text-[#0B132B]/60">
-              Change length:{" "}
-              {passes.map((p) => (
-                <span key={p.id}>
+              <p className="mt-5 flex items-start gap-2 rounded-2xl bg-brand-ice px-3 py-2.5 text-sm text-brand-navy">
+                <LockKeyhole className="mt-0.5 size-4 shrink-0 text-brand-blue" />
+                You&apos;ll set your Key password the first time you plug it in. The Key then pairs to that one laptop.
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="mr-1">Change membership:</span>
+                {passes.map((p) => (
                   <Link
+                    key={p.id}
                     href={`/checkout?pass=${p.id}`}
-                    className={pass?.id === p.id ? "font-semibold underline" : "hover:underline"}
+                    className={cn(
+                      "rounded-full border px-2.5 py-1 font-medium transition-colors",
+                      pass?.id === p.id
+                        ? "border-brand-yellow bg-brand-yellow text-brand-navy"
+                        : "border-border hover:border-brand-blue hover:text-brand-blue",
+                    )}
                   >
                     {p.name}
                   </Link>
-                  {" · "}
-                </span>
-              ))}
-              <Link href="/pricing" className="hover:underline">
-                custom
-              </Link>
+                ))}
+                <Link
+                  href="/pricing#custom-days"
+                  className={cn(
+                    "rounded-full border px-2.5 py-1 font-medium transition-colors",
+                    !pass ? "border-brand-yellow bg-brand-yellow text-brand-navy" : "border-border hover:border-brand-blue hover:text-brand-blue",
+                  )}
+                >
+                  Custom
+                </Link>
+              </div>
             </div>
           </div>
 
           <form
-            className="rounded-3xl border border-white/60 bg-white/50 p-6 shadow-sm backdrop-blur"
+            className="rounded-3xl border border-border bg-card p-6 shadow-sm"
             onSubmit={(e: FormEvent) => e.preventDefault()}
             aria-labelledby="ship-heading"
           >
             <h2 id="ship-heading" className="text-sm font-semibold">
-              Ship my key to
+              Ship my Key to
             </h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {fields.map((f) => (
-                <label key={f.name} className={`flex flex-col gap-1 text-xs font-medium text-[#0B132B]/70 ${"wide" in f && f.wide ? "col-span-2" : ""}`}>
+                <label
+                  key={f.name}
+                  className={cn("flex flex-col gap-1 text-xs font-medium text-muted-foreground", "wide" in f && f.wide && "col-span-2")}
+                >
                   {f.label}
                   <input
                     name={f.name}
@@ -121,7 +146,7 @@ export default function CheckoutClient({ passId, days: customDays }: Props) {
                       setShippingError("");
                     }}
                     disabled={done}
-                    className="h-10 rounded-xl border border-[#0B132B]/10 bg-white/80 px-3 text-sm text-[#0B132B] outline-none focus:border-[#00A2FF]"
+                    className="h-11 rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
                   />
                 </label>
               ))}
@@ -145,9 +170,9 @@ export default function CheckoutClient({ passId, days: customDays }: Props) {
             onPay={onPay}
           />
           {done && (
-            <p role="status" className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium shadow-sm">
-              <CheckCircle2 className="size-4 text-emerald-600" />
-              Paid — your key ships in {shippingDays}. Taking you to your dashboard…
+            <p role="status" className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-medium shadow-sm ring-1 ring-border">
+              <CheckCircle2 className="size-4 text-brand-blue" />
+              You&apos;re in — your Key ships in {shippingDays}. Taking you to your dashboard…
             </p>
           )}
         </div>

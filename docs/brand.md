@@ -10,10 +10,14 @@ one click into Windows. Never claim the Key works on "any laptop" or moves betwe
 LockDown Browser IS listed (user's call): describe it only as compatible Windows exam software — never 'bypass', 'undetected', 'beat proctoring' or anything implying cheating.
 All facts/prices: `lib/site.ts` (`site`, `apps`, `membershipPerks`, `passes`, `priceForDays`…). Never hardcode prices.
 
+## ONE MODE ONLY
+There is no dark mode and no theme toggle. Design for the single light blue/yellow theme; don't write `dark:` variants,
+`prefers-color-scheme` logic, or `theme="auto"/"dark"` props (use light). Dark *sections* (navy bands) are fine.
+
 ## Colour — BLUE + YELLOW ONLY
 | token | hex | use |
 |---|---|---|
-| brand-navy | #0A1633 | text, dark sections, dark bg (#060E22 in dark mode) |
+| brand-navy | #0A1633 | text, navy sections |
 | brand-blue | #1F4FE0 | primary, links, key body |
 | brand-sky | #6C95FF | light blue accents, LED glow, dark-mode primary |
 | brand-ice | #EAF0FF | pale blue panels |

@@ -5,7 +5,7 @@ import { getPass, maxDays, minDays, passes } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Checkout — SuperVM",
-  description: "Choose your days and we ship your SuperVM Key.",
+  description: "Join SuperVM — your SuperVM Key ships free with your membership.",
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
@@ -25,7 +25,7 @@ async function Checkout({ searchParams }: { searchParams: SearchParams }) {
 
 export default function CheckoutPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<div className="min-h-[80vh]" />}>
+    <Suspense fallback={<div className="min-h-[80vh] bg-brand-ice/60" />}>
       <Checkout searchParams={searchParams} />
     </Suspense>
   );

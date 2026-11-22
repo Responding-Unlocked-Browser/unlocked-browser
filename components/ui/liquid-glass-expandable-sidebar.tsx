@@ -8,22 +8,22 @@ import { useGSAP } from "@gsap/react";
 
 /**
  * Liquid Glass Expandable Sidebar. MIT. Troy Lorents / Automate Flows.
- * A glass sidebar that expands from an icon rail into searchable, grouped navigation. The link list scrolls between the header and account so both remain reachable in short frames. Supports nested links, light and dark themes, and reduced motion.
+ * A glass sidebar that expands from an icon rail into searchable, grouped navigation. The link list scrolls between the header and account so both remain reachable in short frames. Supports nested links and reduced motion. One fixed theme (SuperVM palette).
  * Set activeId from your current route. Links work without a client router.
- * Omit theme to use your host's semantic colors. Supply glass and accent to tune the material.
+ * Uses the host's semantic colours; override the --gn-* CSS vars via `style`, plus glass and accent, to tune the material.
  * CSS glass remains available when SVG backdrop displacement is unavailable.
  */
 const navigationStyles = `
 .gn-scope {
-  --gn-card: var(--color-card, Canvas);
-  --gn-ink: var(--color-card-foreground, var(--color-foreground, CanvasText));
+  --gn-card: var(--color-card, #FFFFFF);
+  --gn-ink: var(--color-card-foreground, var(--color-foreground, #0A1633));
   --gn-muted: color-mix(in srgb, var(--gn-ink) 78%, var(--gn-card));
   --gn-accent: var(--color-primary, Highlight);
   --gn-ring: color-mix(in srgb, var(--color-ring, Highlight) 30%, var(--gn-ink));
   --gn-line: var(--color-border, color-mix(in srgb, var(--gn-ink) 25%, var(--gn-card)));
   --gn-tint: var(--gn-card);
-  --gn-edge-light: var(--color-glass-highlight, light-dark(Canvas, CanvasText));
-  --gn-shadow: var(--color-glass-shadow, light-dark(CanvasText, Canvas));
+  --gn-edge-light: var(--color-glass-highlight, #FFFFFF);
+  --gn-shadow: var(--color-glass-shadow, #0A1633);
   --gn-selection: color-mix(in srgb, var(--gn-accent) 15%, var(--gn-card));
   color: var(--gn-ink);
   font: inherit;
@@ -31,9 +31,6 @@ const navigationStyles = `
   max-inline-size: 100%;
 }
 
-.gn-scope[data-gn-theme="light"] { color-scheme: light; }
-.gn-scope[data-gn-theme="dark"] { color-scheme: dark; }
-.gn-scope[data-gn-theme] { --gn-card: Canvas; --gn-ink: CanvasText; --gn-ring: Highlight; }
 .gn-scope *, .gn-scope *::before, .gn-scope *::after { box-sizing: border-box; }
 .gn-scope [hidden] { display: none !important; }
 .gn-scope a { color: inherit; text-decoration: none; }
@@ -61,7 +58,7 @@ const navigationStyles = `
     inset 0 1px 1px color-mix(in srgb, var(--gn-edge-light) calc(var(--gn-edge) * 92%), transparent),
     inset 0 -1px 1px color-mix(in srgb, var(--gn-edge-light) calc(var(--gn-edge) * 60%), transparent),
     inset 0 7px 10px -7px color-mix(in srgb, var(--gn-edge-light) calc(var(--gn-bend) * 60%), transparent),
-    inset 0 -7px 10px -7px color-mix(in srgb, CanvasText calc(var(--gn-bend) * 24%), transparent),
+    inset 0 -7px 10px -7px color-mix(in srgb, var(--gn-shadow) calc(var(--gn-bend) * 24%), transparent),
     0 12px 24px -15px color-mix(in srgb, var(--gn-shadow) 50%, transparent);
 }
 
@@ -152,6 +149,7 @@ const navigationStyles = `
   box-shadow: inset 0 1px 1px color-mix(in srgb, var(--gn-edge-light) 60%, transparent);
 }
 .gn-sidebar-mark img { inline-size: 26px; block-size: 26px; object-fit: contain; }
+.gn-sidebar-mark svg { inline-size: 26px; block-size: 26px; }
 .gn-sidebar-brand-copy, .gn-sidebar-label { min-inline-size: 0; }
 .gn-sidebar-brand-copy strong, .gn-sidebar-label strong {
   display: block;
@@ -258,7 +256,7 @@ const navigationStyles = `
   flex: 0 0 4px;
   block-size: 4px;
   border-radius: 50%;
-  background: var(--gn-ink);
+  background: var(--gn-accent);
 }
 .gn-sidebar-disclosure[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .gn-sidebar-group .gn-sidebar-children {
@@ -278,7 +276,7 @@ const navigationStyles = `
   border-radius: 0 0 14px 14px;
 }
 .gn-sidebar-account[aria-current] { background: var(--gn-selection); }
-.gn-sidebar-avatar { border-radius: 50%; font-size: .6875rem; font-weight: 750; }
+.gn-sidebar-avatar { border-radius: 50%; font-size: .6875rem; font-weight: 750; background: var(--gn-accent); color: var(--gn-accent-ink, var(--color-accent-foreground, var(--gn-card))); }
 .gn-sidebar-account > svg { margin-inline-start: auto; }
 .gn-sidebar[data-expanded="false"] :is(.gn-sidebar-row a, .gn-sidebar-account) { justify-content: center; padding-inline: 0; }
 .gn-sidebar[data-expanded="false"] .gn-sidebar-row a[data-selected="true"]::after { position: absolute; inset-inline-end: 5px; }
@@ -341,7 +339,6 @@ type NavigationGlassProps = {
   /** Optional material overrides. Defaults are clear glass. */
   glass?: Partial<GlassSettings>;
   /** Omitting this inherits the host's scheme and semantic CSS variables. */
-  theme?: "light" | "dark";
   /** A CSS color override for the selection accent. */
   accent?: string;
   /** Motion defaults to on, subject to the visitor's reduced-motion setting. */
@@ -524,7 +521,7 @@ function useNavigationRefraction(scope: RefObject<HTMLDivElement | null>, distor
 }
 
 function NavigationGlass({
-  glass, theme, accent, motion = true, className = "", style, children,
+  glass, accent, motion = true, className = "", style, children,
 }: NavigationGlassProps & { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const material = clearNavigationGlass;
@@ -541,7 +538,7 @@ function NavigationGlass({
     ...style,
   } as CSSProperties;
   return (
-    <div ref={root} className={`gn-scope ${className}`} data-gn-theme={theme} data-motion={motion ? "on" : "off"} style={materialStyle}>
+    <div ref={root} className={`gn-scope ${className}`} data-motion={motion ? "on" : "off"} style={materialStyle}>
       <style>{navigationStyles}</style>
       {children}
     </div>

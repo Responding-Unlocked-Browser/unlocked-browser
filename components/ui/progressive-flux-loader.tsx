@@ -35,7 +35,7 @@ export interface ProgressiveFluxLoaderProps {
   /** Show the animated phase label above the bar. Default `true`. */
   showLabel?: boolean;
   /**
-   * CSS background for the bar fill. Defaults to the signature vivid blue → cyan
+   * CSS background for the bar fill. Defaults to the SuperVM brand blue → sky
    * flux gradient. Pass any CSS background to replace it, or recolor the default
    * via the `--flux-from` / `--flux-to` CSS variables.
    */
@@ -60,13 +60,13 @@ const DEFAULT_PHASES: ProgressiveFluxPhase[] = [
   { at: 100, label: "all done" },
 ];
 
-const FLUX_FROM = "var(--flux-from, #1d6ffb)";
-const FLUX_TO = "var(--flux-to, #74e1ff)";
+const FLUX_FROM = "var(--flux-from, #1F4FE0)";
+const FLUX_TO = "var(--flux-to, #6C95FF)";
 const FLUX_MID = `color-mix(in oklab, ${FLUX_FROM}, ${FLUX_TO})`;
 
 const DEFAULT_GRADIENT = `linear-gradient(90deg, ${FLUX_FROM} 0%, ${FLUX_MID} 35%, ${FLUX_TO} 55%, ${FLUX_MID} 78%, ${FLUX_FROM} 100%)`;
 
-const BAR_SHADOW = `0 0 18px color-mix(in oklab, ${FLUX_FROM} 55%, transparent), 0 0 32px color-mix(in oklab, ${FLUX_TO} 40%, transparent), inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(0, 40, 120, 0.35)`;
+const BAR_SHADOW = `0 0 18px color-mix(in oklab, ${FLUX_FROM} 55%, transparent), 0 0 32px color-mix(in oklab, ${FLUX_TO} 40%, transparent), inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(10, 22, 51, 0.35)`;
 
 const SHEEN_GRADIENT =
   "linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%)";
@@ -259,7 +259,7 @@ export function ProgressiveFluxLoader({
 
       <div
         className={cn(
-          "relative h-5 w-full overflow-hidden rounded-full bg-muted shadow-[inset_0_2px_3px_rgba(0,0,0,0.09),inset_0_-1px_2px_rgba(255,255,255,0.7)] dark:shadow-[inset_0_2px_3px_rgba(0,0,0,0.45),inset_0_-1px_2px_rgba(255,255,255,0.05)]",
+          "relative h-5 w-full overflow-hidden rounded-full bg-muted shadow-[inset_0_2px_3px_rgba(0,0,0,0.09),inset_0_-1px_2px_rgba(255,255,255,0.7)]",
           barClassName,
         )}
         role="progressbar"
