@@ -9,9 +9,9 @@ export function AdHero() {
   return (
     <AdScene
       priority
-      image="photo-1522202176988-66273c2fd55f"
-      imageAlt="Students working on their laptops together"
-      position="60% 40%"
+      image="photo-1543269865-cbf427effbad"
+      imageAlt="Smiling students working together on their laptops"
+      position="65% 35%"
       kicker="Cloud Windows PC + USB Key"
       title={
         <>

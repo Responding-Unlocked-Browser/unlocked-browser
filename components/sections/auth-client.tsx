@@ -12,10 +12,10 @@ function Showcase() {
     <div className="relative isolate flex h-full flex-col justify-end overflow-hidden bg-brand-navy p-10 text-white lg:p-12">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={unsplash("photo-1543269865-cbf427effbad", 1400)}
-        alt="Students studying together with laptops"
+        src={unsplash("photo-1531545514256-b1400bc00f31", 1400)}
+        alt="Students smiling at a laptop together"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
-        style={{ objectPosition: "40% 40%" }}
+        style={{ objectPosition: "35% 40%" }}
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-transparent" />
       <h2 className="max-w-md text-balance text-4xl font-semibold leading-[1.05] tracking-tight lg:text-5xl">
