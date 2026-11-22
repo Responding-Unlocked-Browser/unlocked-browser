@@ -13,39 +13,39 @@ type Plan = {
 
 const PLANS: Plan[] = [
   {
-    name: "Essentiel",
-    price: "29 €",
-    period: "/ mois",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    features: ["Lorem ipsum dolor", "Sit amet consectetur", "Adipiscing elit sed"],
-    cta: "Commencer",
+    name: "3 jours",
+    price: "19 €",
+    period: "au total",
+    description: "Un accès court pour une session d'étude ou d'examen.",
+    features: ["3 jours d'accès à la VM", "Clé USB personnelle incluse", "Livraison incluse"],
+    cta: "Choisir 3 jours",
   },
   {
-    name: "Pro",
-    price: "79 €",
-    period: "/ mois",
-    description: "Sed do eiusmod tempor incididunt ut labore et dolore magna.",
+    name: "1 semaine",
+    price: "39 €",
+    period: "au total",
+    description: "Sept jours pour réviser et passer vos épreuves sereinement.",
     features: [
-      "Tout Essentiel, plus :",
-      "Ut enim ad minim veniam",
-      "Quis nostrud exercitation",
-      "Ullamco laboris nisi",
-      "Aliquip ex ea commodo",
+      "7 jours d'accès à la VM",
+      "Clé USB personnelle incluse",
+      "Livraison incluse",
+      "Windows et LockDown Browser",
     ],
-    cta: "Choisir Pro",
+    cta: "Choisir 1 semaine",
     featured: true,
   },
   {
-    name: "Entreprise",
-    price: "Sur devis",
-    description: "Duis aute irure dolor in reprehenderit in voluptate velit.",
+    name: "4 semaines",
+    price: "79 €",
+    period: "au total",
+    description: "Un mois d'accès pour couvrir toute votre période d'examens.",
     features: [
-      "Tout Pro, plus :",
-      "Esse cillum dolore",
-      "Eu fugiat nulla pariatur",
-      "Excepteur sint occaecat",
+      "28 jours d'accès à la VM",
+      "Clé USB personnelle incluse",
+      "Livraison incluse",
+      "Windows et LockDown Browser",
     ],
-    cta: "Nous contacter",
+    cta: "Choisir 4 semaines",
   },
 ];
 
@@ -55,10 +55,10 @@ export default function Pricing() {
       <div className="container">
         <div className="section-head section-head--center">
           <span className="eyebrow">Tarifs</span>
-          <h2 className="section-title">Lorem ipsum, sans surprise.</h2>
+          <h2 className="section-title">La durée dont vous avez besoin. Rien de plus.</h2>
           <p className="section-lead">
-            Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe
-            eveniet.
+            Chaque formule comprend votre clé USB, son expédition et l’hébergement de votre VM
+            Windows dans le cloud.
           </p>
         </div>
 

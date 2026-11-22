@@ -2,16 +2,16 @@ import styles from "./Steps.module.css";
 
 const STEPS = [
   {
-    title: "Lorem ipsum",
-    text: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    title: "Choisissez votre durée",
+    text: "Commandez votre accès pour quelques jours ou plusieurs semaines. Nous préparons votre clé USB personnelle et l'expédions à votre adresse.",
   },
   {
-    title: "Dolor sit amet",
-    text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea.",
+    title: "Branchez et déverrouillez",
+    text: "Insérez votre clé dans votre ordinateur et saisissez votre mot de passe. À la première utilisation, elle se lie à cette machine uniquement.",
   },
   {
-    title: "Consectetur elit",
-    text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    title: "Lancez votre VM Windows",
+    text: "Connectez-vous en un clic à votre espace cloud. Ouvrez Windows et vos applications compatibles, dont LockDown Browser, et travaillez.",
   },
 ];
 
@@ -21,10 +21,10 @@ export default function Steps() {
       <div className="container">
         <div className="section-head section-head--center">
           <span className="eyebrow">Fonctionnement</span>
-          <h2 className="section-title">Lorem ipsum en trois étapes.</h2>
+          <h2 className="section-title">De la commande à Windows en trois étapes.</h2>
           <p className="section-lead">
-            At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis
-            praesentium voluptatum.
+            Votre accès arrive par la poste. La technique reste de notre côté, vous gardez une
+            expérience simple.
           </p>
         </div>
 

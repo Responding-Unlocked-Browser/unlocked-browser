@@ -16,7 +16,7 @@ export default function Footer() {
               <strong>{BRAND.short}</strong> Browser
             </span>
           </a>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+          <p>Une VM Windows dans le cloud. Une clé personnelle. Un accès en un clic.</p>
         </div>
 
         <nav aria-label="Navigation du pied de page">
@@ -34,17 +34,17 @@ export default function Footer() {
           <h2 className={styles.heading}>Contact</h2>
           <ul className={styles.links}>
             <li>
-              <a href="#contact">Demander une démo</a>
+              <a href="#contact">Commander une clé</a>
             </li>
-            <li>contact@lorem-ipsum.app</li>
-            <li>+33 1 23 45 67 89</li>
+            <li>contact@responding-unlocked.app</li>
+            <li>Support du lundi au vendredi</li>
           </ul>
         </div>
       </div>
 
       <div className={`container ${styles.bottom}`}>
         <p>
-          © {COPYRIGHT_YEAR} {BRAND.name}. Lorem ipsum dolor sit amet.
+          © {COPYRIGHT_YEAR} {BRAND.name}. Tous droits réservés.
         </p>
         <a href="#accueil">Retour en haut ↑</a>
       </div>

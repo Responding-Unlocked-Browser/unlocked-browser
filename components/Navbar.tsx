@@ -86,13 +86,13 @@ export default function Navbar() {
           })}
           <li className={styles.mobileCta}>
             <a href="#contact" className="btn btn-primary btn-block" onClick={close}>
-              Nous contacter
+              Commander ma clé
             </a>
           </li>
         </ul>
 
         <a href="#contact" className={`btn btn-primary ${styles.cta}`}>
-          Nous contacter
+          Commander ma clé
         </a>
 
         <button

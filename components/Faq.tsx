@@ -3,29 +3,29 @@ import styles from "./Faq.module.css";
 
 const QUESTIONS = [
   {
-    question: "Lorem ipsum dolor sit amet, consectetur adipiscing ?",
+    question: "Qu'est-ce que Responding Unlocked Browser ?",
     answer:
-      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "C'est un accès à une machine virtuelle Windows hébergée dans le cloud, compatible avec LockDown Browser. Vous vous connectez depuis votre ordinateur avec une clé USB personnelle et utilisez votre environnement Windows à distance.",
   },
   {
-    question: "Ut enim ad minim veniam, quis nostrud ?",
+    question: "Comment fonctionne la clé USB ?",
     answer:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+      "Chaque clé contient un identifiant unique et un accès chiffré, protégé par un mot de passe. À la première utilisation, elle se lie à votre ordinateur. Elle ne peut ensuite être utilisée sur une autre machine ni transmise à une autre personne.",
   },
   {
-    question: "Duis aute irure dolor in reprehenderit ?",
+    question: "Que comprend ma commande ?",
     answer:
-      "Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+      "Votre clé USB, son expédition et l'accès à votre VM Windows pour la durée choisie. Le prix affiché couvre le matériel, la livraison et l'hébergement cloud, sans abonnement mensuel.",
   },
   {
-    question: "Excepteur sint occaecat cupidatat non proident ?",
+    question: "Quand commence ma période d'accès ?",
     answer:
-      "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+      "Votre période commence à la première activation de votre clé, pas à la date de commande. Vous pouvez ainsi commander à l'avance et activer votre accès quand vous en avez besoin.",
   },
   {
-    question: "Sed ut perspiciatis unde omnis iste natus ?",
+    question: "Puis-je utiliser la clé sur un autre ordinateur ?",
     answer:
-      "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt.",
+      "Non. La clé est conçue pour rester liée au premier ordinateur sur lequel vous l'activez. Cette association protège votre accès et empêche le partage ou la duplication de la clé.",
   },
 ];
 
@@ -35,10 +35,9 @@ export default function Faq() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.head}>
           <span className="eyebrow">FAQ</span>
-          <h2 className="section-title">Lorem ipsum, vos questions.</h2>
+          <h2 className="section-title">Avant de brancher votre clé.</h2>
           <p className="section-lead">
-            Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-            laboriosam.
+            Livraison, sécurité, activation : les réponses aux questions que vous vous posez.
           </p>
           <a href="#contact" className="btn btn-outline btn-lg">
             Poser une question

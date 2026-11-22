@@ -9,9 +9,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Unlocked Browser — Lorem ipsum dolor sit amet",
+  title: "Responding Unlocked Browser — Votre PC Windows dans le cloud",
   description:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "Une VM Windows dans le cloud, compatible avec LockDown Browser. Une clé USB unique, un ordinateur, une connexion en un clic.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

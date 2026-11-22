@@ -7,6 +7,6 @@ export const NAV_ITEMS = [
 ] as const;
 
 export const BRAND = {
-  name: "Unlocked Browser",
-  short: "Unlocked",
+  name: "Responding Unlocked Browser",
+  short: "Responding Unlocked",
 } as const;

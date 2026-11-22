@@ -3,7 +3,7 @@ import { ArrowRight, Check, LockOpen, ShieldCheck } from "lucide-react";
 import logo from "@/public/logo.png";
 import styles from "./Hero.module.css";
 
-const HIGHLIGHTS = ["Lorem ipsum dolor", "Sit amet consectetur", "Adipiscing elit"];
+const HIGHLIGHTS = ["Compatible LockDown Browser", "Clé USB personnelle", "Windows dans le cloud"];
 
 export default function Hero() {
   return (
@@ -14,21 +14,22 @@ export default function Hero() {
         <div className={styles.copy}>
           <p className={styles.badge}>
             <span className={styles.badgeDot} />
-            Lorem ipsum dolor sit amet
+            Votre espace Windows, où que vous soyez
           </p>
 
           <h1 className={styles.title}>
-            Lorem ipsum dolor sit amet, <span>consectetur</span> adipiscing.
+            Un PC Windows dans le cloud. <span>Votre clé.</span> Un clic.
           </h1>
 
           <p className={styles.lead}>
-            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-            minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
+            Branchez votre clé USB, déverrouillez-la avec votre mot de passe et accédez à votre
+            VM Windows depuis votre ordinateur. Un environnement cloud compatible avec LockDown
+            Browser, prêt pour vos études.
           </p>
 
           <div className={styles.actions}>
             <a href="#contact" className="btn btn-primary btn-lg">
-              Demander une démo
+              Commander ma clé
               <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href="#solution" className="btn btn-outline-light btn-lg">
@@ -58,7 +59,7 @@ export default function Hero() {
               </span>
               <span className={styles.address}>
                 <LockOpen size={13} />
-                lorem-ipsum.app
+                responding-unlocked.app
               </span>
             </div>
 
@@ -91,8 +92,8 @@ export default function Hero() {
               <ShieldCheck size={20} />
             </span>
             <span>
-              <strong>Lorem ipsum</strong>
-              <small>Dolor sit amet elit</small>
+              <strong>Connexion sécurisée</strong>
+              <small>Votre clé. Votre ordinateur.</small>
             </span>
           </div>
         </div>
