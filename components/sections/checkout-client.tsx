@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, GraduationCap, LockKeyhole, Minus, Plus, Truck } from "lucide-react";
-import { LiquidCheckout } from "@/components/ui/liquid-glass-checkout";
+import { PaymentForm } from "@/components/ui/payment-form";
 import { SuperKey } from "@/components/brand/super-key";
 import { clampQty, getPlan, planLabel, plans, priceFor, shippingDays, studentDiscount } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -52,7 +52,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
   const onPay = async () => {
     if (missing.length) {
       setShippingError(`Add your ${missing[0].label.toLowerCase()} so we can ship your Key.`);
-      throw new Error("Add a shipping address first.");
+      throw new Error("Fill in where to ship your Key first.");
     }
     setShippingError("");
     await new Promise((r) => setTimeout(r, 1500));
@@ -230,18 +230,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
           </form>
         </aside>
 
-        <div className="flex flex-col items-center gap-6 lg:sticky lg:top-24">
-          <LiquidCheckout
-            key={`${plan.id}-${total}`}
-            amount={total}
-            currency="USD"
-            merchant="SuperVM"
-            note="Test mode · no real charge"
-            resetAfter={0}
-            layout="form"
-            style={{ flexDirection: "column", gap: 28 }}
-            onPay={onPay}
-          />
+        <div className="flex w-full max-w-md flex-col items-center gap-6 justify-self-center lg:sticky lg:top-24">
+          <PaymentForm amount={total} onPay={onPay} disabled={done} />
           {done && (
             <p role="status" className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-medium shadow-sm ring-1 ring-border">
               <CheckCircle2 className="size-4 text-brand-blue" />
