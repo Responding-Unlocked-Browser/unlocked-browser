@@ -27,9 +27,11 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/50 to-transparent" />
         <p className="max-w-md text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white">
-          Windows on <span className="text-brand-yellow">any laptop.</span>
+          It&apos;s not a trick. It&apos;s a <span className="text-brand-yellow">window.</span>
         </p>
-        <p className="mt-4 max-w-sm text-lg text-white/80">Plug in your Unlocked Key and click Connect.</p>
+        <p className="mt-4 max-w-sm text-lg text-white/80">
+          A real Windows 10 PC, in a window. Plug in the Key. Click Connect. Your Mac is welcome to watch.
+        </p>
       </div>
     </div>
   );
