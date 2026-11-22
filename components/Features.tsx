@@ -4,33 +4,33 @@ import styles from "./Features.module.css";
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: "Compatible LockDown Browser",
-    text: "Votre VM Windows exécute LockDown Browser dans un environnement cloud prêt à l'emploi pour vos sessions d'étude.",
+    title: "LockDown Browser compatible",
+    text: "Your Windows VM runs LockDown Browser in a ready-to-use cloud environment for your study sessions.",
   },
   {
     icon: Gauge,
-    title: "Connexion en un clic",
-    text: "Pas de réglages interminables : votre clé vous identifie et la plateforme lance votre espace Windows.",
+    title: "One-click connection",
+    text: "No endless setup: your key identifies you and the platform launches your Windows workspace.",
   },
   {
     icon: Globe,
-    title: "Une clé qui ne se partage pas",
-    text: "Votre clé USB est associée à un seul ordinateur. Son identifiant unique et son chiffrement empêchent sa réutilisation par une autre personne.",
+    title: "A key that cannot be shared",
+    text: "Your USB key is linked to a single computer. Its unique ID and encryption prevent another person from reusing it.",
   },
   {
     icon: SlidersHorizontal,
-    title: "Protégée par votre mot de passe",
-    text: "Votre mot de passe déverrouille votre accès chiffré. La clé seule ne suffit pas à ouvrir votre session.",
+    title: "Protected by your password",
+    text: "Your password unlocks your encrypted access. The key alone is not enough to open your session.",
   },
   {
     icon: Layers,
-    title: "Un vrai environnement Windows",
-    text: "Travaillez dans Windows depuis votre ordinateur, avec vos applications compatibles et vos habitudes.",
+    title: "A real Windows environment",
+    text: "Work in Windows from your computer, with your compatible applications and familiar workflow.",
   },
   {
     icon: Headset,
-    title: "Une formule à votre rythme",
-    text: "Choisissez quelques jours ou plusieurs semaines selon votre calendrier universitaire, sans abonnement imposé.",
+    title: "A plan that fits your schedule",
+    text: "Choose a few days or several weeks around your academic calendar, with no required subscription.",
   },
 ];
 
@@ -39,11 +39,11 @@ export default function Features() {
     <section id="fonctionnalites" className={`section ${styles.section}`}>
       <div className="container">
         <div className="section-head section-head--center">
-          <span className="eyebrow">Fonctionnalités</span>
-          <h2 className="section-title">Tout ce qu’il faut pour travailler librement.</h2>
+          <span className="eyebrow">Features</span>
+          <h2 className="section-title">Everything you need to work your way.</h2>
           <p className="section-lead">
-            Une infrastructure cloud et une clé personnelle réunies dans une expérience simple,
-            pensée pour les étudiants.
+            Cloud infrastructure and a personal key come together in a simple experience designed
+            for students.
           </p>
         </div>
 

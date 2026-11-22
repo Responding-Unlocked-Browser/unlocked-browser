@@ -3,24 +3,24 @@ import styles from "./Solution.module.css";
 
 const POINTS = [
   {
-    title: "Un Windows complet, hébergé dans le cloud",
-    text: "Retrouvez un environnement Windows familier depuis votre ordinateur et utilisez les logiciels compatibles dont vous avez besoin.",
+    title: "A full Windows desktop, hosted in the cloud",
+    text: "Access a familiar Windows environment from your computer and use the compatible software you need.",
   },
   {
-    title: "Une clé unique, liée à un seul ordinateur",
-    text: "Chaque clé possède un identifiant unique et se verrouille sur votre machine à la première utilisation. Elle ne peut pas être dupliquée ni utilisée ailleurs.",
+    title: "One unique key, linked to a single computer",
+    text: "Each key has a unique ID and locks to your device on first use. It cannot be copied or used on another computer.",
   },
   {
-    title: "Un accès simple, sans configuration",
-    text: "Branchez la clé, saisissez votre mot de passe et lancez votre VM en un clic. Le backend gère le reste.",
+    title: "Simple access, no setup required",
+    text: "Plug in your key, enter your password, and launch your VM in one click. Our backend handles the rest.",
   },
 ];
 
 const STATS = [
-  { value: "1 clic", label: "Pour lancer votre VM" },
-  { value: "1 clé", label: "Pour un seul ordinateur" },
-  { value: "100 %", label: "Hébergé dans le cloud" },
-  { value: "24/7", label: "Accès pendant votre formule" },
+  { value: "1 click", label: "To launch your VM" },
+  { value: "1 key", label: "Linked to one computer" },
+  { value: "100%", label: "Hosted in the cloud" },
+  { value: "24/7", label: "Access throughout your plan" },
 ];
 
 export default function Solution() {
@@ -28,14 +28,12 @@ export default function Solution() {
     <section id="solution" className="section">
       <div className={`container ${styles.grid}`}>
         <div>
-          <span className="eyebrow">La solution</span>
-          <h2 className="section-title">
-            Votre ordinateur ouvre la porte. Le cloud fait le reste.
-          </h2>
+          <span className="eyebrow">The solution</span>
+          <h2 className="section-title">Your computer opens the door. The cloud does the rest.</h2>
           <p className="section-lead">
-            Responding Unlocked Browser vous donne accès à une machine virtuelle Windows dans le
-            cloud. Compatible avec LockDown Browser, elle vous accompagne dans vos études sans
-            installation complexe sur votre ordinateur.
+            Responding Unlocked Browser gives you access to a Windows virtual machine in the
+            cloud. Compatible with LockDown Browser, it supports your studies without a complex
+            installation on your computer.
           </p>
 
           <ul className={styles.points}>
@@ -52,7 +50,7 @@ export default function Solution() {
         </div>
 
         <div className={styles.panel}>
-          <p className={styles.panelLabel}>Votre espace, en toute simplicité</p>
+          <p className={styles.panelLabel}>Your workspace, made simple</p>
           <dl className={styles.stats}>
             {STATS.map((stat) => (
               <div key={stat.label} className={styles.stat}>
@@ -62,8 +60,8 @@ export default function Solution() {
             ))}
           </dl>
           <p className={styles.panelNote}>
-            Une clé chiffrée, protégée par mot de passe. Une VM attribuée à votre compte pour la
-            durée choisie. Vous gardez le contrôle de votre accès.
+            An encrypted, password-protected key. A VM assigned to your account for your chosen
+            period. You stay in control of your access.
           </p>
         </div>
       </div>

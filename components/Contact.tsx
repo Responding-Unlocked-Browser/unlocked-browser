@@ -6,14 +6,14 @@ import styles from "./Contact.module.css";
 
 const DETAILS = [
   { icon: Mail, label: "contact@responding-unlocked.app" },
-  { icon: Phone, label: "Du lundi au vendredi, de 9 h à 18 h" },
-  { icon: MapPin, label: "Livraison de votre clé à votre adresse" },
+  { icon: Phone, label: "Monday to Friday, 9 AM–6 PM" },
+  { icon: MapPin, label: "Your key delivered to your address" },
 ];
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
 
-  // Aucun envoi réel : le formulaire est une maquette.
+  // No actual submission: this form is a mockup.
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSent(true);
@@ -27,10 +27,10 @@ export default function Contact() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
           <span className={`eyebrow ${styles.eyebrow}`}>Contact</span>
-          <h2 className="section-title">Prêt à ouvrir votre espace Windows ?</h2>
+          <h2 className="section-title">Ready to open your Windows workspace?</h2>
           <p className={styles.lead}>
-            Indiquez la durée souhaitée et vos coordonnées de livraison. Nous préparons votre
-            commande et revenons vers vous pour finaliser l’expédition de votre clé.
+            Tell us how long you need access and where to ship your key. We will prepare your
+            order and get back to you to finalize delivery.
           </p>
 
           <ul className={styles.details}>
@@ -49,25 +49,25 @@ export default function Contact() {
           {sent ? (
             <div className={styles.success} role="status">
               <CircleCheck size={44} aria-hidden="true" />
-              <h3>Merci, message reçu.</h3>
-              <p>Votre demande a bien été enregistrée. Nous revenons vers vous rapidement.</p>
+              <h3>Thanks, we got your message.</h3>
+              <p>Your request has been recorded. We will get back to you shortly.</p>
               <button type="button" className="btn btn-outline" onClick={() => setSent(false)}>
-                Envoyer un autre message
+                Send another message
               </button>
             </div>
           ) : (
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.row}>
                 <label className={styles.field}>
-                  <span>Nom</span>
+                  <span>Name</span>
                   <input name="name" type="text" autoComplete="name" required />
                 </label>
                 <label className={styles.field}>
-                  <span>Durée souhaitée</span>
-                  <select name="duration" defaultValue="1 semaine" required>
-                    <option>3 jours</option>
-                    <option>1 semaine</option>
-                    <option>4 semaines</option>
+                  <span>Access period</span>
+                  <select name="duration" defaultValue="1 week" required>
+                    <option>3 days</option>
+                    <option>1 week</option>
+                    <option>4 weeks</option>
                   </select>
                 </label>
               </div>
@@ -76,15 +76,15 @@ export default function Contact() {
                 <input name="email" type="email" autoComplete="email" required />
               </label>
               <label className={styles.field}>
-                <span>Message (facultatif)</span>
+                <span>Message (optional)</span>
                 <textarea
                   name="message"
                   rows={4}
-                  placeholder="Votre adresse de livraison ou votre question"
+                  placeholder="Your shipping address or question"
                 />
               </label>
               <button type="submit" className="btn btn-primary btn-lg btn-block">
-                Envoyer
+                Send request
                 <Send size={18} aria-hidden="true" />
               </button>
             </form>

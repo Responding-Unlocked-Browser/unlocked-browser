@@ -3,29 +3,29 @@ import styles from "./Faq.module.css";
 
 const QUESTIONS = [
   {
-    question: "Qu'est-ce que Responding Unlocked Browser ?",
+    question: "What is Responding Unlocked Browser?",
     answer:
-      "C'est un accès à une machine virtuelle Windows hébergée dans le cloud, compatible avec LockDown Browser. Vous vous connectez depuis votre ordinateur avec une clé USB personnelle et utilisez votre environnement Windows à distance.",
+      "It provides access to a cloud-hosted Windows virtual machine compatible with LockDown Browser. Connect from your computer with a personal USB key and use your Windows environment remotely.",
   },
   {
-    question: "Comment fonctionne la clé USB ?",
+    question: "How does the USB key work?",
     answer:
-      "Chaque clé contient un identifiant unique et un accès chiffré, protégé par un mot de passe. À la première utilisation, elle se lie à votre ordinateur. Elle ne peut ensuite être utilisée sur une autre machine ni transmise à une autre personne.",
+      "Each key contains a unique ID and encrypted, password-protected access. On first use, it links to your computer. It cannot then be used on another device or transferred to another person.",
   },
   {
-    question: "Que comprend ma commande ?",
+    question: "What does my order include?",
     answer:
-      "Votre clé USB, son expédition et l'accès à votre VM Windows pour la durée choisie. Le prix affiché couvre le matériel, la livraison et l'hébergement cloud, sans abonnement mensuel.",
+      "Your USB key, shipping, and access to your Windows VM for your chosen period. The displayed price covers the hardware, delivery, and cloud hosting, with no monthly subscription.",
   },
   {
-    question: "Quand commence ma période d'accès ?",
+    question: "When does my access period start?",
     answer:
-      "Votre période commence à la première activation de votre clé, pas à la date de commande. Vous pouvez ainsi commander à l'avance et activer votre accès quand vous en avez besoin.",
+      "Your access period starts when you activate your key for the first time, not on your order date. You can order ahead and activate your access whenever you need it.",
   },
   {
-    question: "Puis-je utiliser la clé sur un autre ordinateur ?",
+    question: "Can I use the key on another computer?",
     answer:
-      "Non. La clé est conçue pour rester liée au premier ordinateur sur lequel vous l'activez. Cette association protège votre accès et empêche le partage ou la duplication de la clé.",
+      "No. The key is designed to remain linked to the first computer where you activate it. This pairing protects your access and prevents the key from being shared or duplicated.",
   },
 ];
 
@@ -35,12 +35,12 @@ export default function Faq() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.head}>
           <span className="eyebrow">FAQ</span>
-          <h2 className="section-title">Avant de brancher votre clé.</h2>
+          <h2 className="section-title">Before you plug in your key.</h2>
           <p className="section-lead">
-            Livraison, sécurité, activation : les réponses aux questions que vous vous posez.
+            Shipping, security, activation: answers to the questions on your mind.
           </p>
           <a href="#contact" className="btn btn-outline btn-lg">
-            Poser une question
+            Ask a question
           </a>
         </div>
 

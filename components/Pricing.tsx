@@ -13,39 +13,39 @@ type Plan = {
 
 const PLANS: Plan[] = [
   {
-    name: "3 jours",
+    name: "3 days",
     price: "19 €",
-    period: "au total",
-    description: "Un accès court pour une session d'étude ou d'examen.",
-    features: ["3 jours d'accès à la VM", "Clé USB personnelle incluse", "Livraison incluse"],
-    cta: "Choisir 3 jours",
+    period: "total",
+    description: "Short-term access for a study or exam session.",
+    features: ["3 days of VM access", "Personal USB key included", "Shipping included"],
+    cta: "Choose 3 days",
   },
   {
-    name: "1 semaine",
+    name: "1 week",
     price: "39 €",
-    period: "au total",
-    description: "Sept jours pour réviser et passer vos épreuves sereinement.",
+    period: "total",
+    description: "Seven days to prepare for and complete your exams with peace of mind.",
     features: [
-      "7 jours d'accès à la VM",
-      "Clé USB personnelle incluse",
-      "Livraison incluse",
-      "Windows et LockDown Browser",
+      "7 days of VM access",
+      "Personal USB key included",
+      "Shipping included",
+      "Windows and LockDown Browser",
     ],
-    cta: "Choisir 1 semaine",
+    cta: "Choose 1 week",
     featured: true,
   },
   {
-    name: "4 semaines",
+    name: "4 weeks",
     price: "79 €",
-    period: "au total",
-    description: "Un mois d'accès pour couvrir toute votre période d'examens.",
+    period: "total",
+    description: "One month of access to cover your entire exam period.",
     features: [
-      "28 jours d'accès à la VM",
-      "Clé USB personnelle incluse",
-      "Livraison incluse",
-      "Windows et LockDown Browser",
+      "28 days of VM access",
+      "Personal USB key included",
+      "Shipping included",
+      "Windows and LockDown Browser",
     ],
-    cta: "Choisir 4 semaines",
+    cta: "Choose 4 weeks",
   },
 ];
 
@@ -54,11 +54,10 @@ export default function Pricing() {
     <section id="tarifs" className={`section ${styles.section}`}>
       <div className="container">
         <div className="section-head section-head--center">
-          <span className="eyebrow">Tarifs</span>
-          <h2 className="section-title">La durée dont vous avez besoin. Rien de plus.</h2>
+          <span className="eyebrow">Pricing</span>
+          <h2 className="section-title">The time you need. Nothing more.</h2>
           <p className="section-lead">
-            Chaque formule comprend votre clé USB, son expédition et l’hébergement de votre VM
-            Windows dans le cloud.
+            Every plan includes your USB key, shipping, and cloud hosting for your Windows VM.
           </p>
         </div>
 
@@ -68,7 +67,7 @@ export default function Pricing() {
               key={plan.name}
               className={`${styles.plan} ${plan.featured ? styles.featured : ""}`}
             >
-              {plan.featured && <span className={styles.tag}>Le plus choisi</span>}
+              {plan.featured && <span className={styles.tag}>Most popular</span>}
               <h3 className={styles.name}>{plan.name}</h3>
               <p className={styles.description}>{plan.description}</p>
               <p className={styles.price}>

@@ -3,7 +3,7 @@ import { ArrowRight, Check, LockOpen, ShieldCheck } from "lucide-react";
 import logo from "@/public/logo.png";
 import styles from "./Hero.module.css";
 
-const HIGHLIGHTS = ["Compatible LockDown Browser", "Clé USB personnelle", "Windows dans le cloud"];
+const HIGHLIGHTS = ["LockDown Browser compatible", "Personal USB key", "Cloud-hosted Windows"];
 
 export default function Hero() {
   return (
@@ -14,26 +14,26 @@ export default function Hero() {
         <div className={styles.copy}>
           <p className={styles.badge}>
             <span className={styles.badgeDot} />
-            Votre espace Windows, où que vous soyez
+            Your Windows workspace, wherever you are
           </p>
 
           <h1 className={styles.title}>
-            Un PC Windows dans le cloud. <span>Votre clé.</span> Un clic.
+            A Windows PC in the cloud. <span>Your key.</span> One click.
           </h1>
 
           <p className={styles.lead}>
-            Branchez votre clé USB, déverrouillez-la avec votre mot de passe et accédez à votre
-            VM Windows depuis votre ordinateur. Un environnement cloud compatible avec LockDown
-            Browser, prêt pour vos études.
+            Plug in your USB key, unlock it with your password, and access your Windows VM from
+            your computer. A cloud environment compatible with LockDown Browser, ready for your
+            studies.
           </p>
 
           <div className={styles.actions}>
             <a href="#contact" className="btn btn-primary btn-lg">
-              Commander ma clé
+              Get my key
               <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href="#solution" className="btn btn-outline-light btn-lg">
-              Découvrir la solution
+              Explore the solution
             </a>
           </div>
 
@@ -92,8 +92,8 @@ export default function Hero() {
               <ShieldCheck size={20} />
             </span>
             <span>
-              <strong>Connexion sécurisée</strong>
-              <small>Votre clé. Votre ordinateur.</small>
+              <strong>Secure connection</strong>
+              <small>Your key. Your computer.</small>
             </span>
           </div>
         </div>

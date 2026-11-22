@@ -24,7 +24,7 @@ export default function Navbar() {
     () => false,
   );
 
-  // Met en évidence le lien de la section visible à l'écran.
+  // Highlight the link for the section currently on screen.
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("main section[id]");
     const observer = new IntersectionObserver(
@@ -53,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
-      <nav className={`container ${styles.nav}`} aria-label="Navigation principale">
+      <nav className={`container ${styles.nav}`} aria-label="Main navigation">
         <a href="#accueil" className={styles.brand} onClick={close}>
           <Image
             src={logo}
@@ -86,13 +86,13 @@ export default function Navbar() {
           })}
           <li className={styles.mobileCta}>
             <a href="#contact" className="btn btn-primary btn-block" onClick={close}>
-              Commander ma clé
+              Get my key
             </a>
           </li>
         </ul>
 
         <a href="#contact" className={`btn btn-primary ${styles.cta}`}>
-          Commander ma clé
+          Get my key
         </a>
 
         <button
@@ -100,7 +100,7 @@ export default function Navbar() {
           className={styles.burger}
           aria-expanded={open}
           aria-controls="menu-principal"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={24} /> : <Menu size={24} />}

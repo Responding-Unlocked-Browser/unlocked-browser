@@ -16,10 +16,10 @@ export default function Footer() {
               <strong>{BRAND.short}</strong> Browser
             </span>
           </a>
-          <p>Une VM Windows dans le cloud. Une clé personnelle. Un accès en un clic.</p>
+          <p>A Windows VM in the cloud. A personal key. One-click access.</p>
         </div>
 
-        <nav aria-label="Navigation du pied de page">
+        <nav aria-label="Footer navigation">
           <h2 className={styles.heading}>Navigation</h2>
           <ul className={styles.links}>
             {NAV_ITEMS.map((item) => (
@@ -34,19 +34,19 @@ export default function Footer() {
           <h2 className={styles.heading}>Contact</h2>
           <ul className={styles.links}>
             <li>
-              <a href="#contact">Commander une clé</a>
+              <a href="#contact">Order a key</a>
             </li>
             <li>contact@responding-unlocked.app</li>
-            <li>Support du lundi au vendredi</li>
+            <li>Support Monday to Friday</li>
           </ul>
         </div>
       </div>
 
       <div className={`container ${styles.bottom}`}>
         <p>
-          © {COPYRIGHT_YEAR} {BRAND.name}. Tous droits réservés.
+          © {COPYRIGHT_YEAR} {BRAND.name}. All rights reserved.
         </p>
-        <a href="#accueil">Retour en haut ↑</a>
+        <a href="#accueil">Back to top ↑</a>
       </div>
     </footer>
   );
