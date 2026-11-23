@@ -1,8 +1,11 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import { shadcn } from "@clerk/ui/themes";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ConsentBanner from "@/components/site/consent-banner";
+import VisitReporter from "@/components/site/visit-reporter";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -29,6 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         <ClerkProvider appearance={{ theme: shadcn, variables: { colorPrimary: "#1F4FE0", fontFamily: "var(--font-sans)" } }}>
           {children}
+          <Suspense fallback={null}>
+            <VisitReporter />
+          </Suspense>
+          <ConsentBanner />
         </ClerkProvider>
       </body>
     </html>

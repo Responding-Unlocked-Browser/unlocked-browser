@@ -28,6 +28,7 @@ const columns = [
       { label: "Lost your Key?", href: "/dashboard#key" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
+      { label: "Legal notice", href: "/legal" },
     ],
   },
 ];

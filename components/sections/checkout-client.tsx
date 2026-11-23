@@ -24,6 +24,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
   const [studentBusy, setStudentBusy] = useState(false);
   const [studentError, setStudentError] = useState(studentResult === "expired" ? "That link expired. Send a new one." : "");
 
+  const [agreed, setAgreed] = useState(false);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState("");
 
@@ -67,7 +68,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
     const res = await api("/checkout", {
       method: "POST",
       token: await getToken().catch(() => null),
-      body: JSON.stringify({ plan: plan.id, qty }),
+      body: JSON.stringify({ plan: plan.id, qty, accept_terms: agreed }),
     }).catch(() => null);
     const data = await res?.json().catch(() => null);
     if (res?.ok && data?.url) {
@@ -212,11 +213,28 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
             </div>
           </dl>
 
+          <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl bg-brand-ice px-4 py-3 text-sm text-brand-navy">
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              className="mt-0.5 size-4 shrink-0 accent-brand-blue"
+            />
+            <span>
+              I agree to the{" "}
+              <Link href="/terms" target="_blank" className="text-brand-blue underline">
+                Terms
+              </Link>
+              . <strong>All sales are final: no refunds.</strong> I ask you to start right away (prepare and ship my Key), and I
+              understand I lose any right to cancel (withdrawal) once the service is provided.
+            </span>
+          </label>
+
           <button
             type="button"
             onClick={pay}
-            disabled={paying}
-            className="mt-6 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-yellow text-base font-semibold text-brand-navy transition-colors hover:bg-brand-amber disabled:opacity-60"
+            disabled={paying || !agreed}
+            className="mt-4 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-yellow text-base font-semibold text-brand-navy transition-colors hover:bg-brand-amber disabled:opacity-60"
           >
             {paying && <Loader2 className="size-5 animate-spin" aria-hidden />}
             {paying ? "Opening payment…" : `Pay $${total}`}
