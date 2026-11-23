@@ -1,41 +1,43 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import DashboardClient from "@/components/sections/dashboard-client";
-import { clampQty, getPlan, planLabel } from "@/lib/site";
+import { auth, currentUser } from "@clerk/nextjs/server";
+import DashboardClient, { type Key, type Purchase } from "@/components/sections/dashboard-client";
 import { api } from "@/lib/api";
-import { auth } from "@clerk/nextjs/server";
 
-export const metadata: Metadata = { title: "Dashboard — Responding Unlocked Browser" };
+export const metadata: Metadata = { title: "Your account — Responding Unlocked Browser" };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   const { getToken } = await auth.protect();
   const params = await searchParams;
-  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+  const sessionId = typeof params.session_id === "string" ? params.session_id : undefined;
+  const token = await getToken();
 
-  // Back from Stripe (?session_id=…) or their latest paid order, from the backend.
-  const sessionId = one(params.session_id);
-  let purchase: { label: string; days: number } | null = null;
-  const res = await api(`/me/purchase${sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ""}`, {
-    token: await getToken(),
-    cache: "no-store",
-  }).catch(() => null);
-  if (res?.ok) purchase = (await res.json()).purchase ?? null;
+  // Back from Stripe (?session_id=…) the purchase is that order; otherwise their latest paid order.
+  const [purchaseRes, keysRes, user] = await Promise.all([
+    api(`/me/purchase${sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ""}`, { token, cache: "no-store" }).catch(() => null),
+    api("/me/keys", { token, cache: "no-store" }).catch(() => null),
+    currentUser(),
+  ]);
+  const purchase: Purchase = purchaseRes?.ok ? ((await purchaseRes.json()).purchase ?? null) : null;
+  const keys: Key[] = keysRes?.ok ? ((await keysRes.json()).keys ?? []) : [];
 
-  // Demo links: ?plan=<day|week>&qty=N
-  const planId = one(params.plan);
-  if (!purchase && planId) {
-    const plan = getPlan(planId);
-    const qty = clampQty(plan, Number(one(params.qty) ?? 1));
-    purchase = { label: planLabel(plan, qty), days: qty * plan.days };
-  }
-  return <DashboardClient purchase={purchase} />;
+  return (
+    <DashboardClient
+      firstName={user?.firstName ?? null}
+      email={user?.primaryEmailAddress?.emailAddress ?? null}
+      purchase={purchase}
+      justPaid={!!sessionId && purchase?.status === "paid"}
+      keys={keys}
+      loadError={!purchaseRes?.ok || !keysRes?.ok}
+    />
+  );
 }
 
 export default function DashboardPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-brand-navy" />}>
+    <Suspense fallback={<p className="px-6 py-32 text-center text-brand-navy/60">Loading your account…</p>}>
       <Dashboard searchParams={searchParams} />
     </Suspense>
   );
