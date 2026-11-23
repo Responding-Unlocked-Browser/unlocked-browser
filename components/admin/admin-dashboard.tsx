@@ -129,6 +129,9 @@ export default function AdminDashboard({ data }: { data: Summary }) {
           <p className="text-sm text-brand-navy/55">Updated {when(data.generatedAt)} PT · refresh for live numbers</p>
         </div>
         <nav className="flex flex-wrap gap-2">
+          <a href="/admin/shipping" className="rounded-full bg-brand-navy px-3 py-1 text-sm font-semibold text-white hover:bg-brand-blue">
+            Shipping{o?.keyStatus.preparing ? ` (${o.keyStatus.preparing})` : ""} →
+          </a>
           {LINKS.map((l) => (
             <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="rounded-full border border-brand-navy/15 bg-white px-3 py-1 text-sm font-medium hover:border-brand-blue">
               {l.label} ↗
