@@ -30,219 +30,232 @@ export type Summary = {
   }>;
 };
 
+// Plain-language admin page: every number says what it means. No charts, no jargon.
+
 const usd = (cents: number) => `$${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-const pct = (x: number) => `${Math.round(x * 100)}%`;
 const when = (t: string | number) =>
   new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" });
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+const PAGE_NAMES: Record<string, string> = {
+  "/": "Home page",
+  "/pricing": "Pricing",
+  "/features": "Features",
+  "/checkout": "Checkout",
+  "/login": "Log in",
+  "/signup": "Create account",
+  "/dashboard": "Customer dashboard",
+  "/privacy": "Privacy policy",
+  "/terms": "Terms",
+  "/legal": "Legal notice",
+};
+const pageName = (p: string) => PAGE_NAMES[p] ?? p;
+const sourceName = (s: string) => (s === "$direct" || s === "direct" ? "Typed the address / no link" : s.replace(/^www\./, ""));
+
+const KEY_STATUS: Record<string, string> = {
+  preparing: "Waiting to be shipped",
+  shipped: "In the mail",
+  delivered: "Delivered",
+  paired: "Plugged in and in use",
+  locked: "Locked",
+};
+const ORDER_STATUS: Record<string, { label: string; className: string }> = {
+  paid: { label: "Paid", className: "text-[#1a7a47]" },
+  pending: { label: "Didn't finish paying", className: "text-brand-navy/50" },
+  canceled: { label: "Cancelled", className: "text-brand-navy/50" },
+};
 
 const LINKS = [
-  { label: "Stripe", href: "https://dashboard.stripe.com/payments" },
-  { label: "PostHog", href: "https://us.posthog.com" },
-  { label: "Clerk", href: "https://dashboard.clerk.com" },
-  { label: "Supabase", href: "https://supabase.com/dashboard/project/cxqrpalmecbvbotcwwsv" },
-  { label: "Vercel", href: "https://vercel.com/responding-unlocked-browser/supervm" },
-  { label: "Resend", href: "https://resend.com/emails" },
+  { label: "Stripe (payments)", href: "https://dashboard.stripe.com/payments" },
+  { label: "PostHog (visitors)", href: "https://us.posthog.com" },
+  { label: "Clerk (accounts)", href: "https://dashboard.clerk.com" },
+  { label: "Supabase (database)", href: "https://supabase.com/dashboard/project/cxqrpalmecbvbotcwwsv" },
 ];
 
-function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+function Section({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
   return (
-    <section className={`rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm ${className}`}>
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">{title}</h2>
-      <div className="mt-3">{children}</div>
+    <section className="rounded-2xl border border-brand-navy/10 bg-white p-6">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <p className="mt-0.5 text-sm text-brand-navy/55">{hint}</p>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+/** Two-column table: label on the left, value on the right. */
+function Lines({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <div className="rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm">
-      <p className="text-sm text-brand-navy/60">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums">{value}</p>
-      {sub && <p className="mt-1 text-xs text-brand-navy/50">{sub}</p>}
-    </div>
-  );
-}
-
-function Missing({ what, error }: { what: string; error?: string }) {
-  return (
-    <p className="text-sm text-brand-navy/55">
-      {what} isn&apos;t connected yet{error && error !== "not configured" ? ` (${error})` : ""}.
-    </p>
-  );
-}
-
-/** Vertical bars; one per day. */
-function Bars({ points, format }: { points: { label: string; value: number }[]; format: (n: number) => string }) {
-  const max = Math.max(1, ...points.map((p) => p.value));
-  return (
-    <div>
-      <div className="flex h-36 items-end gap-[3px]" role="img" aria-label={`Daily values, peak ${format(max)}`}>
-        {points.map((p) => (
-          <div key={p.label} className="group relative flex-1">
-            <div className="w-full rounded-t-sm bg-brand-blue/85 group-hover:bg-brand-blue" style={{ height: `${Math.max(2, (p.value / max) * 144)}px` }} />
-            <span className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded bg-brand-navy px-1.5 py-0.5 text-[11px] text-white group-hover:block">
-              {p.label.slice(5)}: {format(p.value)}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 flex justify-between text-[11px] text-brand-navy/45">
-        <span>{points[0]?.label.slice(5)}</span>
-        <span>peak {format(max)}</span>
-        <span>{points.at(-1)?.label.slice(5)}</span>
-      </div>
-    </div>
-  );
-}
-
-/** Ranked list with inline bars. */
-function Ranked({ rows }: { rows: Row[] }) {
-  if (!rows.length) return <p className="text-sm text-brand-navy/55">No data yet.</p>;
-  const max = Math.max(1, ...rows.map((r) => r.n));
-  return (
-    <ul className="space-y-1.5 text-sm">
-      {rows.map((r) => (
-        <li key={r.label} className="relative flex justify-between gap-3 overflow-hidden rounded-md px-2 py-1">
-          <span className="absolute inset-y-0 left-0 bg-brand-sky/40" style={{ width: `${(r.n / max) * 100}%` }} aria-hidden />
-          <span className="relative truncate">{r.label}</span>
-          <span className="relative font-medium tabular-nums">{r.n}</span>
-        </li>
+    <dl className="divide-y divide-brand-navy/5">
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex items-baseline justify-between gap-4 py-2">
+          <dt className="text-brand-navy/70">{k}</dt>
+          <dd className="text-right font-semibold tabular-nums">{v}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 }
 
-const STATUS: Record<string, string> = { paid: "bg-[#2FBF71]/15 text-[#1a7a47]", pending: "bg-brand-butter text-brand-navy", canceled: "bg-brand-navy/10 text-brand-navy/60" };
+const NotConnected = ({ what }: { what: string }) => <p className="text-sm text-brand-navy/55">{what} isn&apos;t connected right now.</p>;
 
 export default function AdminDashboard({ data }: { data: Summary }) {
   const o = data.orders.ok ? data.orders.data : null;
   const u = data.users.ok ? data.users.data : null;
   const b = data.balance.ok ? data.balance.data : null;
   const a = data.analytics.ok ? data.analytics.data : null;
-  const visitors7 = a?.daily.slice(-7).reduce((n, d) => n + d.visitors, 0);
+
+  const DAY = 86_400_000;
+  const now = new Date(data.generatedAt).getTime();
+  const paidSince = (days: number) =>
+    o?.recent.filter((r) => r.status === "paid" && new Date(r.created_at).getTime() >= now - days * DAY).length ?? 0;
+  const visitors = (days: number) => a?.daily.slice(-days).reduce((n, d) => n + d.visitors, 0) ?? 0;
+  const toShip = o?.keyStatus.preparing ?? 0;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8">
+    <div className="mx-auto max-w-5xl space-y-5 px-5 py-10 text-brand-navy sm:px-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Admin</h1>
-          <p className="text-sm text-brand-navy/55">Updated {when(data.generatedAt)} PT · refresh for live numbers</p>
+          <p className="text-sm text-brand-navy/55">Numbers as of {when(data.generatedAt)} (Pacific time). Refresh the page to update.</p>
         </div>
-        <nav className="flex flex-wrap gap-2">
-          <a href="/admin/shipping" className="rounded-full bg-brand-navy px-3 py-1 text-sm font-semibold text-white hover:bg-brand-blue">
-            Shipping{o?.keyStatus.preparing ? ` (${o.keyStatus.preparing})` : ""} →
-          </a>
-          {LINKS.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="rounded-full border border-brand-navy/15 bg-white px-3 py-1 text-sm font-medium hover:border-brand-blue">
-              {l.label} ↗
-            </a>
-          ))}
-        </nav>
+        <a href="/admin/shipping" className="rounded-full bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-blue">
+          {toShip ? `Ship Keys (${toShip} waiting) →` : "Shipping →"}
+        </a>
       </header>
 
-      {/* headline numbers */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Revenue, last 30 days" value={o ? usd(o.revenue.d30) : "—"} sub={o ? `${o.revenue.paid30} sales · today ${usd(o.revenue.today)}` : undefined} />
-        <Stat label="Revenue, all time" value={o ? usd(o.revenue.all) : "—"} sub={o ? `${o.revenue.paidCount} sales · avg ${usd(o.revenue.avgOrder)}` : undefined} />
-        <Stat label="Accounts" value={u ? String(u.total) : "—"} sub={u ? `+${u.d1} today · +${u.d7} this week` : undefined} />
-        <Stat label="Visitors, last 7 days" value={visitors7 != null ? String(visitors7) : "—"} sub={a ? "unique people (PostHog)" : "PostHog not connected"} />
-      </div>
-      <p className="text-xs text-brand-navy/50">
-        Passes are one-time payments, so there&apos;s no true MRR. &ldquo;Revenue, last 30 days&rdquo; is the run-rate stand-in.
-      </p>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Revenue per day (30 days)">
-          {o ? <Bars points={o.byDay.map((d) => ({ label: d.date, value: d.cents }))} format={usd} /> : <Missing what="Orders" error={data.orders.ok ? undefined : data.orders.error} />}
-        </Card>
-        <Card title="Visitors per day (30 days)">
-          {a ? <Bars points={a.daily.map((d) => ({ label: d.date, value: d.visitors }))} format={String} /> : <Missing what="PostHog" error={data.analytics.ok ? undefined : data.analytics.error} />}
-        </Card>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card title="Funnel (30 days)">
-          {a ? (
-            <Ranked rows={[...a.funnel, { label: "Opened Stripe", n: o?.checkouts30 ?? 0 }, { label: "Paid", n: o?.revenue.paid30 ?? 0 }]} />
+      <div className="grid gap-5 md:grid-cols-2">
+        <Section title="Money" hint="What customers paid for passes. Each pass is a one-time payment.">
+          {o ? (
+            <Lines
+              rows={[
+                ["Today", `${usd(o.revenue.today)} · ${plural(paidSince(1), "sale")}`],
+                ["Last 7 days", `${usd(o.revenue.d7)} · ${plural(paidSince(7), "sale")}`],
+                ["Last 30 days", `${usd(o.revenue.d30)} · ${plural(o.revenue.paid30, "sale")}`],
+                ["Since we started", `${usd(o.revenue.all)} · ${plural(o.revenue.paidCount, "sale")}`],
+              ]}
+            />
           ) : (
-            <Missing what="PostHog" />
+            <NotConnected what="Order data" />
           )}
-          {o && <p className="mt-3 text-xs text-brand-navy/55">Stripe checkout → paid: {pct(o.checkoutConversion30)}</p>}
-        </Card>
-        <Card title="Stripe balance">
-          {b ? (
-            <dl className="space-y-2 text-sm">
-              <div className="flex justify-between"><dt>Available</dt><dd className="font-semibold tabular-nums">{usd(b.available)}</dd></div>
-              <div className="flex justify-between"><dt>Pending</dt><dd className="font-semibold tabular-nums">{usd(b.pending)}</dd></div>
-              <div className="flex justify-between text-brand-navy/55"><dt>Mode</dt><dd>{b.live ? "Live" : "Test"}</dd></div>
-            </dl>
-          ) : (
-            <Missing what="Balance (needs Balance: read on the Stripe key)" />
+          {b && (
+            <p className="mt-3 text-sm text-brand-navy/60">
+              In Stripe: {usd(b.available)} ready to pay out to the bank, {usd(b.pending)} still arriving.
+            </p>
           )}
-        </Card>
-        <Card title="Keys">
-          {o && Object.keys(o.keyStatus).length ? (
-            <Ranked rows={Object.entries(o.keyStatus).map(([label, n]) => ({ label, n }))} />
-          ) : (
-            <p className="text-sm text-brand-navy/55">No Keys yet.</p>
-          )}
-          {o && <p className="mt-3 text-xs text-brand-navy/55">Students: {pct(o.revenue.studentShare)} of sales</p>}
-        </Card>
-        <Card title="Devices (7 days)">{a ? <Ranked rows={a.devices} /> : <Missing what="PostHog" />}</Card>
+        </Section>
+
+        <Section title="People" hint="Visitors are people who opened the website. Accounts are people who signed up.">
+          <Lines
+            rows={[
+              ["Visitors today", a ? visitors(1) : "—"],
+              ["Visitors, last 7 days", a ? visitors(7) : "—"],
+              ["Visitors, last 30 days", a ? visitors(30) : "—"],
+              ["Accounts in total", u ? u.total : "—"],
+              ["New accounts this week", u ? u.d7 : "—"],
+            ]}
+          />
+        </Section>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card title="Top pages (7 days)">{a ? <Ranked rows={a.pages} /> : <Missing what="PostHog" />}</Card>
-        <Card title="Where they came from (7 days)">{a ? <Ranked rows={a.referrers} /> : <Missing what="PostHog" />}</Card>
-        <Card title="Countries (7 days)">{a ? <Ranked rows={a.countries} /> : <Missing what="PostHog" />}</Card>
+      <Section title="How far visitors get" hint="Last 30 days. Each step counts the people who got that far.">
+        {a ? (
+          <ol className="grid gap-3 sm:grid-cols-5">
+            {[
+              ["Opened the website", a.funnel[0]?.n ?? 0],
+              ["Looked at checkout", a.funnel[1]?.n ?? 0],
+              ["Clicked Pay", a.funnel[2]?.n ?? 0],
+              ["Reached the Stripe payment page", o?.checkouts30 ?? 0],
+              ["Paid", o?.revenue.paid30 ?? 0],
+            ].map(([label, n], i) => (
+              <li key={String(label)} className="rounded-xl bg-brand-ice/60 p-3">
+                <p className="text-2xl font-semibold tabular-nums">{n}</p>
+                <p className="text-sm text-brand-navy/70">
+                  {i + 1}. {label}
+                </p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <NotConnected what="Visitor data" />
+        )}
+      </Section>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        <Section title="Most visited pages" hint="Last 7 days, by number of visits.">
+          {a?.pages.length ? <Lines rows={a.pages.slice(0, 6).map((r) => [pageName(r.label), r.n])} /> : <NotConnected what="Visitor data" />}
+        </Section>
+        <Section title="How people found us" hint="Last 7 days. The site they came from.">
+          {a?.referrers.length ? <Lines rows={a.referrers.slice(0, 6).map((r) => [sourceName(r.label), r.n])} /> : <NotConnected what="Visitor data" />}
+        </Section>
+        <Section title="Where visitors are" hint="Last 7 days, by country.">
+          {a?.countries.length ? <Lines rows={a.countries.slice(0, 6).map((r) => [r.label, r.n])} /> : <NotConnected what="Visitor data" />}
+        </Section>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
-        <Card title="Latest orders">
-          {o?.recent.length ? (
-            <div className="-mx-2 overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="text-brand-navy/55">
-                  <tr>
-                    <th className="px-2 py-1.5 font-medium">When (PT)</th>
-                    <th className="px-2 py-1.5 font-medium">Customer</th>
-                    <th className="px-2 py-1.5 font-medium">Plan</th>
-                    <th className="px-2 py-1.5 text-right font-medium">Amount</th>
-                    <th className="px-2 py-1.5 font-medium">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {o.recent.map((r) => (
+      <Section title="Keys" hint="Every paid order gets a USB Key. This is where each one is right now.">
+        {o && Object.keys(o.keyStatus).length ? (
+          <Lines rows={Object.entries(o.keyStatus).map(([s, n]) => [KEY_STATUS[s] ?? s, n])} />
+        ) : (
+          <p className="text-sm text-brand-navy/55">No Keys yet. One is created when someone pays.</p>
+        )}
+      </Section>
+
+      <Section title="Latest orders" hint="Someone starts an order when they click Pay. It only counts as a sale once it says Paid.">
+        {o?.recent.length ? (
+          <div className="-mx-2 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <thead className="text-brand-navy/55">
+                <tr>
+                  <th className="px-2 py-2 font-medium">Date</th>
+                  <th className="px-2 py-2 font-medium">Customer</th>
+                  <th className="px-2 py-2 font-medium">Bought</th>
+                  <th className="px-2 py-2 text-right font-medium">Price</th>
+                  <th className="px-2 py-2 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {o.recent.slice(0, 15).map((r) => {
+                  const st = ORDER_STATUS[r.status] ?? { label: r.status, className: "" };
+                  return (
                     <tr key={r.id} className="border-t border-brand-navy/5">
-                      <td className="whitespace-nowrap px-2 py-1.5">{when(r.created_at)}</td>
-                      <td className="max-w-[200px] truncate px-2 py-1.5">{r.email ?? (r.user_id ? "account" : "guest")}</td>
-                      <td className="px-2 py-1.5">{r.qty} {r.plan}{r.qty > 1 ? "s" : ""}{r.student ? " · student" : ""}</td>
-                      <td className="px-2 py-1.5 text-right tabular-nums">{usd(r.amount_cents)}</td>
-                      <td className="px-2 py-1.5"><span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[r.status] ?? ""}`}>{r.status}</span></td>
+                      <td className="whitespace-nowrap px-2 py-2">{when(r.created_at)}</td>
+                      <td className="max-w-[220px] truncate px-2 py-2">{r.email ?? "Not signed in"}</td>
+                      <td className="px-2 py-2">
+                        {plural(r.qty, r.plan)}
+                        {r.student ? " (student price)" : ""}
+                      </td>
+                      <td className="px-2 py-2 text-right tabular-nums">{usd(r.amount_cents)}</td>
+                      <td className={`px-2 py-2 font-medium ${st.className}`}>{st.label}</td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <p className="text-sm text-brand-navy/55">No orders yet.</p>
-          )}
-        </Card>
-        <Card title="Newest accounts">
-          {u?.recent.length ? (
-            <ul className="divide-y divide-brand-navy/5 text-sm">
-              {u.recent.map((r) => (
-                <li key={r.id} className="flex justify-between gap-3 py-1.5">
-                  <span className="min-w-0 truncate">{r.name ? `${r.name} · ` : ""}{r.email}</span>
-                  <span className="shrink-0 text-brand-navy/55">{when(r.createdAt)}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Missing what="Clerk" error={data.users.ok ? undefined : data.users.error} />
-          )}
-        </Card>
-      </div>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="text-sm text-brand-navy/55">No orders yet.</p>
+        )}
+      </Section>
+
+      <Section title="Newest accounts" hint="The latest people to sign up.">
+        {u?.recent.length ? (
+          <Lines rows={u.recent.slice(0, 10).map((r) => [r.name ? `${r.name} (${r.email})` : (r.email ?? "—"), when(r.createdAt)])} />
+        ) : (
+          <NotConnected what="Account data" />
+        )}
+      </Section>
+
+      <p className="text-sm text-brand-navy/55">
+        More detail:{" "}
+        {LINKS.map((l, i) => (
+          <span key={l.label}>
+            {i > 0 && " · "}
+            <a href={l.href} target="_blank" rel="noreferrer" className="underline hover:text-brand-blue">
+              {l.label}
+            </a>
+          </span>
+        ))}
+      </p>
     </div>
   );
 }
