@@ -14,7 +14,9 @@ function device(ua: string, width: number) {
 
 const flag = (cc: string) => (/^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "🌐");
 const dur = (s: number) => (s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`);
-const clean = (s: unknown, max = 120) => String(s ?? "").replace(/[`@<>]/g, "").slice(0, max);
+// Visitor-supplied text goes into Discord: keep only plain characters so nobody can inject links or markdown.
+const clean = (s: unknown, max = 120) => String(s ?? "").replace(/[^\p{L}\p{N} ._,\/-]/gu, "").slice(0, max);
+const PATH = /^\/[A-Za-z0-9/_-]{0,79}$/;
 
 export async function POST(req: NextRequest) {
   const url = process.env.DISCORD_VISITS_WEBHOOK_URL ?? process.env.DISCORD_WEBHOOK_URL;
@@ -35,21 +37,24 @@ export async function POST(req: NextRequest) {
   } catch {
     return new NextResponse(null, { status: 400 });
   }
-  const pages = (Array.isArray(v.pages) ? v.pages : []).slice(0, 40).map((p) => clean(p, 80)).filter((p) => p.startsWith("/"));
+  const pages = (Array.isArray(v.pages) ? v.pages : []).slice(0, 40).map(String).filter((p) => PATH.test(p));
   if (!pages.length) return new NextResponse(null, { status: 204 });
   const from = Math.max(0, Math.min(Number(v.newPagesFrom) || 0, pages.length));
 
   const cc = req.headers.get("x-vercel-ip-country") ?? "";
-  const city = decodeURIComponent(req.headers.get("x-vercel-ip-city") ?? "");
-  const region = req.headers.get("x-vercel-ip-country-region") ?? "";
+  let city = "";
+  try {
+    city = clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") ?? ""), 60);
+  } catch {}
+  const region = clean(req.headers.get("x-vercel-ip-country-region"), 10);
   let ref = "direct";
   try {
-    if (v.referrer) ref = new URL(String(v.referrer)).hostname || "direct";
+    if (v.referrer) ref = clean(new URL(String(v.referrer)).hostname, 80) || "direct";
   } catch {}
   if (ref.endsWith("respondingunlockedbrowser.com")) ref = "internal";
 
   const hot = pages.some((p) => p.startsWith("/checkout")) ? "🔥 " : "";
-  const trail = pages.map((p, i) => (i >= from ? `**${p}**` : p)).join(" → ");
+  const trail = pages.map((p, i) => (i >= from ? `**${p.replace(/_/g, "\\_")}**` : p.replace(/_/g, "\\_"))).join(" → ");
   const embed = {
     title: `${hot}${flag(cc)} ${from ? "Visitor is back" : "New visit"}${city ? ` · ${city}${region ? `, ${region}` : ""}` : ""}`,
     description: trail.slice(0, 2000),
