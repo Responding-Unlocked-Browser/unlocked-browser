@@ -109,16 +109,16 @@ export const planLabel = (plan: Plan, qty: number) => {
 /**
  * Legal identity of the seller (required in France: LCEN art. 6 "mentions légales", Code de la consommation).
  * The business is a French individual business (EI); fill the blanks before relying on the pages.
- * Empty values render as "available on request" on /legal.
+ * Empty SIRET/VAT rows are hidden on /legal (fill them once registered).
  */
 export const legal = {
-  owner: "", // full legal name of the business owner
+  owner: "Armine Rad", // full legal name of the business owner (as on Stripe)
   status: "Entrepreneur individuel (EI), France",
   siret: "", // 14 digits
-  address: "", // registered business address in France
-  phone: "",
+  address: "15 Rue Auguste Renoir, 78400 Chatou, France", // business address in France
+  phone: "+33 7 61 20 55 07",
   vat: "", // e.g. "FR12345678901", or "TVA non applicable, art. 293 B du CGI"
   mediator: { name: "", url: "" }, // consumer mediator (Code de la consommation L612-1), mandatory for B2C sales
   host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com",
-  termsVersion: "2026-11-22", // keep equal to TERMS_VERSION in the backend checkout route
+  termsVersion: "2026-11-23", // keep equal to TERMS_VERSION in the backend checkout route
 } as const;

@@ -225,8 +225,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               <Link href="/terms" target="_blank" className="text-brand-blue underline">
                 Terms
               </Link>
-              . <strong>All sales are final: no refunds.</strong> I ask you to start right away (prepare and ship my Key), and I
-              understand I lose any right to cancel (withdrawal) once the service is provided.
+              . <strong>All sales are final: no refunds, no returns.</strong> I ask you to start right away (prepare and ship my
+              Key) and understand I can&apos;t cancel once you do. The charge shows as UNLOCKEDBROWSER.
             </span>
           </label>
 
