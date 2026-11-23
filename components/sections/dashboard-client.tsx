@@ -66,7 +66,15 @@ function KeyCard({ k }: { k: Key }) {
   const [error, setError] = useState("");
   const locked = k.status === "locked";
   const step = STEPS.findIndex((s) => s.id === k.status);
-  const tracking = k.order?.tracking_url;
+  // Only real web links (blocks javascript: and other schemes).
+  const tracking = (() => {
+    try {
+      const u = new URL(k.order?.tracking_url ?? "");
+      return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
+    } catch {
+      return null;
+    }
+  })();
 
   const call = async (path: string, body?: object) => {
     setBusy(true);
