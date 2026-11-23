@@ -31,7 +31,7 @@ export default function TermsPage() {
         <li>We sell only to customers in the United States, and we ship only to US addresses.</li>
         <li>Prices are in US dollars and shown at checkout before you pay. Payment is taken by Stripe when you order.</li>
         <li>The charge shows on your card statement as <strong>UNLOCKEDBROWSER</strong>.</li>
-        <li>The Key ships free, usually in 2–4 days. We&apos;ll tell you if there&apos;s a delay.</li>
+        <li>The Key ships free. We&apos;ll email you when it ships and tell you if there&apos;s a delay.</li>
         <li>You must be 18 or older, or have permission from a parent or guardian who accepts these terms for you.</li>
       </ul>
 
