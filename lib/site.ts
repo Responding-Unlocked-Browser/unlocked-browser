@@ -120,5 +120,5 @@ export const legal = {
   vat: "", // e.g. "FR12345678901", or "TVA non applicable, art. 293 B du CGI"
   mediator: { name: "", url: "" }, // consumer mediator (Code de la consommation L612-1), mandatory for B2C sales
   host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com",
-  termsVersion: "2026-11-23", // keep equal to TERMS_VERSION in the backend checkout route
+  termsVersion: "2026-11-23.2", // keep equal to TERMS_VERSION in the backend checkout route
 } as const;

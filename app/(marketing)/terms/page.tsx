@@ -39,7 +39,12 @@ export default function TermsPage() {
       <ul>
         <li>
           <strong>Once you pay, your order is final.</strong> We don&apos;t give refunds, take returns, make exchanges or cancel orders, including for
-          days you don&apos;t use, a lost Key, or a change of mind.
+          days you don&apos;t use, a lost Key, or a change of mind. The only exception is below.
+        </li>
+        <li>
+          <strong>If we can&apos;t ship your Key on time:</strong> if we can&apos;t ship it within the time we told you (or within 30 days if we
+          didn&apos;t give one), we&apos;ll email you and you can choose to cancel for a full refund or wait. If we can&apos;t ship it at all, we
+          refund you in full.
         </li>
         <li>Don&apos;t send your Key back: returned Keys aren&apos;t refunded.</li>
         <li>If your Key arrives broken or stops working through no fault of yours, we replace it free. That&apos;s a replacement, not a refund.</li>
