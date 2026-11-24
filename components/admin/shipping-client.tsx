@@ -50,7 +50,12 @@ const addressText = (s: Address | null) => {
 };
 
 // Pirate Ship "Import spreadsheet" file for the queue (map columns on import if asked). Parcel = our padded envelope.
-const csvCell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+// Customer-typed text: neutralise spreadsheet formulas (=, +, -, @, tab, CR) before quoting.
+const csvCell = (v: unknown) => {
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return `"${s.replace(/"/g, '""')}"`;
+};
 function downloadPirateShipCsv(orders: Order[]) {
   const head = ["Order ID", "Name", "Address Line 1", "Address Line 2", "City", "State", "Zipcode", "Country", "Email", "Service", "Ounces", "Length", "Width", "Height", "Key"];
   const rows = orders
