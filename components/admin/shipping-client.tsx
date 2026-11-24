@@ -42,18 +42,53 @@ function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?:
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c}`}>{children}</span>;
 }
 
+// One line per address part: paste-ready for Pirate Ship / USPS Click-N-Ship / a handwritten envelope.
+const addressText = (s: Address | null) => {
+  const a = s?.address;
+  if (!a) return "";
+  return [s?.name, a.line1, a.line2, `${a.city}, ${a.state} ${a.postal_code}`].filter(Boolean).join("\n");
+};
+
+// Pirate Ship "Import spreadsheet" file for the queue (map columns on import if asked). Parcel = our padded envelope.
+const csvCell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+function downloadPirateShipCsv(orders: Order[]) {
+  const head = ["Order ID", "Name", "Address Line 1", "Address Line 2", "City", "State", "Zipcode", "Country", "Email", "Service", "Ounces", "Length", "Width", "Height", "Key"];
+  const rows = orders
+    .filter((o) => o.shipping?.address)
+    .map((o) => {
+      const a = o.shipping!.address!;
+      return [o.id.slice(0, 8), o.shipping?.name, a.line1, a.line2, a.city, a.state, a.postal_code, "US", o.email, o.shipping_method === "express" ? "Priority Mail Express" : "Ground Advantage", 2, 7, 5, 1, o.key_id];
+    });
+  const csv = [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `pirate-ship-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function AddressBlock({ s }: { s: Address | null }) {
+  const [copied, setCopied] = useState(false);
   const a = s?.address;
   if (!a) return <p className="text-sm text-red-600">No address</p>;
   return (
-    <address className="text-sm not-italic leading-5">
-      {s?.name}
-      <br />
-      {a.line1}
-      {a.line2 ? `, ${a.line2}` : ""}
-      <br />
-      {a.city}, {a.state} {a.postal_code}
-    </address>
+    <div className="space-y-1">
+      <address className="text-sm not-italic leading-5">
+        {s?.name}
+        <br />
+        {a.line1}
+        {a.line2 ? `, ${a.line2}` : ""}
+        <br />
+        {a.city}, {a.state} {a.postal_code}
+      </address>
+      <button
+        onClick={() => void navigator.clipboard.writeText(addressText(s)).then(() => setCopied(true))}
+        className="text-xs font-semibold text-brand-blue hover:underline"
+      >
+        {copied ? "Copied ✓" : "Copy address"}
+      </button>
+    </div>
   );
 }
 
@@ -122,11 +157,32 @@ export default function ShippingClient() {
           <h1 className="text-3xl font-semibold tracking-tight">Shipping</h1>
           <p className="text-sm text-brand-navy/55">
             {data.queue.length} to ship · <span className={data.stock.count < 5 ? "font-semibold text-red-600" : ""}>{data.stock.count} Keys in stock</span>
-            {!data.shippoReady && " · Shippo not set up: enter tracking by hand"}
+            {!data.shippoReady && " · Labels: buy on Pirate Ship, then paste the tracking # below"}
           </p>
         </div>
-        <button onClick={() => void load()} className={`${btn} border border-brand-navy/15 bg-white`}>Refresh</button>
+        <div className="flex flex-wrap gap-2">
+          {data.queue.length > 0 && (
+            <button onClick={() => downloadPirateShipCsv(data.queue)} className={`${btn} border border-brand-navy/15 bg-white`}>
+              Pirate Ship CSV ({data.queue.length})
+            </button>
+          )}
+          <button onClick={() => void load()} className={`${btn} border border-brand-navy/15 bg-white`}>Refresh</button>
+        </div>
       </header>
+
+      {!data.shippoReady && (
+        <ol className="list-decimal space-y-1 rounded-2xl border border-brand-navy/10 bg-white p-5 pl-9 text-sm text-brand-navy/70">
+          <li>Assign a provisioned Key to each order (type the Key ID from the drive).</li>
+          <li>
+            Download the Pirate Ship CSV and import it at{" "}
+            <a href="https://ship.pirateship.com/ship" target="_blank" rel="noreferrer" className="text-brand-blue hover:underline">pirateship.com</a>{" "}
+            (or copy one address). Express orders → Priority Mail Express; everything else → Ground Advantage.
+          </li>
+          <li>Print the labels, pack each Key with its setup card, drop off at USPS.</li>
+          <li>Paste each tracking number into its order and press Shipped: the customer gets the tracking email.</li>
+          <li>When USPS shows delivered, press &ldquo;Mark delivered&rdquo; under Recently shipped (no auto-tracking without Shippo).</li>
+        </ol>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">To ship</h2>
