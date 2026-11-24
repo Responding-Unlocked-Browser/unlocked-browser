@@ -114,7 +114,7 @@ const STEP_TEXT = [
 function OrderTracker({ o }: { o: Order }) {
   const step = stepOf(o);
   const problem = o.status === "returned" || o.status === "failed";
-  const pct = Math.round((step / (TRACK.length - 1)) * 100);
+  const pct = Math.round(((step + 1) / TRACK.length) * 100);
   const [shown, setShown] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setShown(pct), 120); // fill the bar on load
@@ -138,7 +138,7 @@ function OrderTracker({ o }: { o: Order }) {
         </div>
         {/* Progress bar */}
         <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Order progress">
-          <div className="h-full rounded-full bg-brand-yellow transition-[width] duration-1000 ease-out" style={{ width: `${Math.max(shown, 4)}%` }} />
+          <div className="h-full rounded-full bg-brand-yellow transition-[width] duration-1000 ease-out" style={{ width: `${shown}%` }} />
         </div>
       </div>
 
@@ -243,7 +243,7 @@ const PORT: Record<OS, string> = {
 };
 
 const ACTIVATE = [
-  { icon: Plug, title: "Plug in your Key", body: (os: OS) => `${PORT[os]} Use the laptop you'll actually take Windows on: the Key pairs to the first laptop it meets.` },
+  { icon: Plug, title: "Plug in your Key", body: (os: OS) => `${PORT[os]} Use the laptop you plan to use: the Key pairs to the first laptop it's plugged into.` },
   { icon: KeyRound, title: "Open the app on the Key", body: (os: OS) => `${FIND_DRIVE[os]} Open it and launch Responding Unlocked Browser. Nothing to install.` },
   {
     icon: Check,
@@ -348,7 +348,7 @@ function PassSummary({ days, keyId, activated }: { days: number; keyId: string |
   const [copied, setCopied] = useState(false);
   const stats = [
     { label: "Days on your Key", value: String(days), note: days === 1 ? "day of Windows" : "days of Windows" },
-    { label: "Countdown", value: activated ? "Running" : "Not started", note: activated ? "since your first connection" : "starts at your first connection" },
+    { label: "Countdown", value: activated ? "Running" : "Paused", note: activated ? "since your first connection" : "starts at your first connection" },
   ];
   return (
     <Box title="Your pass" icon={<Power className="size-5 text-brand-blue" aria-hidden />}>
@@ -356,7 +356,7 @@ function PassSummary({ days, keyId, activated }: { days: number; keyId: string |
         {stats.map((s) => (
           <div key={s.label} className="rounded-2xl bg-brand-ice p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy/50">{s.label}</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight">{s.value}</p>
+            <p className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">{s.value}</p>
             <p className="text-xs text-brand-navy/60">{s.note}</p>
           </div>
         ))}
@@ -364,7 +364,7 @@ function PassSummary({ days, keyId, activated }: { days: number; keyId: string |
       <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-brand-navy/10 px-4 py-3">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy/50">Key ID</p>
-          <p className="truncate font-mono text-sm font-semibold">{keyId ?? "Assigned when your Key is built"}</p>
+          <p className={cn("truncate text-sm font-semibold", keyId ? "font-mono" : "text-brand-navy/60")}>{keyId ?? "Assigned when your Key is built"}</p>
         </div>
         {keyId && (
           <button
