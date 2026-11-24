@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/site/legal-page";
 import { legal, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy — Responding Unlocked Browser" };
+export const metadata: Metadata = { title: "Privacy | Responding Unlocked Browser" };
 
 const mail = (
   <a className="text-brand-blue underline" href={`mailto:${site.email}`}>

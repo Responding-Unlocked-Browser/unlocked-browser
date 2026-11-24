@@ -142,10 +142,10 @@ export default function AdminDashboard({ data }: { data: Summary }) {
 
       {/* headline numbers */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Revenue, last 30 days" value={o ? usd(o.revenue.d30) : "—"} sub={o ? `${o.revenue.paid30} sales · today ${usd(o.revenue.today)}` : undefined} />
-        <Stat label="Revenue, all time" value={o ? usd(o.revenue.all) : "—"} sub={o ? `${o.revenue.paidCount} sales · avg ${usd(o.revenue.avgOrder)}` : undefined} />
-        <Stat label="Accounts" value={u ? String(u.total) : "—"} sub={u ? `+${u.d1} today · +${u.d7} this week` : undefined} />
-        <Stat label="Visitors, last 7 days" value={visitors7 != null ? String(visitors7) : "—"} sub={a ? "unique people (PostHog)" : "PostHog not connected"} />
+        <Stat label="Revenue, last 30 days" value={o ? usd(o.revenue.d30) : "n/a"} sub={o ? `${o.revenue.paid30} sales · today ${usd(o.revenue.today)}` : undefined} />
+        <Stat label="Revenue, all time" value={o ? usd(o.revenue.all) : "n/a"} sub={o ? `${o.revenue.paidCount} sales · avg ${usd(o.revenue.avgOrder)}` : undefined} />
+        <Stat label="Accounts" value={u ? String(u.total) : "n/a"} sub={u ? `+${u.d1} today · +${u.d7} this week` : undefined} />
+        <Stat label="Visitors, last 7 days" value={visitors7 != null ? String(visitors7) : "n/a"} sub={a ? "unique people (PostHog)" : "PostHog not connected"} />
       </div>
       <p className="text-xs text-brand-navy/50">
         Passes are one-time payments, so there&apos;s no true MRR. &ldquo;Revenue, last 30 days&rdquo; is the run-rate stand-in.

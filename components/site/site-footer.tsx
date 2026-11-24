@@ -8,7 +8,7 @@ const columns = [
     title: "Responding Unlocked Browser",
     links: [
       { label: "How it works", href: "/#how-it-works" },
-      { label: "Apps", href: "/#apps" },
+      { label: "Exams", href: "/#exams" },
       { label: "Pricing", href: "/pricing" },
       { label: "FAQ", href: "/#faq" },
     ],
@@ -41,7 +41,10 @@ export default function SiteFooter() {
           <Link href="/" aria-label={`${site.name} home`} className="w-fit">
             <Logo markClassName="size-8" className="text-lg" />
           </Link>
-          <p className="max-w-xs text-sm text-muted-foreground">{site.tagline} A cloud Windows PC, unlocked by your USB Key.</p>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            {site.tagline} A real Windows 11 PC in a datacenter, unlocked by one USB Key. The computer is real. LockDown
+            Browser is welcome to think it is yours. The USB Key is finally useful.
+          </p>
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3 text-sm">
@@ -55,7 +58,8 @@ export default function SiteFooter() {
         ))}
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
-        © {site.name}. Windows is a trademark of Microsoft. App names belong to their owners.
+        © {site.name}. Windows is a trademark of Microsoft. LockDown Browser belongs to Respondus, Inc. We are not
+        affiliated. We are just the computer it is running on. App names belong to their owners.
       </p>
     </footer>
   );

@@ -87,7 +87,7 @@ export function LogoMark({ className, title = "Responding Unlocked Browser" }: {
       <ellipse cx="88" cy="106" rx="20" ry="5" fill="#060E22" opacity=".35" filter={u("blur")} />
       <ellipse cx="80" cy="74" rx="18" ry="12" fill="#060E22" opacity=".25" filter={u("blur")} />
 
-      {/* open shackle — left leg out of the body, swung up */}
+      {/* open shackle: left leg out of the body, swung up */}
       <path d="M76 77V63.5a11 11 0 0 1 21.6-3" fill="none" stroke="#3A4560" strokeWidth="7.2" strokeLinecap="round" />
       <path d="M76 77V63.5a11 11 0 0 1 21.6-3" fill="none" stroke={u("steel")} strokeWidth="5.6" strokeLinecap="round" />
 

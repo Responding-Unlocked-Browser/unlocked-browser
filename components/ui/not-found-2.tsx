@@ -31,7 +31,8 @@ export function NotFound() {
           This page isn&apos;t on your <mark className="marker">Key</mark>.
         </h1>
         <p className="mt-3 max-w-md text-pretty text-muted-foreground">
-          It might have moved, or the link has a typo. Everything else is one click away.
+          It might have moved, or the link has a typo. The exam PC is still in the datacenter, pretending not to know
+          you.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

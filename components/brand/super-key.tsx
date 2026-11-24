@@ -24,7 +24,7 @@ type SuperKeyProps = {
 };
 
 /**
- * The Unlocked Key — the hero object of the brand. A USB-C flash drive with a
+ * The Unlocked Key: the hero object of the brand. A USB-C flash drive with a
  * yellow band, the globe-and-padlock mark, a status LED and a lanyard loop.
  * Pure SVG: scales to any width, no assets.
  */

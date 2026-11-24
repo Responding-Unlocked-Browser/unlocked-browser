@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 import { legal, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Legal notice — Responding Unlocked Browser" };
+export const metadata: Metadata = { title: "Legal notice | Responding Unlocked Browser" };
 
 const onRequest = <span className="text-muted-foreground">available on request</span>;
 
@@ -29,7 +29,7 @@ export default function LegalNoticePage() {
           </div>
         ))}
       </dl>
-      <p>Mentions légales — {site.name} est édité par une entreprise individuelle immatriculée en France.</p>
+      <p>Mentions légales : {site.name} est édité par une entreprise individuelle immatriculée en France.</p>
     </LegalPage>
   );
 }

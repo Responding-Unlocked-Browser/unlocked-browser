@@ -4,7 +4,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import DashboardClient, { type Key, type Purchase } from "@/components/sections/dashboard-client";
 import { api } from "@/lib/api";
 
-export const metadata: Metadata = { title: "Your account — Responding Unlocked Browser" };
+export const metadata: Metadata = { title: "Your account | Responding Unlocked Browser" };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 

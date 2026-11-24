@@ -18,8 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Responding Unlocked Browser — Your Windows PC in the cloud",
-  description: "A cloud Windows PC that unlocks with a USB passkey. Plug in, and Windows opens for the days you bought.",
+  title: "Responding Unlocked Browser | Windows for LockDown Browser",
+  description:
+    "A real Windows 11 PC in a datacenter, unlocked by a USB Key. LockDown Browser runs there and locks that PC down instead of your laptop. It has no idea about the other tabs. Also Canvas, Minecraft and Adobe.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

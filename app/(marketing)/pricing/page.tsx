@@ -3,8 +3,8 @@ import PricingSection from "@/components/ui/pricing-section";
 import FaqSection from "@/components/sections/faq-section";
 
 export const metadata: Metadata = {
-  title: "Pricing — Responding Unlocked Browser",
-  description: "$100 a day or $300 a week for a cloud Windows PC and a USB Key. Students get 50% off.",
+  title: "Pricing | Responding Unlocked Browser",
+  description: "LockDown Browser by the day: $100 a day or $300 a week, half price for students. The Unlocked Key ships free. The computer is real.",
 };
 
 export default function PricingPage() {

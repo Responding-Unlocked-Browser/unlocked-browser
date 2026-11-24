@@ -9,10 +9,16 @@ export default function AboutSection() {
         <div>
           <h2 className="text-3xl font-semibold tracking-tight">What is {site.name}?</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            {site.name} rents students a Windows 11 computer that runs in the cloud. You get a USB drive, the Unlocked
-            Key, which pairs to your laptop. Plug it in, click Connect, and you can use Windows apps such as Canvas,
-            LockDown Browser, Minecraft, Microsoft Office and Adobe apps on a Mac, Chromebook or any other laptop. You pay
-            by the day or the week, and verified students get 50% off.
+            {site.name} is a Windows 11 Pro PC in a datacenter, and LockDown Browser is welcome to think it is yours. That
+            is why any of this works: the app locks down the computer it is running on, and we give it a computer we are
+            happy to lose for two hours. That computer has {site.specs.cpu}, {site.specs.ram} and {site.specs.storage},
+            and it streams to a Mac, a Chromebook or a laptop with a missing key in one click. Your laptop stays on your
+            desk with its tabs open and no explaining to do.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            You pay by the day or the week and verified students get 50% off. The name is a joke. The computer is not.
+            LockDown Browser really does run on it, inspects it, trusts it and locks it down exactly as designed, while
+            your laptop sits quietly pretending not to know you. It deserves an award. It is not getting one.
           </p>
         </div>
         <div>

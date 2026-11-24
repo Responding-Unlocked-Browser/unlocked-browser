@@ -1,4 +1,4 @@
-// POST /api/visit — one summary per visit from <VisitReporter/>, posted to Discord (#visits).
+// POST /api/visit: one summary per visit from <VisitReporter/>, posted to Discord (#visits).
 // Uses Vercel's geo headers; the IP itself is never stored or forwarded.
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
       { name: "From", value: clean(v.utm) ? `${ref} (${clean(v.utm)})` : ref, inline: true },
       { name: "Device", value: device(ua, Number(v.width) || 0), inline: true },
       { name: "Signed in", value: v.signedIn ? "yes" : "no", inline: true },
-      { name: "Language", value: clean(v.lang, 20) || "—", inline: true },
+      { name: "Language", value: clean(v.lang, 20) || "n/a", inline: true },
     ],
     timestamp: new Date().toISOString(),
   };

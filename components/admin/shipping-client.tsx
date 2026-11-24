@@ -35,7 +35,7 @@ type Data = {
 };
 
 const when = (t: string | null) =>
-  t ? new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }) : "—";
+  t ? new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }) : "n/a";
 
 function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "hot" | "good" | "bad" }) {
   const c = { plain: "bg-brand-navy/5 text-brand-navy/70", hot: "bg-brand-yellow text-brand-navy", good: "bg-[#2FBF71]/15 text-[#1a7a47]", bad: "bg-red-100 text-red-700" }[tone];

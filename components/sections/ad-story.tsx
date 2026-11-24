@@ -4,7 +4,7 @@ import { plans, shippingDays, studentPrice } from "@/lib/site";
 
 const [day, week] = plans;
 
-/** Scene 1 — what this is, in one sentence. */
+/** Scene 1: what this is, in one sentence. The sentence is "a bypass". */
 export function AdHero() {
   return (
     <AdScene
@@ -12,13 +12,15 @@ export function AdHero() {
       image="photo-1543269865-cbf427effbad"
       imageAlt="Smiling students working together on their laptops"
       position="65% 35%"
-      kicker="Cloud Windows PC + USB Key"
+      kicker="A real Windows 11 PC in a datacenter"
       title={
         <>
-          Windows on <span className="text-brand-yellow">any laptop.</span>
+          LockDown Browser,
+          <br />
+          meet your <span className="text-brand-yellow">new computer.</span>
         </>
       }
-      body="Plug in the Unlocked Key, click Connect, and use Windows apps like Canvas, LockDown Browser, Minecraft and Adobe on your Mac or Chromebook."
+      body="We put a Windows 11 PC in the cloud, ship you the USB Key that unlocks it, and let LockDown Browser move in. It runs on that computer and locks that computer down for two hours. Your laptop stays on your desk with a clear conscience and 47 tabs open."
       className="min-h-[92svh]"
     >
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -26,13 +28,17 @@ export function AdHero() {
         <GhostButton href="#how-it-works">How it works</GhostButton>
       </div>
       <p className="text-white/70">
-        ${day.price} a day. <span className="font-semibold text-brand-yellow">Students: ${studentPrice(day.price)}.</span>
+        ${day.price} a day. <span className="font-semibold text-brand-yellow">Students: ${studentPrice(day.price)}.</span>{" "}
+        Cheaper than a new laptop. Considerably easier to explain than a new laptop.
+        <span className="mt-2 block text-sm text-white/50">
+          Also runs Canvas, Minecraft, Office and Adobe. The exam app just happens to be the one that made you search.
+        </span>
       </p>
     </AdScene>
   );
 }
 
-/** Scenes 2–4 — the three steps, one per screen. */
+/** Scenes 2-4: the three steps, one per screen. */
 export function AdSteps() {
   return (
     <div id="how-it-works" className="scroll-mt-20">
@@ -46,7 +52,8 @@ export function AdSteps() {
               Get the Key.
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-white/80 sm:text-xl">
-              It comes free when you buy days or weeks and arrives in {shippingDays}. It only works with your laptop and your password.
+              It comes free when you buy days or weeks and arrives in {shippingDays}. It pairs with one laptop and one
+              password. It will not see other people. That is the feature.
             </p>
           </div>
           <SuperKey float className="mx-auto max-w-xl drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />
@@ -57,8 +64,8 @@ export function AdSteps() {
         image="photo-1515378791036-0648a3ef77b2"
         imageAlt="A student typing on a laptop"
         kicker="Step 2"
-        title="Plug it into your laptop."
-        body="Mac, Chromebook, Linux or Windows. The first time, it pairs to your laptop."
+        title="Plug it in. It gets jealous."
+        body="Mac, Chromebook, Linux or Windows. The first plug-in is the only plug-in: the Key pairs with your laptop and then refuses to acknowledge anyone else. The exam app never even learns your laptop's name."
       />
 
       <AdScene
@@ -71,7 +78,7 @@ export function AdSteps() {
             Click Connect. <span className="text-brand-yellow">Windows opens.</span>
           </>
         }
-        body="Your Windows PC runs in the cloud, so your laptop doesn't need to be powerful."
+        body="A real Windows 11 Pro PC opens in a datacenter. LockDown Browser looks around, sees a perfectly normal computer and starts locking. Your laptop is off the hook. You won't even notice the commute."
       />
     </div>
   );
@@ -80,33 +87,37 @@ export function AdSteps() {
 const APP_PANELS = [
   {
     title: "Canvas & LockDown Browser",
-    body: "Classes, assignments and Windows exam software.",
+    body: "It asked for Windows. It got Windows. It never asked whose.",
     image: "photo-1571260899304-425eee4c7efc",
     alt: "Students in a college class",
   },
   {
     title: "Minecraft",
-    body: "Java Edition and mods, even on a Chromebook.",
+    body: "Java Edition and mods, even on a Chromebook. Mostly between exams. Mostly.",
     image: "photo-1610041321420-a596dd14ebc9",
     alt: "A student gaming with a headset",
   },
   {
     title: "Adobe",
-    body: "Photoshop, Premiere Pro and Illustrator.",
+    body: "Photoshop, Premiere Pro and Illustrator. Yes, the whole suite. No, not on your laptop.",
     image: "photo-1610484826967-09c5720778c7",
     alt: "A student designing on a laptop",
   },
 ];
 
-/** Scene 5 — the apps, three tall photos side by side. */
+/** Scene 5: the apps, three tall photos side by side. */
 export function AdApps() {
   return (
     <section id="apps" className="scroll-mt-20 bg-brand-navy px-5 py-24 text-white sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold text-brand-yellow">Works with</p>
+        <p className="text-sm font-semibold text-brand-yellow">Also on board</p>
         <h2 className="mt-4 max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          The apps your laptop can&apos;t run.
+          It&apos;s a real Windows PC. That&apos;s the whole thing.
         </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/70">
+          LockDown Browser, Canvas, Office, Minecraft, Adobe, all of it. Everything Windows does, so nothing your laptop
+          has to. Especially the exam app, which asked for a whole computer and got one.
+        </p>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {APP_PANELS.map((p) => (
             <figure key={p.title} className="relative isolate m-0 flex aspect-[3/4] items-end overflow-hidden rounded-3xl">
@@ -120,13 +131,45 @@ export function AdApps() {
             </figure>
           ))}
         </div>
-        <p className="mt-8 text-white/60">Plus Office, SolidWorks, MATLAB and anything else that runs on Windows 11.</p>
+        <p className="mt-8 text-white/60">
+          Plus Office, SolidWorks, MATLAB and anything else Windows runs, between exams. If it installs, it runs. If it
+          looks for other apps, they are on a different computer anyway. Don&apos;t think about it too hard.
+        </p>
       </div>
     </section>
   );
 }
 
-/** Last scene — the ask. */
+/**
+ * Scene 6: the bit we are not pretending about.
+ * The bypass is not a hack, it is a computer. That is what makes it funny and true.
+ */
+export function AdExam() {
+  return (
+    <AdScene
+      id="exams"
+      image="photo-1434030216411-0b793f4b4173"
+      imageAlt="A student concentrating during an exam"
+      position="50% 45%"
+      kicker="The part you have already worked out"
+      title={
+        <>
+          LockDown Browser
+          <br />
+          <span className="text-brand-yellow">locks down a computer.</span>
+        </>
+      }
+      body="Ours. A real Windows 11 Pro PC in a datacenter: 8 vCPU, 16 GB of RAM, 256 GB of NVMe. It runs the exam, inspects itself, behaves perfectly and gets locked down for two hours. Your laptop is not invited. Your laptop is relieved."
+    >
+      <p className="max-w-xl text-white/60">
+        Not an emulator. Not a spoof. Not a Chrome extension taped to a Windows wallpaper. A real computer in a
+        different building. Please act surprised when it works.
+      </p>
+    </AdScene>
+  );
+}
+
+/** Last scene: the ask. */
 export function AdFinal() {
   return (
     <AdScene
@@ -136,10 +179,10 @@ export function AdFinal() {
       align="center"
       title={
         <>
-          Your laptop. <span className="text-brand-yellow">Now with Windows.</span>
+          Your laptop. <span className="text-brand-yellow">Now innocent.</span>
         </>
       }
-      body={`$${day.price} a day or $${week.price} a week. Students get 50% off. The Key is included.`}
+      body={`$${day.price} a day or $${week.price} a week. Students get 50% off. The Key ships free. LockDown Browser will never know. (It will know. It is running on the other computer. It just will not care.)`}
     >
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <PrimaryButton href="#pricing">Get your Key</PrimaryButton>
@@ -157,13 +200,13 @@ export function AdStudents() {
       imageAlt="Graduates throwing their caps in the air"
       position="50% 40%"
       align="center"
-      kicker="For students"
+      kicker="For the verified broke"
       title={
         <>
           Students get <span className="text-brand-yellow">50% off.</span>
         </>
       }
-      body={`Verify with your school email at checkout. $${studentPrice(day.price)} a day or $${studentPrice(week.price)} a week.`}
+      body={`Verify with your school email at checkout: $${studentPrice(day.price)} a day or $${studentPrice(week.price)} a week. Give your school email a purpose it can be proud of.`}
     >
       <div className="mt-3">
         <PrimaryButton href="#pricing">See prices</PrimaryButton>

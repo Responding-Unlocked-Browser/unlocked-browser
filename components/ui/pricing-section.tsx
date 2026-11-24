@@ -51,8 +51,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
     <Section id={id}>
       <SectionHeading
         eyebrow="Pricing"
-        title="Pay by the day or the week."
-        description="The USB Key and shipping are included. Students get 50% off."
+        title="LockDown Browser, by the day or the week."
+        description="One real Windows 11 PC in a datacenter. $100 a day, $300 a week, half price with a school email. The Unlocked Key ships free. LockDown Browser is welcome, whether it likes it or not."
       />
 
       <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
@@ -65,7 +65,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
         <GraduationCap className="mt-0.5 size-6 shrink-0" aria-hidden />
         <p>
           <strong>Students get 50% off everything.</strong> Verify with your school email at checkout and pay $
-          {studentPrice(plans[0].price)} a day or ${studentPrice(plans[1].price)} a week.
+          {studentPrice(plans[0].price)} a day or ${studentPrice(plans[1].price)} a week. Finally, a return on that
+          tuition.
         </p>
       </div>
 

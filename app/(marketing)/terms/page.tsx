@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/site/legal-page";
 import { legal, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms — Responding Unlocked Browser" };
+export const metadata: Metadata = { title: "Terms | Responding Unlocked Browser" };
 
 const mail = (
   <a className="text-brand-blue underline" href={`mailto:${site.email}`}>
@@ -15,7 +15,8 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of sale and service" updated="November 23, 2026">
       <p>
-        These terms apply when you buy or use {site.name}. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
+        These terms apply when you buy or use {site.name}, a Windows PC in the cloud unlocked by a USB Key for running
+        Windows software, usually LockDown Browser. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
       </p>
 
       <h2>Who we are</h2>
@@ -26,12 +27,12 @@ export default function TermsPage() {
 
       <h2>What you buy</h2>
       <ul>
-        <li>Days or weeks of access to a Windows PC that runs in the cloud, plus an Unlocked Key (a USB drive) that unlocks it.</li>
+        <li>Days or weeks of access to a Windows PC that runs in the cloud (for LockDown Browser and other Windows software), plus an Unlocked Key (a USB drive) that unlocks it.</li>
         <li>Your days start when your Key is first paired. The Key pairs to one laptop and your password.</li>
         <li>We sell only to customers in the United States, and we ship only to US addresses.</li>
         <li>Prices are in US dollars and shown at checkout before you pay. Payment is taken by Stripe when you order.</li>
         <li>The charge shows on your card statement as <strong>UNLOCKEDBROWSER</strong>.</li>
-        <li>The Key ships free, usually in 2–4 days. We&apos;ll tell you if there&apos;s a delay.</li>
+        <li>The Key ships free, usually in 2-4 days. We&apos;ll tell you if there&apos;s a delay.</li>
         <li>You must be 18 or older, or have permission from a parent or guardian who accepts these terms for you.</li>
       </ul>
 

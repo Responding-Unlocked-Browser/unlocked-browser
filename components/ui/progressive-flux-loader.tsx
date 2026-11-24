@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 /* ── types ───────────────────────────────────────────────────── */
 
 export interface ProgressiveFluxPhase {
-  /** Progress threshold (`0`–`100`) at or past which `label` is shown. */
+  /** Progress threshold (`0`-`100`) at or past which `label` is shown. */
   at: number;
   /** Text revealed once this threshold is reached. */
   label: string;
@@ -21,12 +21,12 @@ export interface ProgressiveFluxPhase {
 
 export interface ProgressiveFluxLoaderProps {
   /**
-   * Controlled progress, `0`–`100`. When set, the loader follows this value and
+   * Controlled progress, `0`-`100`. When set, the loader follows this value and
    * the phase label switches at the configured thresholds. Omit it to let the
    * loader run its own looping sweep.
    */
   value?: number;
-  /** Phase thresholds and their labels. Each `at` is a `0`–`100` mark. */
+  /** Phase thresholds and their labels. Each `at` is a `0`-`100` mark. */
   phases?: ProgressiveFluxPhase[];
   /** Seconds for one full sweep when uncontrolled. Default `12`. */
   duration?: number;
@@ -40,7 +40,7 @@ export interface ProgressiveFluxLoaderProps {
    * via the `--flux-from` / `--flux-to` CSS variables.
    */
   gradient?: string;
-  /** Fires once when progress reaches `100` — in both controlled and uncontrolled modes. */
+  /** Fires once when progress reaches `100`, in both controlled and uncontrolled modes. */
   onComplete?: () => void;
   /** Classes for the root wrapper. */
   className?: string;
@@ -266,7 +266,7 @@ export function ProgressiveFluxLoader({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={rounded}
-        aria-valuetext={label ? `${rounded}% – ${label}` : `${rounded}%`}
+        aria-valuetext={label ? `${rounded}%: ${label}` : `${rounded}%`}
         aria-label="Loading"
       >
         <motion.div
