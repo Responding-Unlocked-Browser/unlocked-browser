@@ -32,28 +32,23 @@ export default function TermsPage() {
         <li>We sell only to customers in the United States, and we ship only to US addresses.</li>
         <li>Prices are in US dollars and shown at checkout before you pay. Payment is taken by Stripe when you order.</li>
         <li>The charge shows on your card statement as <strong>UNLOCKEDBROWSER</strong>.</li>
-        <li>The Key ships free, usually in 2-4 days. We&apos;ll tell you if there&apos;s a delay.</li>
+        <li>The Key ships free. We&apos;ll email you when it ships and tell you if there&apos;s a delay.</li>
         <li>You must be 18 or older, or have permission from a parent or guardian who accepts these terms for you.</li>
       </ul>
 
       <h2>All sales are final: no refunds, no returns</h2>
       <ul>
         <li>
-          <strong>Once you pay, your order is final.</strong> We don&apos;t give refunds, take returns, make exchanges or cancel orders, including for
-          days you don&apos;t use, a lost Key, or a change of mind. The only exception is below.
+          <strong>Once you pay, your order is final.</strong> We don&apos;t give refunds, take returns, make exchanges or cancel orders, for any
+          reason, including days you don&apos;t use, a lost Key, or a change of mind.
         </li>
-        <li>
-          <strong>If we can&apos;t ship your Key on time:</strong> if we can&apos;t ship it within the time we told you (or within 30 days if we
-          didn&apos;t give one), we&apos;ll email you and you can choose to cancel for a full refund or wait. If we can&apos;t ship it at all, we
-          refund you in full.
-        </li>
+        <li>Days and weeks are consumable. They can&apos;t be exchanged for money.</li>
         <li>Don&apos;t send your Key back: returned Keys aren&apos;t refunded.</li>
         <li>If your Key arrives broken or stops working through no fault of yours, we replace it free. That&apos;s a replacement, not a refund.</li>
         <li>If we can&apos;t provide the service because of a problem on our side, we add the days you couldn&apos;t use to your Key.</li>
         <li>
           By ticking the box at checkout, you ask us to start right away (preparing and shipping your Key and reserving your cloud PC). If a law
-          that applies to you still gives you a right to cancel, you lose it once the service has been provided, and it applies only as far as that
-          law requires.
+          that applies to you gives you a right that can&apos;t be waived, it applies only as far as that law requires.
         </li>
       </ul>
 

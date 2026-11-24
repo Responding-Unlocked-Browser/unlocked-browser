@@ -29,7 +29,7 @@ export const site = {
   ],
   howItWorks: [
     { step: 1, title: "Pick days or weeks", body: "$100 a day or $300 a week. Students pay half. The Unlocked Key ships free and is included." },
-    { step: 2, title: "Get your Key in the mail", body: "It arrives in 2-4 days. The exam app cannot tell the postage was free." },
+    { step: 2, title: "Get your Key in the mail", body: "It ships free. We email you when it is on its way, and the exam app cannot tell the postage was free." },
     { step: 3, title: "Plug in and click Connect", body: "A Windows computer opens in the cloud. LockDown Browser moves in, and your laptop is free to get on with its life." },
   ],
   keyFacts: [
@@ -89,8 +89,8 @@ export const faq = [
     a: "Your Key stops connecting until you add more days. Think gym membership, except you notice immediately and the deadline notices before you.",
   },
   {
-    q: "How fast does the Key ship?",
-    a: "Free shipping, 2-4 days. Faster than the school portal, slower than the panic.",
+    q: "How does the Key ship?",
+    a: "Free shipping to US addresses. We email you when it is on its way. Faster than the school portal, we are told.",
   },
   {
     q: "What is the catch?",
@@ -126,7 +126,6 @@ export const membershipPerks = [
   "The laptop takes all the credit",
 ] as const;
 
-export const shippingDays = "2-4 days";
 export const studentDiscount = 0.5; // 50% off for verified students
 
 export type Plan = {
@@ -172,5 +171,5 @@ export const legal = {
   vat: "", // e.g. "FR12345678901", or "TVA non applicable, art. 293 B du CGI"
   mediator: { name: "", url: "" }, // consumer mediator (Code de la consommation L612-1), mandatory for B2C sales
   host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA (vercel.com)",
-  termsVersion: "2026-11-23.2", // keep equal to TERMS_VERSION in the backend checkout route
+  termsVersion: "2026-11-23.4", // keep equal to TERMS_VERSION in the backend checkout route
 } as const;
