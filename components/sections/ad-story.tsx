@@ -1,6 +1,6 @@
 import { AdScene, GhostButton, PrimaryButton, unsplash } from "@/components/brand/ad-scene";
 import { SuperKey } from "@/components/brand/super-key";
-import { plans, shippingDays, studentPrice } from "@/lib/site";
+import { plans, studentPrice } from "@/lib/site";
 
 const [day, week] = plans;
 
@@ -46,7 +46,7 @@ export function AdSteps() {
               Get the Key.
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-white/80 sm:text-xl">
-              It comes free when you buy days or weeks and arrives in {shippingDays}. It only works with your laptop and your password.
+              It comes free with your days or weeks and ships free to your door. It only works with your laptop and your password.
             </p>
           </div>
           <SuperKey float className="mx-auto max-w-xl drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />

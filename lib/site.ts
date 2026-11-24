@@ -29,7 +29,7 @@ export const site = {
   ],
   howItWorks: [
     { step: 1, title: "Pick days or weeks", body: "$100 a day or $300 a week. Students get 50% off. The USB Key is included." },
-    { step: 2, title: "Get your Key in the mail", body: "It ships free and arrives in 2–4 days." },
+    { step: 2, title: "Get your Key in the mail", body: "It ships free. We email you when it's on its way." },
     { step: 3, title: "Plug in and click Connect", body: "Windows opens on your laptop. Your apps are ready to use." },
   ],
   keyFacts: [
@@ -49,7 +49,7 @@ export const faq = [
   { q: "Which apps can I run?", a: "Anything that runs on Windows 11, including Canvas, LockDown Browser, Minecraft, Photoshop, Premiere Pro, Office, SolidWorks and MATLAB. Always follow your school's rules for exams." },
   { q: "Can someone else use my Key?", a: "No. It works only with your laptop and your password. If you lose it, lock it from your account and order a replacement." },
   { q: "What happens when my days run out?", a: "Your Key stops connecting until you add more days." },
-  { q: "How fast does the Key ship?", a: "Free shipping, 2–4 days." },
+  { q: "How does the Key ship?", a: "Free shipping to US addresses. We email you when it's on its way." },
 ] as const;
 
 /** The apps students run through Responding Unlocked Browser. */
@@ -74,7 +74,6 @@ export const membershipPerks = [
   "Free replacement if your Key breaks",
 ] as const;
 
-export const shippingDays = "2–4 days";
 export const studentDiscount = 0.5; // 50% off for verified students
 
 export type Plan = {
@@ -120,5 +119,5 @@ export const legal = {
   vat: "", // e.g. "FR12345678901", or "TVA non applicable, art. 293 B du CGI"
   mediator: { name: "", url: "" }, // consumer mediator (Code de la consommation L612-1), mandatory for B2C sales
   host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com",
-  termsVersion: "2026-11-23.3", // keep equal to TERMS_VERSION in the backend checkout route
+  termsVersion: "2026-11-23.4", // keep equal to TERMS_VERSION in the backend checkout route
 } as const;

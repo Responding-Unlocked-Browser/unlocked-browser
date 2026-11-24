@@ -7,7 +7,7 @@ import { useAuth } from "@clerk/nextjs";
 import { capture } from "@/lib/analytics";
 import { api } from "@/lib/api";
 import { SuperKey } from "@/components/brand/super-key";
-import { clampQty, getPlan, planLabel, plans, priceFor, shippingDays, studentDiscount } from "@/lib/site";
+import { clampQty, getPlan, planLabel, plans, priceFor, studentDiscount } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Props = { planId?: string; qty?: number; studentResult?: "verified" | "expired" };
@@ -89,7 +89,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
             <div>
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name} of Windows</h1>
               <p className="mt-1 flex items-center gap-2 text-white/75">
-                <Truck className="size-4 text-brand-yellow" aria-hidden /> Key ships free in {shippingDays}
+                <Truck className="size-4 text-brand-yellow" aria-hidden /> Key ships free
               </p>
             </div>
           </div>

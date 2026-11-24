@@ -9,7 +9,7 @@ import { useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { Check, Loader2 } from "lucide-react";
 import { api } from "@/lib/api";
-import { shippingDays, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export type Purchase = {
@@ -39,7 +39,7 @@ const STEPS = [
 
 // What the customer should know / do at each stage, in one sentence.
 const NEXT: Record<Key["status"], string> = {
-  preparing: `We're getting your Key ready. It ships free and usually arrives in ${shippingDays}. We'll email you when it ships.`,
+  preparing: "We're getting your Key ready. It ships free, and we'll email you when it's on its way.",
   shipped: "Your Key is in the mail. When it arrives, plug it into your laptop.",
   delivered: "Your Key has arrived. Plug it into your laptop and choose a password. It will only work on that laptop.",
   paired: "Your Key is set up. Plug it in, open the app on the Key, and click Connect to open Windows.",
