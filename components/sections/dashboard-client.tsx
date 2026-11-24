@@ -42,7 +42,7 @@ const NEXT: Record<Key["status"], string> = {
   preparing: `We're getting your Key ready. It ships free and usually arrives in ${shippingDays}. We'll email you when it ships.`,
   shipped: "Your Key is in the mail. When it arrives, plug it into your laptop.",
   delivered: "Your Key has arrived. Plug it into your laptop and choose a password. It will only work on that laptop.",
-  paired: "Your Key is set up. Plug it in, open the app on the Key, and click Connect. LockDown Browser is on the other side, in a datacenter, none the wiser.",
+  paired: "Your Key is set up. Plug it in, open the app on the Key, and click Connect. LockDown Browser is on the other side, in the cloud, none the wiser.",
   locked: "This Key is locked and can't be used any more.",
 };
 

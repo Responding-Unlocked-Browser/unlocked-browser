@@ -91,7 +91,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               <p className="mt-1 flex items-center gap-2 text-white/75">
                 <Truck className="size-4 text-brand-yellow" aria-hidden /> Key ships free in {shippingDays}
               </p>
-              <p className="mt-1 text-sm text-white/60">Runs LockDown Browser on a real Windows PC. The PC has no idea about your laptop.</p>
+              <p className="mt-1 text-sm text-white/60">Runs LockDown Browser on a real Windows PC. The PC has no idea your laptop exists.</p>
             </div>
           </div>
 

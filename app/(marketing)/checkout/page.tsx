@@ -5,7 +5,7 @@ import { clampQty, getPlan } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Checkout | Responding Unlocked Browser",
-  description: "Days of Windows 11 unlocked by a USB Key that ships free. Students get 50% off. LockDown Browser is welcome.",
+  description: "Days of Windows in the cloud, unlocked by a USB Key that ships free. Students get 50% off. LockDown Browser is welcome.",
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;

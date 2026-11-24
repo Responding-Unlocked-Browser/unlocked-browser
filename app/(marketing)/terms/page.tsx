@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of sale and service" updated="November 23, 2026">
       <p>
         These terms apply when you buy or use {site.name}, a Windows PC in the cloud unlocked by a USB Key for running
-        Windows software, usually LockDown Browser. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
+        Windows software, such as LockDown Browser. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
       </p>
 
       <h2>Who we are</h2>

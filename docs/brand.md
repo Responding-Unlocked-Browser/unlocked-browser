@@ -7,7 +7,7 @@ SolidWorks, MATLAB. **The Unlocked Key is the hero object of every page** (like 
 build copy around it. Model is Whoop-style: you join a membership (Month / Semester / School Year, or custom days),
 the Key ships free with it, plug it in once (it pairs to that one laptop + your password, can't be cloned), then
 one click into Windows. Never claim the Key works on "any laptop" or moves between computers.
-LockDown Browser is the hero use case, not a bullet in the app list: make it obvious on every page, hero included, with dry humour. Keep the mechanism honest: LockDown Browser locks down the Windows PC it runs on, and that PC is in a datacenter, so the student's laptop is not the one being examined. Winks at bypassing are welcome; claims that the app behaves differently, or that proctoring is defeated, are not. Defer to the school's exam rules.
+LockDown Browser is the hero use case, not a bullet in the app list: make it obvious on every page, hero included, with dry, knowingly-winking humour. Never claim to be a cheat. We rent a Windows virtual machine; people happen to run LockDown Browser on it, we do not ask why, and we are not liable. The wink does the selling. Keep the mechanism honest: LockDown Browser locks down the Windows PC it runs on, and ours is a Windows virtual machine in the cloud, so the student's laptop is not the one being examined. Do NOT publish hardware specs or implementation detail (CPU, RAM, disk, racks, regions). Never claim the app behaves differently or that proctoring is defeated; defer to the school's exam rules.
 All facts/prices: `lib/site.ts` (`site`, `apps`, `membershipPerks`, `passes`, `priceForDays`…). Never hardcode prices.
 
 ## ONE MODE ONLY

@@ -4,7 +4,7 @@ import { plans, shippingDays, studentPrice } from "@/lib/site";
 
 const [day, week] = plans;
 
-/** Scene 1: what this is, in one sentence. The sentence is "a bypass". */
+/** Scene 1: what this is, in one sentence. The sentence is "a virtual machine, technically". */
 export function AdHero() {
   return (
     <AdScene
@@ -12,7 +12,7 @@ export function AdHero() {
       image="photo-1543269865-cbf427effbad"
       imageAlt="Smiling students working together on their laptops"
       position="65% 35%"
-      kicker="A real Windows 11 PC in a datacenter"
+      kicker="A Windows PC that is definitely not in your bag"
       title={
         <>
           LockDown Browser,
@@ -20,7 +20,7 @@ export function AdHero() {
           meet your <span className="text-brand-yellow">new computer.</span>
         </>
       }
-      body="We put a Windows 11 PC in the cloud, ship you the USB Key that unlocks it, and let LockDown Browser move in. It runs on that computer and locks that computer down for two hours. Your laptop stays on your desk with a clear conscience and 47 tabs open."
+      body="Plug in the Unlocked Key, click Connect, and LockDown Browser opens on a computer you have never met. It locks that one down, sits the exam and stops asking questions. Yours stays exactly where it was: open, relaxed and full of tabs. We call it the cloud. You can call it a cheat, if you like. We will deny it politely."
       className="min-h-[92svh]"
     >
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -29,9 +29,9 @@ export function AdHero() {
       </div>
       <p className="text-white/70">
         ${day.price} a day. <span className="font-semibold text-brand-yellow">Students: ${studentPrice(day.price)}.</span>{" "}
-        Cheaper than a new laptop. Considerably easier to explain than a new laptop.
+        No new laptop. No install. No follow-up questions.
         <span className="mt-2 block text-sm text-white/50">
-          Also runs Canvas, Minecraft, Office and Adobe. The exam app just happens to be the one that made you search.
+          Also runs Canvas, Minecraft, Office and Adobe. But the exam app is why you clicked.
         </span>
       </p>
     </AdScene>
@@ -65,7 +65,7 @@ export function AdSteps() {
         imageAlt="A student typing on a laptop"
         kicker="Step 2"
         title="Plug it in. It gets jealous."
-        body="Mac, Chromebook, Linux or Windows. The first plug-in is the only plug-in: the Key pairs with your laptop and then refuses to acknowledge anyone else. The exam app never even learns your laptop's name."
+        body="Mac, Chromebook, Linux or Windows. The first plug-in is the only plug-in: the Key pairs with your laptop and then refuses to acknowledge anyone else. Your laptop never has to meet the exam app. It is a very modern arrangement."
       />
 
       <AdScene
@@ -78,7 +78,7 @@ export function AdSteps() {
             Click Connect. <span className="text-brand-yellow">Windows opens.</span>
           </>
         }
-        body="A real Windows 11 Pro PC opens in a datacenter. LockDown Browser looks around, sees a perfectly normal computer and starts locking. Your laptop is off the hook. You won't even notice the commute."
+        body="A Windows computer opens in the cloud. LockDown Browser moves in, locks the door, closes the curtains and gets to work. Your laptop is not invited. It is fine. It is having a lovely time."
       />
     </div>
   );
@@ -141,8 +141,8 @@ export function AdApps() {
 }
 
 /**
- * Scene 6: the bit we are not pretending about.
- * The bypass is not a hack, it is a computer. That is what makes it funny and true.
+ * Scene 6: the disclaimer. No hardware, no jargon, no claims. The defence is true:
+ * it is a Windows virtual machine in the cloud, and what you run on it is not our business.
  */
 export function AdExam() {
   return (
@@ -151,19 +151,37 @@ export function AdExam() {
       image="photo-1434030216411-0b793f4b4173"
       imageAlt="A student concentrating during an exam"
       position="50% 45%"
-      kicker="The part you have already worked out"
+      kicker="The part you already guessed"
       title={
         <>
-          LockDown Browser
+          We sell a virtual machine.
           <br />
-          <span className="text-brand-yellow">locks down a computer.</span>
+          <span className="text-brand-yellow">You bring the reason.</span>
         </>
       }
-      body="Ours. A real Windows 11 Pro PC in a datacenter: 8 vCPU, 16 GB of RAM, 256 GB of NVMe. It runs the exam, inspects itself, behaves perfectly and gets locked down for two hours. Your laptop is not invited. Your laptop is relieved."
+      body="LockDown Browser locks down the computer it is running on. It happens to be running on ours, because ours is Windows and yours was busy. So the exam app locks down a cloud PC, your laptop opens a window, and nobody has to make a scene. That is not a hack. That is a computer, doing its job, somewhere else."
     >
-      <p className="max-w-xl text-white/60">
-        Not an emulator. Not a spoof. Not a Chrome extension taped to a Windows wallpaper. A real computer in a
-        different building. Please act surprised when it works.
+      <dl className="max-w-xl space-y-2 text-white/70">
+        <div className="flex gap-x-3">
+          <dt className="w-24 shrink-0 font-semibold text-white">Officially</dt>
+          <dd>a cloud Windows PC.</dd>
+        </div>
+        <div className="flex gap-x-3">
+          <dt className="w-24 shrink-0 font-semibold text-white">Unofficially</dt>
+          <dd>also a cloud Windows PC.</dd>
+        </div>
+        <div className="flex gap-x-3">
+          <dt className="w-24 shrink-0 font-semibold text-white">Technically</dt>
+          <dd>a virtual machine, which is our favourite word in this sentence.</dd>
+        </div>
+        <div className="flex gap-x-3">
+          <dt className="w-24 shrink-0 font-semibold text-white">In practice</dt>
+          <dd>whatever you were going to use it for. We do not ask.</dd>
+        </div>
+      </dl>
+      <p className="max-w-xl text-white/50">
+        Not an extension. Not a mod. Not a fake window drawn over your notes. A Windows virtual machine, minding its own
+        business for about ninety minutes. What you do with it is your business. We just rent it.
       </p>
     </AdScene>
   );

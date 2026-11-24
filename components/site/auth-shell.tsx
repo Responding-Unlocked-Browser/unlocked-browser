@@ -30,7 +30,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           LockDown Browser, <span className="text-brand-yellow">relocated.</span>
         </p>
         <p className="mt-4 max-w-sm text-lg text-white/80">
-          Plug in your Unlocked Key, click Connect, and let the datacenter take the fall.
+          Plug in your Unlocked Key, click Connect, and let the cloud take the fall.
         </p>
       </div>
     </div>

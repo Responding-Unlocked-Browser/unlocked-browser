@@ -51,8 +51,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
     <Section id={id}>
       <SectionHeading
         eyebrow="Pricing"
-        title="LockDown Browser, by the day or the week."
-        description="One real Windows 11 PC in a datacenter. $100 a day, $300 a week, half price with a school email. The Unlocked Key ships free. LockDown Browser is welcome, whether it likes it or not."
+        title="A virtual machine, by the day or the week."
+        description="One real Windows PC in the cloud. $100 a day, $300 a week, half price with a school email. The Unlocked Key ships free. That it happens to run LockDown Browser is between you and LockDown Browser."
       />
 
       <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">

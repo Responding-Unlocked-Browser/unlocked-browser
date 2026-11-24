@@ -9,16 +9,17 @@ export default function AboutSection() {
         <div>
           <h2 className="text-3xl font-semibold tracking-tight">What is {site.name}?</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            {site.name} is a Windows 11 Pro PC in a datacenter, and LockDown Browser is welcome to think it is yours. That
-            is why any of this works: the app locks down the computer it is running on, and we give it a computer we are
-            happy to lose for two hours. That computer has {site.specs.cpu}, {site.specs.ram} and {site.specs.storage},
-            and it streams to a Mac, a Chromebook or a laptop with a missing key in one click. Your laptop stays on your
-            desk with its tabs open and no explaining to do.
+            {site.name} is a Windows virtual machine in the cloud, and LockDown Browser is welcome to think it is yours.
+            Nothing clever is happening: the exam app locks down the computer it is running on, and we give it a computer
+            that is not yours. Your laptop opens a window and shows you the result. That is the whole machine.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            You pay by the day or the week and verified students get 50% off. The name is a joke. The computer is not.
-            LockDown Browser really does run on it, inspects it, trusts it and locks it down exactly as designed, while
-            your laptop sits quietly pretending not to know you. It deserves an award. It is not getting one.
+            Officially, we rent a Windows PC and ask no questions. Unofficially, that is also the business. People run
+            LockDown Browser on it; people run Minecraft on it; we have stopped asking. Your laptop only has to be able to
+            be a screen. Mac, Chromebook, Linux, Windows, the one in the drawer, all of it works, and nothing gets
+            installed. The Unlocked Key pairs with one laptop and refuses to see others. You pay by the day or the week
+            and verified students get 50% off. The name is a joke. The computer is not. It deserves an award. It is not
+            getting one.
           </p>
         </div>
         <div>

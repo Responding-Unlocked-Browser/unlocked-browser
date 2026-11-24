@@ -42,7 +42,7 @@ export default function SiteFooter() {
             <Logo markClassName="size-8" className="text-lg" />
           </Link>
           <p className="max-w-xs text-sm text-muted-foreground">
-            {site.tagline} A real Windows 11 PC in a datacenter, unlocked by one USB Key. The computer is real. LockDown
+            {site.tagline} A real Windows PC in the cloud, unlocked by one USB Key. The computer is real. LockDown
             Browser is welcome to think it is yours. The USB Key is finally useful.
           </p>
         </div>
