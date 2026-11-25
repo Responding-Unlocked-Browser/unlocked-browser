@@ -62,7 +62,7 @@ function downloadPirateShipCsv(orders: Order[]) {
     .filter((o) => o.shipping?.address)
     .map((o) => {
       const a = o.shipping!.address!;
-      return [o.id.slice(0, 8), o.shipping?.name, a.line1, a.line2, a.city, a.state, a.postal_code, "US", o.email, o.shipping_method === "express" ? "Priority Mail Express" : "Ground Advantage", 2, 7, 5, 1, o.key_id];
+      return [o.id.slice(0, 8), o.shipping?.name, a.line1, a.line2, a.city, a.state, a.postal_code, "US", o.email, o.shipping_method === "express" ? "Priority Mail Express Flat Rate Envelope" : "Ground Advantage", 2, 7, 5, 1, o.key_id];
     });
   const csv = [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -181,7 +181,7 @@ export default function ShippingClient() {
           <li>
             Download the Pirate Ship CSV and import it at{" "}
             <a href="https://ship.pirateship.com/ship" target="_blank" rel="noreferrer" className="text-brand-blue hover:underline">pirateship.com</a>{" "}
-            (or copy one address). Express orders → Priority Mail Express; everything else → Ground Advantage.
+            (or copy one address). Express orders → Priority Mail Express Flat Rate Envelope; everything else → Ground Advantage.
           </li>
           <li>Print the labels, pack each Key with its setup card, drop off at USPS.</li>
           <li>Paste each tracking number into its order and press Shipped: the customer gets the tracking email.</li>
@@ -327,6 +327,7 @@ function QueueCard({
         <div className="flex flex-wrap items-center gap-2">
           {o.shipping_method === "express" ? <Badge tone="hot">EXPRESS</Badge> : <Badge>Standard</Badge>}
           {o.kind === "replacement" && <Badge tone="bad">Replacement</Badge>}
+          {o.shipping_method === "express" && <span className="text-xs font-semibold">Pack in a USPS Priority Mail Express Flat Rate Envelope (free at USPS)</span>}
           <span className="text-xs text-brand-navy/55">paid {when(o.paid_at)}</span>
         </div>
         <p className="font-semibold">{o.label}</p>
