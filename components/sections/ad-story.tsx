@@ -52,7 +52,7 @@ export function AdSteps() {
               Get the Key.
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-white/80 sm:text-xl">
-              It comes free with your days or weeks and ships free to your door. It pairs with one laptop and one
+              It comes free with your days or weeks, and a week pass ships it to your door for free. It pairs with one laptop and one
               password. It will not see other people. That is the feature.
             </p>
           </div>
@@ -200,7 +200,7 @@ export function AdFinal() {
           Your laptop. <span className="text-brand-yellow">Now innocent.</span>
         </>
       }
-      body={`$${day.price} a day or $${week.price} a week. Students get 50% off. The Key ships free. LockDown Browser will never know. (It will know. It is running on the other computer. It just will not care.)`}
+      body={`$${day.price} a day or $${week.price} a week. Students get 50% off. The Key ships free with a week pass. LockDown Browser will never know. (It will know. It is running on the other computer. It just will not care.)`}
     >
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <PrimaryButton href="#pricing">Get your Key</PrimaryButton>

@@ -28,8 +28,8 @@ export const site = {
     { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Pick days or weeks", body: "$100 a day or $300 a week. Students pay half. The Unlocked Key ships free and is included." },
-    { step: 2, title: "Get your Key in the mail", body: "It ships free. We email you when it is on its way, and the exam app cannot tell the postage was free." },
+    { step: 1, title: "Pick days or weeks", body: "$100 a day or $300 a week. Students pay half. The Unlocked Key is included, and ships free with a week pass." },
+    { step: 2, title: "Get your Key in the mail", body: "USPS to your door, free with a week pass. We email you when it is on its way, and the exam app cannot tell how it got there." },
     { step: 3, title: "Plug in and click Connect", body: "A Windows computer opens in the cloud. LockDown Browser moves in, and your laptop is free to get on with its life." },
   ],
   keyFacts: [
@@ -66,7 +66,7 @@ export const faq = [
   },
   {
     q: "What am I buying?",
-    a: "A Windows computer in the cloud for the days or weeks you choose, and the Unlocked Key that unlocks it. The Key ships free. You are not buying a laptop. You are buying the part where your laptop gets the evening off.",
+    a: "A Windows computer in the cloud for the days or weeks you choose, and the Unlocked Key that unlocks it. The Key ships free with a week pass. You are not buying a laptop. You are buying the part where your laptop gets the evening off.",
   },
   {
     q: "How does the student discount work?",
@@ -90,7 +90,7 @@ export const faq = [
   },
   {
     q: "How does the Key ship?",
-    a: "Free shipping to US addresses. We email you when it is on its way. Faster than the school portal, we are told.",
+    a: "US addresses only. Standard shipping is free with a week pass and $8.95 with a day pass; express is $39. We email you when it is on its way. Faster than the school portal, we are told.",
   },
   {
     q: "What is the catch?",
@@ -118,7 +118,7 @@ export const apps = [
 /** Included with every plan. */
 export const membershipPerks = [
   "Unlocked Key included",
-  "Free shipping",
+  "Free shipping with a week pass",
   "One Windows PC in the cloud",
   "LockDown Browser ready on arrival",
   "Your apps and files stay saved",
@@ -133,7 +133,7 @@ export type Plan = {
   name: string;
   unit: "day" | "week";
   days: number; // days per unit
-  price: number; // USD per unit, before student discount. Key + shipping included.
+  price: number; // USD per unit, before student discount. Key included; shipping free on week passes only.
   max: number; // most units you can buy at once
   blurb: string;
   popular?: boolean;
@@ -143,6 +143,10 @@ export const plans: Plan[] = [
   { id: "day", name: "Day", unit: "day", days: 1, price: 100, max: 30, blurb: "For one exam, one project or one late night you will describe as productive." },
   { id: "week", name: "Week", unit: "week", days: 7, price: 300, max: 16, blurb: "For finals week: seven days, one PC, zero witnesses.", popular: true },
 ];
+
+/** USD standard shipping on day passes. Free with a week pass. Keep in sync with backend STANDARD_SHIPPING_CENTS. */
+export const standardShipping = 8.95;
+export const shippingFor = (plan: Plan) => (plan.id === "week" ? 0 : standardShipping);
 
 export const getPlan = (id?: string | null) => plans.find((p) => p.id === id) ?? plans[1];
 export const studentPrice = (price: number) => Math.round(price * (1 - studentDiscount));
@@ -171,5 +175,5 @@ export const legal = {
   vat: "", // e.g. "FR12345678901", or "TVA non applicable, art. 293 B du CGI"
   mediator: { name: "", url: "" }, // consumer mediator (Code de la consommation L612-1), mandatory for B2C sales
   host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA (vercel.com)",
-  termsVersion: "2026-11-23.4", // keep equal to TERMS_VERSION in the backend checkout route
+  termsVersion: "2026-11-25.1", // keep equal to TERMS_VERSION in the backend checkout route
 } as const;
