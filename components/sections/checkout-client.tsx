@@ -7,7 +7,7 @@ import { useAuth } from "@clerk/nextjs";
 import { capture } from "@/lib/analytics";
 import { api } from "@/lib/api";
 import { SuperKey } from "@/components/brand/super-key";
-import { clampQty, getPlan, planLabel, plans, priceFor, studentDiscount } from "@/lib/site";
+import { clampQty, getPlan, planLabel, plans, priceFor, shippingFor, studentDiscount } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Props = { planId?: string; qty?: number; studentResult?: "verified" | "expired" };
@@ -32,6 +32,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
   const fullPrice = priceFor(plan, qty);
   const total = priceFor(plan, qty, student);
   const name = planLabel(plan, qty);
+  const shipping = shippingFor(plan);
+  const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
 
   useEffect(() => {
     api("/student/status")
@@ -89,7 +91,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
             <div>
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name} of Windows</h1>
               <p className="mt-1 flex items-center gap-2 text-white/75">
-                <Truck className="size-4 text-brand-yellow" aria-hidden /> Key ships free
+                <Truck className="size-4 text-brand-yellow" aria-hidden /> {shipping ? `Key ships for ${money(shipping)}` : "Key ships free"}
               </p>
               <p className="mt-1 text-sm text-white/60">Runs LockDown Browser on a real Windows PC. The PC has no idea your laptop exists.</p>
             </div>
@@ -205,12 +207,12 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               <dd className="font-medium">Included</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt>Shipping</dt>
-              <dd className="font-medium">Free</dd>
+              <dt>Standard shipping{shipping ? " (free with a week pass)" : ""}</dt>
+              <dd className="font-medium tabular-nums">{shipping ? money(shipping) : "Free"}</dd>
             </div>
             <div className="flex justify-between border-t border-border pt-3 text-base">
               <dt className="font-semibold">Total today</dt>
-              <dd className="font-semibold tabular-nums">${total}</dd>
+              <dd className="font-semibold tabular-nums">{money(total + shipping)}</dd>
             </div>
           </dl>
 

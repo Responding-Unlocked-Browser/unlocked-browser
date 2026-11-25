@@ -585,7 +585,7 @@ export default function DashboardClient({
 
       {!loadError && !hasAnything && (
         <Box title="You don't have any days yet">
-          <p>Buy a day or a week of Windows. Your USB Key ships free, and your days start the first time you connect.</p>
+          <p>Buy a day or a week of Windows. Your USB Key ships free with a week pass, and your days start the first time you connect.</p>
           <Link href="/pricing" className={cn(btn, "mt-4 bg-brand-navy text-white hover:bg-brand-blue")}>
             See prices
           </Link>

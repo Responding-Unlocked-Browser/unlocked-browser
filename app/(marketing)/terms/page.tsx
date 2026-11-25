@@ -13,7 +13,7 @@ const mail = (
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of sale and service" updated="November 23, 2026">
+    <LegalPage title="Terms of sale and service" updated="November 25, 2026">
       <p>
         These terms apply when you buy or use {site.name}, a Windows PC in the cloud unlocked by a USB Key for running
         Windows software, such as LockDown Browser. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
@@ -32,7 +32,7 @@ export default function TermsPage() {
         <li>We sell only to customers in the United States, and we ship only to US addresses.</li>
         <li>Prices are in US dollars and shown at checkout before you pay. Payment is taken by Stripe when you order.</li>
         <li>The charge shows on your card statement as <strong>UNLOCKEDBROWSER</strong>.</li>
-        <li>The Key ships free. We&apos;ll email you when it ships and tell you if there&apos;s a delay.</li>
+        <li>Standard shipping is free with a week pass. Day passes and replacement Keys pay shipping at checkout. We&apos;ll email you when it ships and tell you if there&apos;s a delay.</li>
         <li>You must be 18 or older, or have permission from a parent or guardian who accepts these terms for you.</li>
       </ul>
 
