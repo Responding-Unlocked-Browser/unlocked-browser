@@ -27,10 +27,10 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/50 to-transparent" />
         <p className="max-w-md text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white">
-          LockDown Browser, <span className="text-brand-yellow">relocated.</span>
+          Your Windows machine, <span className="text-brand-yellow">one click away.</span>
         </p>
         <p className="mt-4 max-w-sm text-lg text-white/80">
-          Plug in your Unlocked Key, click Connect, and let the cloud take the fall.
+          Plug in your Key, click Connect, and pick up where you left off.
         </p>
       </div>
     </div>
