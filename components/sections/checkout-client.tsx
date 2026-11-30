@@ -93,7 +93,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               <p className="mt-1 flex items-center gap-2 text-white/75">
                 <Truck className="size-4 text-brand-yellow" aria-hidden /> {shipping ? `Key ships for ${money(shipping)}` : "Key ships free"}
               </p>
-              <p className="mt-1 text-sm text-white/60">Runs LockDown Browser on a real Windows PC. The PC has no idea your laptop exists.</p>
+              <p className="mt-1 text-sm text-white/60">Your own Windows virtual machine in the cloud. Install your software and get to work.</p>
             </div>
           </div>
 
