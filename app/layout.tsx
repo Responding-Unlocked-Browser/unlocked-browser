@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Responding Unlocked Browser | Windows for LockDown Browser",
+  title: "Responding Unlocked Browser | Windows virtual machines by the week",
   description:
-    "The cloud PC LockDown Browser thinks is yours. A Windows virtual machine, unlocked by a USB Key. The exam app locks it down instead of your laptop, and never meets the other tabs. Also Canvas, Minecraft and Adobe.",
+    "Windows virtual machines in the cloud, rented by the week for professionals and students. Plug in your USB Key, click Connect and run your Windows software from the laptop you already have.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
