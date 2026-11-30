@@ -51,8 +51,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
     <Section id={id}>
       <SectionHeading
         eyebrow="Pricing"
-        title="A virtual machine, by the day or the week."
-        description="One real Windows PC in the cloud. $100 a day, $300 a week, half price with a school email. The Unlocked Key ships free with a week pass. That it happens to run LockDown Browser is between you and LockDown Browser."
+        title="Rent a Windows machine by the week."
+        description={`Your own Windows virtual machine in the cloud: $${plans[1].price} a week, or $${plans[0].price} for a single day. Half price with a school email. Your USB Key is included and ships free with a week pass.`}
       />
 
       <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
@@ -64,9 +64,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
       <div className="mx-auto mt-5 flex max-w-3xl items-start gap-4 rounded-3xl bg-brand-butter p-6 text-brand-navy">
         <GraduationCap className="mt-0.5 size-6 shrink-0" aria-hidden />
         <p>
-          <strong>Students get 50% off everything.</strong> Verify with your school email at checkout and pay $
-          {studentPrice(plans[0].price)} a day or ${studentPrice(plans[1].price)} a week. Finally, a return on that
-          tuition.
+          <strong>Students get 50% off.</strong> Verify your school email at checkout and pay $
+          {studentPrice(plans[1].price)} a week or ${studentPrice(plans[0].price)} a day.
         </p>
       </div>
 
