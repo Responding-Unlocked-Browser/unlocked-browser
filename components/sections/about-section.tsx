@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { plans, site } from "@/lib/site";
+
+const [day, week] = plans;
 
 /** Plain statement of what the app is and how sign-in data is used (also needed for Google's OAuth review). */
 export default function AboutSection() {
@@ -9,17 +11,15 @@ export default function AboutSection() {
         <div>
           <h2 className="text-3xl font-semibold tracking-tight">What is {site.name}?</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            {site.name} is a Windows virtual machine in the cloud, and LockDown Browser is welcome to think it is yours.
-            Nothing clever is happening: the exam app locks down the computer it is running on, and we give it a computer
-            that is not yours. Your laptop opens a window and shows you the result. That is the whole machine.
+            {site.name} rents Windows virtual machines in the cloud, by the week. Each machine is used by one customer for
+            the length of their pass and opens in a window on their own laptop: a Mac, a Chromebook, a Linux or a Windows
+            computer. Nothing gets installed on the laptop.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Officially, we rent a Windows PC and ask no questions. Unofficially, that is also the business. People run
-            LockDown Browser on it; people run Minecraft on it; we have stopped asking. Your laptop only has to be able to
-            be a screen. Mac, Chromebook, Linux, Windows, the one in the drawer, all of it works, and nothing gets
-            installed. The Unlocked Key pairs with one laptop and refuses to see others. You pay by the day or the week
-            and verified students get 50% off. The name is a joke. The computer is not. It deserves an award. It is not
-            getting one.
+            Our customers are professionals and students who need Windows for a while: to run Windows-only software, test
+            their work on Windows, or get through a project or a course without buying another computer. They install
+            their own software with their own licences. Access goes through a USB Key that pairs with one laptop and the
+            customer&apos;s password. A week costs ${week.price} and a single day ${day.price}; verified students pay half.
           </p>
         </div>
         <div>
