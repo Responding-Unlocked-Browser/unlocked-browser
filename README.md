@@ -1,6 +1,6 @@
 # Responding Unlocked Browser website (unlocked-browser)
 
-The Responding Unlocked Browser site: a cloud Windows PC unlocked by a USB Key, for students. Next.js 16 (App Router), React 19, Tailwind v4, Clerk for accounts, PostHog for analytics.
+The Responding Unlocked Browser site: Windows virtual machines in the cloud, rented by the week to professionals and students, opened with a USB Key. Next.js 16 (App Router), React 19, Tailwind v4, Clerk for accounts, PostHog for analytics.
 
 Payments, student checks, orders and Keys are handled by the backend API in
 [`passkey`](https://github.com/Responding-Unlocked-Browser/passkey). This site only talks to it through `lib/api.ts`.

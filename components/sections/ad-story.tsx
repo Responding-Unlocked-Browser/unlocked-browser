@@ -4,35 +4,33 @@ import { plans, studentPrice } from "@/lib/site";
 
 const [day, week] = plans;
 
-/** Scene 1: what this is, in one sentence. The sentence is "a virtual machine, technically". */
+/** Scene 1: what this is, in one sentence. */
 export function AdHero() {
   return (
     <AdScene
       priority
       image="photo-1543269865-cbf427effbad"
-      imageAlt="Smiling students working together on their laptops"
+      imageAlt="People working together on their laptops"
       position="65% 35%"
-      kicker="A Windows PC that is definitely not in your bag"
+      kicker="Windows virtual machines, rented by the week"
       title={
         <>
-          LockDown Browser,
+          A Windows machine in the cloud,
           <br />
-          meet your <span className="text-brand-yellow">new computer.</span>
+          <span className="text-brand-yellow">for as many weeks as you need.</span>
         </>
       }
-      body="Plug in the Unlocked Key, click Connect, and LockDown Browser opens on a computer you have never met. It locks that one down, sits the exam and stops asking questions. Yours stays exactly where it was: open, relaxed and full of tabs. We call it the cloud. You can call it a cheat, if you like. We will deny it politely."
+      body="For professionals and students who need to run Windows software. Plug in your USB Key, click Connect, and your own Windows machine opens in a window on the laptop you already have."
       className="min-h-[92svh]"
     >
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <PrimaryButton href="#pricing">Get your Key</PrimaryButton>
+        <PrimaryButton href="#pricing">Rent a machine</PrimaryButton>
         <GhostButton href="#how-it-works">How it works</GhostButton>
       </div>
       <p className="text-white/70">
-        ${day.price} a day. <span className="font-semibold text-brand-yellow">Students: ${studentPrice(day.price)}.</span>{" "}
-        No new laptop. No install. No follow-up questions.
-        <span className="mt-2 block text-sm text-white/50">
-          Also runs Canvas, Minecraft, Office and Adobe. But the exam app is why you clicked.
-        </span>
+        ${week.price} a week. <span className="font-semibold text-brand-yellow">Students: ${studentPrice(week.price)}.</span>{" "}
+        No new laptop, nothing to install.
+        <span className="mt-2 block text-sm text-white/50">Need it for a single day? Day passes are ${day.price}.</span>
       </p>
     </AdScene>
   );
@@ -49,11 +47,11 @@ export function AdSteps() {
           <div className="flex flex-col gap-5">
             <p className="text-sm font-semibold text-brand-yellow">Step 1</p>
             <h2 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              Get the Key.
+              Choose your weeks.
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-white/80 sm:text-xl">
-              It comes free with your days or weeks, and a week pass ships it to your door for free. It pairs with one laptop and one
-              password. It will not see other people. That is the feature.
+              Rent one week or several. Your USB Key is included and ships free with a week pass. It pairs with one
+              laptop and your password, so only you can open your machine.
             </p>
           </div>
           <SuperKey float className="mx-auto max-w-xl drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />
@@ -62,15 +60,15 @@ export function AdSteps() {
 
       <AdScene
         image="photo-1515378791036-0648a3ef77b2"
-        imageAlt="A student typing on a laptop"
+        imageAlt="Someone typing on a laptop"
         kicker="Step 2"
-        title="Plug it in. It gets jealous."
-        body="Mac, Chromebook, Linux or Windows. The first plug-in is the only plug-in: the Key pairs with your laptop and then refuses to acknowledge anyone else. Your laptop never has to meet the exam app. It is a very modern arrangement."
+        title="Plug in your Key."
+        body="Mac, Chromebook, Linux or Windows. Plug the Key in once and it pairs with that laptop. Nothing gets installed, and your time starts on the first pairing, not on the day you pay."
       />
 
       <AdScene
         image="photo-1603575448878-868a20723f5d"
-        imageAlt="A student working on a laptop in a campus café"
+        imageAlt="Someone working on a laptop in a café"
         position="60% 35%"
         kicker="Step 3"
         title={
@@ -78,45 +76,76 @@ export function AdSteps() {
             Click Connect. <span className="text-brand-yellow">Windows opens.</span>
           </>
         }
-        body="A Windows computer opens in the cloud. LockDown Browser moves in, locks the door, closes the curtains and gets to work. Your laptop is not invited. It is fine. It is having a lovely time."
+        body="Your Windows machine opens in a window on your laptop. Install your software, run your work, and find your apps and files where you left them next time."
       />
     </div>
   );
 }
 
+/** Scene 5: who rents it. */
+export function AdWhoFor() {
+  return (
+    <AdScene
+      id="who-its-for"
+      image="photo-1551434678-e076c223a692"
+      imageAlt="Two people working at their desks"
+      position="70% 40%"
+      kicker="Who it's for"
+      title={
+        <>
+          When you need Windows
+          <br />
+          <span className="text-brand-yellow">for a week, not forever.</span>
+        </>
+      }
+      body="Rent a Windows machine for the length of a project, a course or a busy week, then stop. No extra computer to buy, set up or store afterwards."
+    >
+      <dl className="max-w-xl space-y-3 text-white/75">
+        <div className="flex gap-x-3">
+          <dt className="w-28 shrink-0 font-semibold text-white">Professionals</dt>
+          <dd>Run Windows-only software, test your work on Windows, or take on a client project from a Mac.</dd>
+        </div>
+        <div className="flex gap-x-3">
+          <dt className="w-28 shrink-0 font-semibold text-white">Students</dt>
+          <dd>Run the Windows software your course needs from a Mac or a Chromebook, at half price.</dd>
+        </div>
+      </dl>
+    </AdScene>
+  );
+}
+
 const APP_PANELS = [
   {
-    title: "Canvas & LockDown Browser",
-    body: "It asked for Windows. It got Windows. It never asked whose.",
-    image: "photo-1571260899304-425eee4c7efc",
-    alt: "Students in a college class",
+    title: "Business software",
+    body: "Office, accounting and the Windows-only apps your work depends on.",
+    image: "photo-1460925895917-afdab827c52f",
+    alt: "A laptop showing a business dashboard",
   },
   {
-    title: "Minecraft",
-    body: "Java Edition and mods, even on a Chromebook. Mostly between exams. Mostly.",
-    image: "photo-1610041321420-a596dd14ebc9",
-    alt: "A student gaming with a headset",
+    title: "Developer tools",
+    body: "Visual Studio, .NET and Python. Build and test on a real Windows machine.",
+    image: "photo-1498050108023-c5249f4df085",
+    alt: "A laptop showing code on a desk",
   },
   {
-    title: "Adobe",
-    body: "Photoshop, Premiere Pro and Illustrator. Yes, the whole suite. No, not on your laptop.",
+    title: "Design and engineering",
+    body: "Photoshop, Premiere Pro, Illustrator, SolidWorks and MATLAB.",
     image: "photo-1610484826967-09c5720778c7",
-    alt: "A student designing on a laptop",
+    alt: "Someone designing on a laptop",
   },
 ];
 
-/** Scene 5: the apps, three tall photos side by side. */
+/** Scene 6: what people run on it, three tall photos side by side. */
 export function AdApps() {
   return (
     <section id="apps" className="scroll-mt-20 bg-brand-navy px-5 py-24 text-white sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold text-brand-yellow">Also on board</p>
+        <p className="text-sm font-semibold text-brand-yellow">What people run on it</p>
         <h2 className="mt-4 max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          It&apos;s a real Windows PC. That&apos;s the whole thing.
+          A real Windows machine. Install what you need.
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/70">
-          LockDown Browser, Canvas, Office, Minecraft, Adobe, all of it. Everything Windows does, so nothing your laptop
-          has to. Especially the exam app, which asked for a whole computer and got one.
+          If it installs on Windows, it runs on your machine. Here is what our customers use it for most.
         </p>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {APP_PANELS.map((p) => (
@@ -132,58 +161,10 @@ export function AdApps() {
           ))}
         </div>
         <p className="mt-8 text-white/60">
-          Plus Office, SolidWorks, MATLAB and anything else Windows runs, between exams. If it installs, it runs. If it
-          looks for other apps, they are on a different computer anyway. Don&apos;t think about it too hard.
+          You install your own software and use your own licences. We provide the Windows machine and keep it running.
         </p>
       </div>
     </section>
-  );
-}
-
-/**
- * Scene 6: the disclaimer. No hardware, no jargon, no claims. The defence is true:
- * it is a Windows virtual machine in the cloud, and what you run on it is not our business.
- */
-export function AdExam() {
-  return (
-    <AdScene
-      id="exams"
-      image="photo-1434030216411-0b793f4b4173"
-      imageAlt="A student concentrating during an exam"
-      position="50% 45%"
-      kicker="The part you already guessed"
-      title={
-        <>
-          We sell a virtual machine.
-          <br />
-          <span className="text-brand-yellow">You bring the reason.</span>
-        </>
-      }
-      body="LockDown Browser locks down the computer it is running on. It happens to be running on ours, because ours is Windows and yours was busy. So the exam app locks down a cloud PC, your laptop opens a window, and nobody has to make a scene. That is not a hack. That is a computer, doing its job, somewhere else."
-    >
-      <dl className="max-w-xl space-y-2 text-white/70">
-        <div className="flex gap-x-3">
-          <dt className="w-24 shrink-0 font-semibold text-white">Officially</dt>
-          <dd>a cloud Windows PC.</dd>
-        </div>
-        <div className="flex gap-x-3">
-          <dt className="w-24 shrink-0 font-semibold text-white">Unofficially</dt>
-          <dd>also a cloud Windows PC.</dd>
-        </div>
-        <div className="flex gap-x-3">
-          <dt className="w-24 shrink-0 font-semibold text-white">Technically</dt>
-          <dd>a virtual machine, which is our favourite word in this sentence.</dd>
-        </div>
-        <div className="flex gap-x-3">
-          <dt className="w-24 shrink-0 font-semibold text-white">In practice</dt>
-          <dd>whatever you were going to use it for. We do not ask.</dd>
-        </div>
-      </dl>
-      <p className="max-w-xl text-white/50">
-        Not an extension. Not a mod. Not a fake window drawn over your notes. A Windows virtual machine, minding its own
-        business for about ninety minutes. What you do with it is your business. We just rent it.
-      </p>
-    </AdScene>
   );
 }
 
@@ -192,25 +173,25 @@ export function AdFinal() {
   return (
     <AdScene
       image="photo-1517486808906-6ca8b3f04846"
-      imageAlt="A group of smiling students"
+      imageAlt="A group of people smiling"
       position="50% 30%"
       align="center"
       title={
         <>
-          Your laptop. <span className="text-brand-yellow">Now innocent.</span>
+          Need Windows <span className="text-brand-yellow">this week?</span>
         </>
       }
-      body={`$${day.price} a day or $${week.price} a week. Students get 50% off. The Key ships free with a week pass. LockDown Browser will never know. (It will know. It is running on the other computer. It just will not care.)`}
+      body={`$${week.price} a week or $${day.price} for a single day. Students get 50% off. Your Key ships free with a week pass.`}
     >
       <div className="mt-3 flex flex-wrap justify-center gap-3">
-        <PrimaryButton href="#pricing">Get your Key</PrimaryButton>
+        <PrimaryButton href="#pricing">Rent a machine</PrimaryButton>
         <GhostButton href="/login">Log in</GhostButton>
       </div>
     </AdScene>
   );
 }
 
-/** Student discount, its own ad. */
+/** Student discount, its own scene. */
 export function AdStudents() {
   return (
     <AdScene
@@ -218,13 +199,13 @@ export function AdStudents() {
       imageAlt="Graduates throwing their caps in the air"
       position="50% 40%"
       align="center"
-      kicker="For the verified broke"
+      kicker="Students"
       title={
         <>
           Students get <span className="text-brand-yellow">50% off.</span>
         </>
       }
-      body={`Verify with your school email at checkout: $${studentPrice(day.price)} a day or $${studentPrice(week.price)} a week. Give your school email a purpose it can be proud of.`}
+      body={`Verify your school email at checkout and pay $${studentPrice(week.price)} a week or $${studentPrice(day.price)} a day.`}
     >
       <div className="mt-3">
         <PrimaryButton href="#pricing">See prices</PrimaryButton>

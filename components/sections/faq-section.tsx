@@ -5,7 +5,7 @@ import { faq } from "@/lib/site";
 export default function FaqSection() {
   return (
     <Section id="faq" tone="ice">
-      <SectionHeading eyebrow="FAQ" title="Questions" description="Including the one you came here to ask. Draw your own conclusions." />
+      <SectionHeading eyebrow="FAQ" title="Questions" description="Short answers about renting, the Key, shipping and billing." />
       <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-3">
         {faq.map(({ q, a }) => (
           <details key={q} className="group rounded-2xl border border-border bg-card px-6 py-5 open:shadow-sm">

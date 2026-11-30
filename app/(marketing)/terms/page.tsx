@@ -15,8 +15,8 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of sale and service" updated="November 25, 2026">
       <p>
-        These terms apply when you buy or use {site.name}, a Windows PC in the cloud unlocked by a USB Key for running
-        Windows software, such as LockDown Browser. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
+        These terms apply when you buy or use {site.name}, a Windows virtual machine in the cloud, rented by the week or
+        the day, that you open with a USB Key. You accept them by ticking the box at checkout. Version {legal.termsVersion}.
       </p>
 
       <h2>Who we are</h2>
@@ -27,7 +27,7 @@ export default function TermsPage() {
 
       <h2>What you buy</h2>
       <ul>
-        <li>Days or weeks of access to a Windows PC that runs in the cloud (for LockDown Browser and other Windows software), plus an Unlocked Key (a USB drive) that unlocks it.</li>
+        <li>Days or weeks of access to a Windows virtual machine that runs in the cloud, plus an Unlocked Key (a USB drive) that connects you to it.</li>
         <li>Your days start when your Key is first paired. The Key pairs to one laptop and your password.</li>
         <li>We sell only to customers in the United States, and we ship only to US addresses.</li>
         <li>Prices are in US dollars and shown at checkout before you pay. Payment is taken by Stripe when you order.</li>
