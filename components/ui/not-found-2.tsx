@@ -24,14 +24,14 @@ export function NotFound() {
         </p>
 
         <div className="-mt-2 w-full max-w-xs opacity-80">
-          <SuperKey live={false} keyId="RUB-0000-0404" title="A Unlocked Key with nothing on it" />
+          <SuperKey live={false} keyId="RUB-0000-0404" title="An Unlocked Key with nothing on it" />
         </div>
 
         <h1 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           This page isn&apos;t on your <mark className="marker">Key</mark>.
         </h1>
         <p className="mt-3 max-w-md text-pretty text-muted-foreground">
-          It might have moved, or the link has a typo. The exam PC is still in the cloud, pretending not to know you.
+          It might have moved, or the link has a typo. Your Windows machine is still in the cloud, right where you left it.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -42,10 +42,10 @@ export function NotFound() {
             <HomeIcon className="size-4" /> Back home
           </Link>
           <Link
-            href="/features"
+            href="/#how-it-works"
             className="inline-flex items-center gap-2 rounded-full border border-brand-navy/15 bg-card px-6 py-3 font-semibold text-brand-navy transition-colors hover:border-brand-blue/40 hover:bg-brand-ice focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           >
-            See what the Key does <ArrowRight className="size-4" />
+            See how it works <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>
