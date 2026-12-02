@@ -21,3 +21,4 @@ npm run dev                  # http://localhost:3000 (the API runs on Supabase; 
 - `components/sections/ad-story.tsx` the home page scenes
 - `lib/site.ts` copy, apps, FAQ, prices shown on the site (the backend decides the real charge)
 - `docs/brand.md` colours, type and copy rules
+
