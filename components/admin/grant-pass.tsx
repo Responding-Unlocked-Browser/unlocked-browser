@@ -6,12 +6,11 @@ import { useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { api } from "@/lib/api";
 
-type Result = { ok: true; outcome: "days_added" | "key_claimed" | "out_of_stock"; keyId: string | null };
+type Result = { ok: true; outcome: "days_added" | "key_created"; keyId: string | null };
 
 const OUTCOME_TEXT = {
-  days_added: "Days added to their existing Key. Nothing ships.",
-  key_claimed: "A Key was claimed from stock — it's now in the shipping queue.",
-  out_of_stock: "No Key in stock. The order is queued; assign one when you provision drives.",
+  days_added: "Days added to their existing pass.",
+  key_created: "A new digital pass was created for them.",
 };
 
 export default function GrantPass() {
@@ -49,7 +48,7 @@ export default function GrantPass() {
     <section className="rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">Grant a pass</h2>
       <p className="mt-1 text-xs text-brand-navy/55">
-        Free days for an existing account — no payment. Days go on their Key, or a Key is claimed from stock and queued for shipping.
+        Free days for an existing account — no payment, nothing ships. Days go on their pass, or a new digital pass is created for them.
       </p>
       <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
         <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
