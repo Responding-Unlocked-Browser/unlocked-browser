@@ -339,9 +339,9 @@ function ActivationGuide({ ready, activated }: { ready: boolean; activated: bool
         <p className="mt-4 rounded-2xl bg-brand-butter px-4 py-3 text-sm">
           Rather install the app on your Mac?{" "}
           <a
-            href="https://github.com/Responding-Unlocked-Browser/responding-unlocked-browser-mac/releases/latest"
+            href="/downloads/Responding-Unlocked-Browser-0.2.1.dmg"
+            download
             className="font-medium text-brand-blue underline"
-            rel="nofollow"
           >
             Download the Mac app
           </a>{" "}
