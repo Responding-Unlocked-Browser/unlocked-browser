@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { WithSummary, errorOf } from "@/components/admin/summary";
 import { Bars, Card, Missing, PageHeader, Ranked, Stat, pct, usd, when } from "@/components/admin/ui";
@@ -71,7 +72,7 @@ export default function OverviewPage() {
                   <ul className="space-y-2 text-sm">
                     <li className="flex justify-between"><a href="/admin/referrals" className="hover:underline">Owed to referrers</a><span className="font-semibold tabular-nums">{r ? usd(r.totals.owedCents) : "n/a"}</span></li>
                     <li className="flex justify-between"><a href="/admin/orders" className="hover:underline">Checkouts not finished (latest 40)</a><span className="font-semibold tabular-nums">{pending}</span></li>
-                    <li className="flex justify-between"><a href="/admin/customers" className="hover:underline">New accounts today</a><span className="font-semibold tabular-nums">{u?.d1 ?? 0}</span></li>
+                    <li className="flex justify-between"><Link href="/admin/customers" className="hover:underline">New accounts today</Link><span className="font-semibold tabular-nums">{u?.d1 ?? 0}</span></li>
                   </ul>
                 </Card>
               </div>
