@@ -194,12 +194,11 @@ export default function DashboardClient({
         </Box>
       )}
 
-      {hasPass && (
-        <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-          <GetTheApp />
-          <PassSummary days={days} activated={current?.status === "paired"} />
-        </div>
-      )}
+      {/* The download is always shown, whatever the account state. */}
+      <div className={cn("grid gap-5", hasPass && "lg:grid-cols-[1.5fr_1fr]")}>
+        <GetTheApp />
+        {hasPass && <PassSummary days={days} activated={current?.status === "paired"} />}
+      </div>
 
       {orders.length > 0 && <OrderHistory orders={orders} />}
 
