@@ -22,7 +22,7 @@ export default function OrdersTable({ orders }: { orders: Order[] }) {
               <td className="whitespace-nowrap px-2 py-1.5">{when(r.created_at)}</td>
               <td className="max-w-[240px] truncate px-2 py-1.5">{r.email ?? (r.user_id ? "account" : "guest")}</td>
               <td className="px-2 py-1.5">
-                {r.qty} {r.plan}{r.qty > 1 ? "s" : ""}{r.student ? " · student" : ""}
+                {r.qty} {r.plan}{r.qty > 1 ? "s" : ""}
                 {r.amount_cents === 0 && r.status === "paid" ? " · free" : ""}
               </td>
               <td className="px-2 py-1.5 text-right tabular-nums">{usd(r.amount_cents)}</td>

@@ -10,6 +10,8 @@ const columns = [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Apps", href: "/#apps" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Download", href: "/#download" },
+      { label: "Referral program", href: "/referrals" },
       { label: "FAQ", href: "/#faq" },
     ],
   },

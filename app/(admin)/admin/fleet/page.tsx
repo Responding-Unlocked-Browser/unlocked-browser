@@ -9,7 +9,7 @@ async function Fleet() {
 
 export default function FleetPage() {
   return (
-    <Suspense fallback={<p className="py-24 text-center text-brand-navy/60">Loading fleet…</p>}>
+    <Suspense fallback={<p className="py-24 text-center text-brand-navy/60">Loading cloud PCs…</p>}>
       <Fleet />
     </Suspense>
   );

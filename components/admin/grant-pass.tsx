@@ -10,7 +10,7 @@ type Result = { ok: true; outcome: "days_added" | "key_created"; keyId: string |
 
 const OUTCOME_TEXT = {
   days_added: "Days added to their existing pass.",
-  key_created: "A new digital pass was created for them.",
+  key_created: "A new pass was created for them.",
 };
 
 export default function GrantPass() {
@@ -48,7 +48,7 @@ export default function GrantPass() {
     <section className="rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">Grant a pass</h2>
       <p className="mt-1 text-xs text-brand-navy/55">
-        Free days for an existing account — no payment, nothing ships. Days go on their pass, or a new digital pass is created for them.
+        Give free days to an existing account, no payment needed. The days are added to their current pass, or a new pass is created if they have none.
       </p>
       <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
         <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">

@@ -121,7 +121,7 @@ export default function FleetClient() {
     };
   }, [load]);
 
-  if (!data) return <p className="px-6 py-32 text-center text-brand-navy/60">{error ?? "Loading fleet…"}</p>;
+  if (!data) return <p className="px-6 py-32 text-center text-brand-navy/60">{error ?? "Loading cloud PCs…"}</p>;
 
   const hostOf = new Map(data.hosts.map((h) => [h.id, h]));
   const active = data.sessions.filter((s) => s.status === "running" || s.status === "starting");
@@ -133,7 +133,7 @@ export default function FleetClient() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Fleet</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Cloud PCs</h1>
           <p className="text-sm text-brand-navy/55">
             {data.config.plan} · {data.config.region} · {data.config.slots} VMs per host · max {data.config.max_hosts} hosts · updated {dur(now - loadedAt)} ago
             {error && <span className="text-red-600"> · {error}</span>}
@@ -142,16 +142,16 @@ export default function FleetClient() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Hosts" value={String(data.hosts.length)} sub={`${data.hosts.filter((h) => h.status === "provisioning").length} booting`} />
-        <Stat label="VMs" value={String(active.length)} sub={`${waiting.length} waiting`} />
-        <Stat label="Capacity" value={`${active.length}/${slots}`} sub="VMs / ready slots" />
-        <Stat label="Cost now" value={`$${rate.toFixed(2)}/h`} sub={rate ? `≈ $${(rate * 24).toFixed(0)} per day at this rate` : "nothing running"} />
+        <Stat label="Servers" value={String(data.hosts.length)} sub={`${data.hosts.filter((h) => h.status === "provisioning").length} booting`} />
+        <Stat label="PCs in use" value={String(active.length)} sub={`${waiting.length} waiting for a server`} />
+        <Stat label="Capacity" value={`${active.length}/${slots}`} sub="PCs in use / room on ready servers" />
+        <Stat label="Server cost now" value={`$${rate.toFixed(2)}/h`} sub={rate ? `≈ $${(rate * 24).toFixed(0)} per day at this rate` : "nothing running"} />
       </div>
 
       <section className="rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">Machines</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">Servers</h2>
         {!data.hosts.length ? (
-          <p className="mt-3 text-sm text-brand-navy/55">No host running. One is ordered as soon as someone asks for a VM.</p>
+          <p className="mt-3 text-sm text-brand-navy/55">No servers running. One is started as soon as a customer connects.</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -204,9 +204,9 @@ export default function FleetClient() {
       </section>
 
       <section className="rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">VMs</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">Customer PCs</h2>
         {!data.sessions.length ? (
-          <p className="mt-3 text-sm text-brand-navy/55">No VM.</p>
+          <p className="mt-3 text-sm text-brand-navy/55">No customer PCs right now.</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-sm">
