@@ -14,9 +14,8 @@ const mail = (
 // What we keep, why, on what legal basis (GDPR art. 6), and for how long.
 const kept = [
   ["Account: name, email, profile picture (from Google or Apple sign-in)", "Run your account and let you sign in", "Contract", "Until you delete your account"],
-  ["Orders: what you bought, price, email, shipping address, the terms you accepted", "Ship your Key, provide access, accounting, handle disputes", "Contract; legal obligation", "10 years (French accounting law)"],
-  ["School email and whether it was verified", "Give the student price", "Contract", "1 year"],
-  ["Your Key: its ID, status, the laptop it's paired to, connection times", "Make the Key work only for you, stop misuse", "Contract; legitimate interest", "Until 1 year after your access ends"],
+  ["Orders: what you bought, price, email, the terms you accepted", "Provide access, accounting, handle disputes", "Contract; legal obligation", "10 years (French accounting law)"],
+  ["Your pass: days bought, status, connection times", "Give you access, stop misuse", "Contract; legitimate interest", "Until 1 year after your access ends"],
   ["Emails you send us", "Answer you", "Legitimate interest", "3 years after the last message"],
   ["Site analytics: pages viewed, clicks in checkout, browser, device, approximate location (country/city)", "Improve the site", "Consent (cookies) or legitimate interest (cookieless)", "25 months"],
   ["Visit summaries in our private team chat: pages seen, time on site, country/city, device type", "See how the site is used", "Legitimate interest", "12 months"],
@@ -24,7 +23,7 @@ const kept = [
 
 const notKept = [
   "Your full card number or security code: Stripe handles payments; we only see the last 4 digits and the card brand.",
-  "Your passwords: sign-in is handled by Clerk, and your Key password stays on your Key.",
+  "Your passwords: sign-in is handled by Clerk.",
   "Your IP address: our hosting providers see it to deliver the site and keep it only briefly in their logs. We don't store it.",
   "Your screen, keystrokes, or what you do and browse inside your cloud PC: we don't record or monitor them.",
   "Your Google or Apple emails, files or contacts.",
@@ -77,7 +76,7 @@ export default function PrivacyPage() {
 
       <h2 id="cookies">Cookies</h2>
       <ul>
-        <li>Sign-in cookies (Clerk) and the student-discount cookie are needed for the site to work, so they don&apos;t need your consent.</li>
+        <li>Sign-in cookies (Clerk) are needed for the site to work, so they don&apos;t need your consent.</li>
         <li>
           Analytics cookies (PostHog) are only set if you click Accept in the banner. If you don&apos;t, we count visits anonymously without cookies
           or storage on your device.
