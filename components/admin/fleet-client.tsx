@@ -6,7 +6,7 @@ import { useAuth } from "@clerk/nextjs";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
-type VmStats = { cpu_pct?: number; rss_mb?: number };
+type VmStats = { cpu_pct?: number; rss_mb?: number; net_in_kbps?: number; net_out_kbps?: number };
 type Host = {
   id: string;
   ip: string | null;
@@ -17,7 +17,12 @@ type Host = {
   ready_at: string | null;
   last_sync_at: string | null;
   empty_since: string | null;
-  stats: { mem_total_mb?: number; mem_available_mb?: number; load1?: number; cpus?: number; vms?: Record<string, VmStats> } | null;
+  stats: {
+    mem_total_mb?: number; mem_available_mb?: number; load1?: number; cpus?: number;
+    net_in_kbps?: number; net_out_kbps?: number; vms?: Record<string, VmStats>;
+  } | null;
+  // Vultr's counters (bytes): today (UTC) and since the host was created.
+  bandwidth: { today_in: number; today_out: number; total_in: number; total_out: number } | null;
   boot_deadline: string | null;
   delete_at: string | null;
   billed_until: string;
@@ -56,6 +61,8 @@ function dur(msLeft: number) {
   return neg ? `-${out}` : out;
 }
 const gb = (mb?: number) => (mb === undefined ? "n/a" : `${(mb / 1024).toFixed(1)} GB`);
+const mbps = (kbps?: number) => (kbps === undefined ? "n/a" : `${(kbps / 1000).toFixed(1)} Mb/s`);
+const bytes = (b: number) => (b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${(b / 1e6).toFixed(0)} MB`);
 
 function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "hot" | "good" | "bad" }) {
   const c = { plain: "bg-[#EEF0F4] text-[#4A5468]", hot: "bg-brand-yellow text-brand-navy", good: "bg-[#DDF4E7] text-[#1a7a47]", bad: "bg-red-100 text-red-700" }[tone];
@@ -161,6 +168,7 @@ export default function FleetClient() {
                   <th className="py-2 pr-4 font-medium">VMs</th>
                   <th className="py-2 pr-4 font-medium">RAM</th>
                   <th className="py-2 pr-4 font-medium">CPU (load)</th>
+                  <th className="py-2 pr-4 font-medium">Bandwidth (in / out)</th>
                   <th className="py-2 pr-4 font-medium">Up</th>
                   <th className="py-2 pr-4 font-medium">Last report</th>
                   <th className="py-2 font-medium">Next</th>
@@ -185,6 +193,16 @@ export default function FleetClient() {
                       </td>
                       <td className="py-3 pr-4">
                         {st.cpus ? <Meter value={st.load1 ?? 0} max={st.cpus} label={`${(st.load1 ?? 0).toFixed(2)} / ${st.cpus} cores`} /> : "n/a"}
+                      </td>
+                      <td className="py-3 pr-4 tabular-nums">
+                        <p className="font-medium">
+                          {st.net_in_kbps === undefined ? "live n/a" : `${mbps(st.net_in_kbps)} / ${mbps(st.net_out_kbps)}`}
+                        </p>
+                        {h.bandwidth && (
+                          <p className="text-xs text-brand-navy/50">
+                            today {bytes(h.bandwidth.today_in)} / {bytes(h.bandwidth.today_out)} · total {bytes(h.bandwidth.total_in)} / {bytes(h.bandwidth.total_out)}
+                          </p>
+                        )}
                       </td>
                       <td className="py-3 pr-4 tabular-nums">
                         {dur(now - ms(h.created_at))}
@@ -217,6 +235,7 @@ export default function FleetClient() {
                   <th className="py-2 pr-4 font-medium">Status</th>
                   <th className="py-2 pr-4 font-medium">Host</th>
                   <th className="py-2 pr-4 font-medium">CPU / RAM</th>
+                  <th className="py-2 pr-4 font-medium">Network (in / out)</th>
                   <th className="py-2 pr-4 font-medium">Running for</th>
                   <th className="py-2 pr-4 font-medium">App last seen</th>
                   <th className="py-2 font-medium">Stops in</th>
@@ -245,11 +264,14 @@ export default function FleetClient() {
                       <td className="py-3 pr-4 tabular-nums">
                         {vm ? `${(vm.cpu_pct ?? 0).toFixed(0)}% · ${gb(vm.rss_mb)}` : "n/a"}
                       </td>
+                      <td className="py-3 pr-4 tabular-nums">
+                        {vm?.net_in_kbps === undefined ? "n/a" : `${mbps(vm.net_in_kbps)} / ${mbps(vm.net_out_kbps)}`}
+                      </td>
                       <td className="py-3 pr-4 tabular-nums">{dur(now - ms(s.created_at))}</td>
                       <td className="py-3 pr-4 tabular-nums">{s.last_seen_at ? `${dur(now - ms(s.last_seen_at))} ago` : "never"}</td>
                       <td className="py-3 tabular-nums">
                         <p className={left < 15 * 60_000 ? "font-semibold text-red-600" : "font-medium"}>{dur(left)}</p>
-                        <p className="text-xs text-brand-navy/50">{idleFirst ? `${data.config.inactive_min} min without the app` : "3 h session limit"}</p>
+                        <p className="text-xs text-brand-navy/50">{idleFirst ? "app closed: idle stop" : "3 h session limit"}</p>
                       </td>
                     </tr>
                   );
@@ -258,7 +280,7 @@ export default function FleetClient() {
             </table>
           </div>
         )}
-        <p className="mt-3 text-xs text-brand-navy/50">CPU in % of one core. Per-VM numbers appear once the hosts run the updated image.</p>
+        <p className="mt-3 text-xs text-brand-navy/50">CPU in % of one core. Network in = downloaded by the VM, out = sent (the video stream). Live numbers appear once the hosts run the updated agent.</p>
       </section>
     </div>
   );
