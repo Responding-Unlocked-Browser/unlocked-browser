@@ -1,4 +1,5 @@
 // Admin dashboard (server component). Data: GET /admin/summary on the backend.
+import GrantPass from "./grant-pass";
 type Result<T> = { ok: true; data: T | null } | { ok: false; error: string };
 type Row = { label: string; n: number };
 
@@ -153,6 +154,8 @@ export default function AdminDashboard({ data }: { data: Summary }) {
       <p className="text-xs text-brand-navy/50">
         Passes are one-time payments, so there&apos;s no true MRR. &ldquo;Revenue, last 30 days&rdquo; is the run-rate stand-in.
       </p>
+
+      <GrantPass />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Revenue per day (30 days)">
