@@ -7,8 +7,9 @@ import { clerkFormAppearance } from "@/components/site/auth-shell";
 
 // The Mac app opens /login?app_return=http://127.0.0.1:<port>/callback and waits
 // there for the session token. Loopback only: any other target would be an open
-// redirect that leaks the token.
-const LOOPBACK = /^http:\/\/127\.0\.0\.1:\d{1,5}\/callback$/;
+// redirect that leaks the token. The Windows app adds a random state (/callback/<32 hex>) so only
+// the tab it opened can hand a token back.
+const LOOPBACK = /^http:\/\/127\.0\.0\.1:\d{1,5}\/callback(\/[0-9a-f]{32})?$/;
 
 export function LoginForm() {
   const raw = useSearchParams().get("app_return");
