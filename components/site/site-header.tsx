@@ -9,7 +9,7 @@ import { LogoMark } from "@/components/site/logo";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const CTA = { label: "Get your Key", href: "/pricing" };
+const CTA = { label: "Get started", href: "/pricing" };
 
 export default function SiteHeader() {
   const pathname = usePathname();

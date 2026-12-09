@@ -2,71 +2,34 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { GraduationCap, Loader2, Lock, LockKeyhole, MailCheck, Minus, Plus, Truck } from "lucide-react";
+import { Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
 import { capture } from "@/lib/analytics";
 import { api } from "@/lib/api";
-import { SuperKey } from "@/components/brand/super-key";
-import { clampQty, getPlan, planLabel, plans, priceFor, shippingFor, studentDiscount } from "@/lib/site";
+import { clampQty, getPlan, planLabel, plans, priceFor } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-type Props = { planId?: string; qty?: number; studentResult?: "verified" | "expired" };
+type Props = { planId?: string; qty?: number };
 
-export default function CheckoutClient({ planId, qty: initialQty = 1, studentResult }: Props) {
+export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
   const plan = getPlan(planId);
   const { getToken } = useAuth();
   const [qty, setQty] = useState(clampQty(plan, initialQty));
-
-  // student discount: the server decides; this only mirrors its answer
-  const [studentEmail, setStudentEmail] = useState<string | null>(null);
-  const [schoolEmail, setSchoolEmail] = useState("");
-  const [linkSent, setLinkSent] = useState(false);
-  const [studentBusy, setStudentBusy] = useState(false);
-  const [studentError, setStudentError] = useState(studentResult === "expired" ? "That link expired. Send a new one." : "");
-
   const [agreed, setAgreed] = useState(false);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState("");
 
-  const student = !!studentEmail;
-  const fullPrice = priceFor(plan, qty);
-  const total = priceFor(plan, qty, student);
+  const total = priceFor(plan, qty);
   const name = planLabel(plan, qty);
-  const shipping = shippingFor(plan);
-  const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
-
-  useEffect(() => {
-    api("/student/status")
-      .then((r) => r.json())
-      .then((d) => d.verified && setStudentEmail(d.email))
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     capture("checkout_viewed", { plan: plan.id });
   }, [plan.id]);
 
-  const sendStudentLink = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStudentBusy(true);
-    setStudentError("");
-    const res = await api("/student/start", {
-      method: "POST",
-      body: JSON.stringify({ email: schoolEmail, next: `/checkout?plan=${plan.id}&qty=${qty}` }),
-    }).catch(() => null);
-    setStudentBusy(false);
-    if (res?.ok) {
-      setLinkSent(true);
-      capture("student_link_sent");
-    } else {
-      setStudentError((await res?.json().catch(() => null))?.error ?? "Couldn't send the email. Try again.");
-    }
-  };
-
   const pay = async () => {
     setPaying(true);
     setPayError("");
-    capture("checkout_started", { plan: plan.id, qty, student, total });
+    capture("checkout_started", { plan: plan.id, qty, total });
     const res = await api("/checkout", {
       method: "POST",
       token: await getToken().catch(() => null),
@@ -86,14 +49,11 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
       <div className="mx-auto grid max-w-5xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
         {/* order */}
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-          <div className="flex items-center gap-6 bg-brand-navy px-6 py-6 text-white sm:px-8">
-            <SuperKey className="w-36 shrink-0 sm:w-48" title="Your Unlocked Key" />
+          <div className="flex items-center gap-5 bg-brand-navy px-6 py-6 text-white sm:px-8">
+            <Monitor className="size-10 shrink-0 text-brand-yellow" aria-hidden />
             <div>
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name} of Windows</h1>
-              <p className="mt-1 flex items-center gap-2 text-white/75">
-                <Truck className="size-4 text-brand-yellow" aria-hidden /> {shipping ? `Key ships for ${money(shipping)}` : "Key ships free"}
-              </p>
-              <p className="mt-1 text-sm text-white/60">Runs LockDown Browser on a real Windows PC. The PC has no idea your laptop exists.</p>
+              <p className="mt-1 text-white/75">One Windows PC in the cloud, ready after payment.</p>
             </div>
           </div>
 
@@ -136,52 +96,9 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               </div>
             </div>
 
-            {/* student discount */}
-            <div className="rounded-2xl bg-brand-butter p-5 text-brand-navy">
-              <p className="flex items-center gap-2 font-semibold">
-                <GraduationCap className="size-5" aria-hidden />
-                {student ? "Student discount applied: 50% off" : "Student? Get 50% off"}
-              </p>
-              {student ? (
-                <p className="mt-1 text-sm">Verified {studentEmail}.</p>
-              ) : linkSent ? (
-                <p className="mt-2 flex items-start gap-2 text-sm">
-                  <MailCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-                  We emailed a link to {schoolEmail}. Open it on this device and you&apos;ll come back here with 50% off.
-                </p>
-              ) : (
-                <form className="mt-3 flex gap-2" onSubmit={sendStudentLink}>
-                  <input
-                    type="email"
-                    required
-                    value={schoolEmail}
-                    onChange={(e) => {
-                      setSchoolEmail(e.target.value);
-                      setStudentError("");
-                    }}
-                    placeholder="you@school.edu"
-                    aria-label="School email"
-                    className="h-11 min-w-0 flex-1 rounded-full border border-brand-navy/15 bg-white px-4 text-sm outline-none focus:border-brand-blue"
-                  />
-                  <button
-                    type="submit"
-                    disabled={studentBusy}
-                    className="h-11 rounded-full bg-brand-navy px-5 text-sm font-semibold text-white hover:bg-brand-blue disabled:opacity-60"
-                  >
-                    {studentBusy ? "Sending…" : "Email me a link"}
-                  </button>
-                </form>
-              )}
-              {studentError && (
-                <p role="alert" className="mt-2 text-sm text-[#E5484D]">
-                  {studentError}
-                </p>
-              )}
-            </div>
-
-            <p className="flex items-start gap-2 rounded-2xl bg-brand-ice px-4 py-3 text-sm text-brand-navy">
-              <LockKeyhole className="mt-0.5 size-4 shrink-0 text-brand-blue" aria-hidden />
-              You&apos;ll set your Key password the first time you plug it in. The Key then pairs to that one laptop.
+            <p className="rounded-2xl bg-brand-ice px-4 py-3 text-sm text-brand-navy">
+              After payment, download the app from your account, sign in and click Connect. Your days start at your first
+              connection.
             </p>
           </div>
         </div>
@@ -194,25 +111,11 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               <dt>
                 {qty} × ${plan.price} a {plan.unit}
               </dt>
-              <dd className="font-medium tabular-nums">${fullPrice}</dd>
-            </div>
-            {student && (
-              <div className="flex justify-between gap-4">
-                <dt>Student discount ({studentDiscount * 100}%)</dt>
-                <dd className="font-medium tabular-nums">−${fullPrice - total}</dd>
-              </div>
-            )}
-            <div className="flex justify-between gap-4">
-              <dt>Unlocked Key</dt>
-              <dd className="font-medium">Included</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt>Standard shipping{shipping ? " (free with a week pass)" : ""}</dt>
-              <dd className="font-medium tabular-nums">{shipping ? money(shipping) : "Free"}</dd>
+              <dd className="font-medium tabular-nums">${total}</dd>
             </div>
             <div className="flex justify-between border-t border-border pt-3 text-base">
               <dt className="font-semibold">Total today</dt>
-              <dd className="font-semibold tabular-nums">{money(total + shipping)}</dd>
+              <dd className="font-semibold tabular-nums">${total}</dd>
             </div>
           </dl>
 
@@ -228,8 +131,8 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
               <Link href="/terms" target="_blank" className="text-brand-blue underline">
                 Terms
               </Link>
-              . <strong>All sales are final: no refunds, no returns.</strong> I ask you to start right away (prepare and ship my
-              Key) and understand I can&apos;t cancel once you do. The charge shows as UNLOCKEDBROWSER.
+              . <strong>All sales are final: no refunds.</strong> I ask you to start right away (set up my cloud PC) and
+              understand I can&apos;t cancel once you do. The charge shows as UNLOCKEDBROWSER.
             </span>
           </label>
 
@@ -248,7 +151,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1, studentRes
             </p>
           )}
           <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
-            <Lock className="size-3.5 shrink-0" aria-hidden /> Secure payment by Stripe. You add your shipping address there.
+            <Lock className="size-3.5 shrink-0" aria-hidden /> Secure payment by Stripe.
           </p>
         </div>
       </div>

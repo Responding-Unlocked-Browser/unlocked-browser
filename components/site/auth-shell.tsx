@@ -3,7 +3,7 @@ import { Logo } from "@/components/site/logo";
 import { unsplash } from "@/components/brand/ad-scene";
 import { site } from "@/lib/site";
 
-/** Login/signup layout: Clerk form on the left, a student photo with one sentence on the right. */
+/** Login/signup layout: Clerk form on the left, a photo with one sentence on the right. */
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
@@ -21,16 +21,16 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={unsplash("photo-1531545514256-b1400bc00f31", 1400)}
-          alt="Students smiling at a laptop together"
+          alt="People smiling at a laptop together"
           className="absolute inset-0 -z-20 h-full w-full object-cover"
           style={{ objectPosition: "35% 40%" }}
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/50 to-transparent" />
         <p className="max-w-md text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white">
-          LockDown Browser, <span className="text-brand-yellow">relocated.</span>
+          Windows, <span className="text-brand-yellow">in a window.</span>
         </p>
         <p className="mt-4 max-w-sm text-lg text-white/80">
-          Plug in your Unlocked Key, click Connect, and let the cloud take the fall.
+          Sign in from the app, click Connect, and your PC is there.
         </p>
       </div>
     </div>

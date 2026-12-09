@@ -31,7 +31,7 @@ export function AdScene({
   align?: "left" | "center";
   /** CSS object-position for the photo. */
   position?: string;
-  /** Extra content under the text (buttons, the Key…). */
+  /** Extra content under the text (buttons…). */
   children?: React.ReactNode;
   className?: string;
   priority?: boolean;

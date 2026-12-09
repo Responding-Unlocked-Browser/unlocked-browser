@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Check, GraduationCap } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Section, SectionHeading } from "@/components/brand/section-heading";
-import { membershipPerks, plans, studentPrice, type Plan } from "@/lib/site";
+import { membershipPerks, plans, type Plan } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function PlanCard({ plan }: { plan: Plan }) {
@@ -23,9 +23,6 @@ function PlanCard({ plan }: { plan: Plan }) {
         <p className="flex items-baseline gap-2">
           <span className="text-6xl font-semibold tracking-tight">${plan.price}</span>
           <span className="text-lg text-muted-foreground">/ {plan.unit}</span>
-        </p>
-        <p className="mt-3 inline-flex rounded-full bg-brand-butter px-3 py-1 text-sm font-semibold text-brand-navy">
-          Students: ${studentPrice(plan.price)} / {plan.unit}
         </p>
       </div>
 
@@ -51,8 +48,8 @@ export default function PricingSection({ id }: PricingSectionProps) {
     <Section id={id}>
       <SectionHeading
         eyebrow="Pricing"
-        title="A virtual machine, by the day or the week."
-        description="One real Windows PC in the cloud. $100 a day, $300 a week, half price with a school email. The Unlocked Key ships free with a week pass. That it happens to run LockDown Browser is between you and LockDown Browser."
+        title="Windows, by the day or the week."
+        description={`One real Windows PC in the cloud. $${plans[0].price} a day or $${plans[1].price} a week. Pay once, no subscription.`}
       />
 
       <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
@@ -61,14 +58,6 @@ export default function PricingSection({ id }: PricingSectionProps) {
         ))}
       </div>
 
-      <div className="mx-auto mt-5 flex max-w-3xl items-start gap-4 rounded-3xl bg-brand-butter p-6 text-brand-navy">
-        <GraduationCap className="mt-0.5 size-6 shrink-0" aria-hidden />
-        <p>
-          <strong>Students get 50% off everything.</strong> Verify with your school email at checkout and pay $
-          {studentPrice(plans[0].price)} a day or ${studentPrice(plans[1].price)} a week. Finally, a return on that
-          tuition.
-        </p>
-      </div>
 
       <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
         {membershipPerks.map((perk) => (
