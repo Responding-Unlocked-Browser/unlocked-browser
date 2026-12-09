@@ -9,7 +9,7 @@ async function Shipping() {
 
 export default function ShippingPage() {
   return (
-    <Suspense fallback={<p className="px-6 py-32 text-center text-brand-navy/60">Loading shipping…</p>}>
+    <Suspense fallback={<p className="py-24 text-center text-brand-navy/60">Loading shipping…</p>}>
       <Shipping />
     </Suspense>
   );

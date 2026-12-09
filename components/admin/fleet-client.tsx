@@ -130,7 +130,7 @@ export default function FleetClient() {
   const rate = (HOURLY[data.config.plan] ?? 0) * data.hosts.length;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8">
+    <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Fleet</h1>
@@ -139,9 +139,6 @@ export default function FleetClient() {
             {error && <span className="text-red-600"> · {error}</span>}
           </p>
         </div>
-        <a href="/admin" className="rounded-full border border-brand-navy/15 bg-white px-3 py-1 text-sm font-medium hover:border-brand-blue">
-          ← Admin
-        </a>
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

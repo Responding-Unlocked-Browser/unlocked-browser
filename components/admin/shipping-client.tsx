@@ -3,7 +3,6 @@
 // Admin → Shipping. Daily routine: for each order, check the Key, buy the label, print it, pack, mark shipped.
 // Data + actions: /admin/fulfillment on the backend (admin-only).
 import { useAuth } from "@clerk/nextjs";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
@@ -155,10 +154,9 @@ export default function ShippingClient() {
   const btn = "rounded-full px-3 py-1.5 text-sm font-semibold disabled:opacity-40";
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8">
+    <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm"><Link href="/admin" className="text-brand-blue hover:underline">← Admin</Link></p>
           <h1 className="text-3xl font-semibold tracking-tight">Shipping</h1>
           <p className="text-sm text-brand-navy/55">
             {data.queue.length} to ship · <span className={data.stock.count < 5 ? "font-semibold text-red-600" : ""}>{data.stock.count} Keys in stock</span>

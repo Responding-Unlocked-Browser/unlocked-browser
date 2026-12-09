@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdminShell from "@/components/admin/admin-shell";
 
 export const metadata: Metadata = {
   title: "Admin | Responding Unlocked Browser",
@@ -6,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div className="flex-1 bg-brand-ice/50 text-brand-navy">{children}</div>;
+  return <AdminShell>{children}</AdminShell>;
 }
