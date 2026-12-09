@@ -3,6 +3,7 @@
 // Admin → Grant a pass. Free days for an existing account (influencers, support, goodwill).
 // Backend: POST /admin/grant (admin-only).
 import { useState } from "react";
+import { useAuth } from "@clerk/nextjs";
 import { api } from "@/lib/api";
 
 type Result = { ok: true; outcome: "days_added" | "key_claimed" | "out_of_stock"; keyId: string | null };
@@ -14,6 +15,7 @@ const OUTCOME_TEXT = {
 };
 
 export default function GrantPass() {
+  const { getToken } = useAuth();
   const [email, setEmail] = useState("");
   const [days, setDays] = useState("7");
   const [note, setNote] = useState("");
@@ -28,6 +30,7 @@ export default function GrantPass() {
     setResult(null);
     const res = await api("/admin/grant", {
       method: "POST",
+      token: await getToken(),
       body: JSON.stringify({ email: email.trim().toLowerCase(), days: Number(days), note: note.trim() || undefined }),
     }).catch(() => null);
     setBusy(false);
