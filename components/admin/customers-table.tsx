@@ -1,12 +1,12 @@
 "use client";
 
-// Admin → Customers: every account with what they paid vs what they cost us, and quick free days.
+// Admin → Customers: search by email, see days left, add/remove days, and paid vs cost per account.
 // Backend: GET /admin/customers?q= . Click a row for the full account (/admin/customer?id=).
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { api } from "@/lib/api";
-import GrantPass from "./grant-pass";
+import AdjustDays, { daysText } from "./adjust-days";
 import { Card, Empty, usd2, when } from "./ui";
 
 export type CustomerRow = {
@@ -16,7 +16,9 @@ export type CustomerRow = {
   createdAt: number;
   lastActiveAt: number | null;
   orders: number;
-  daysOnPass: number;
+  daysLeft: number;
+  passRunning: boolean;
+  passEndsAt: string | null;
   online: boolean;
   paidCents: number;
   costCents: number;
@@ -33,7 +35,7 @@ export default function CustomersTable() {
   const [rows, setRows] = useState<CustomerRow[] | null>(null);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState("");
-  const [granting, setGranting] = useState<string | null>(null);
+  const [adjusting, setAdjusting] = useState<string | null>(null);
 
   const load = useCallback(
     async (query: string) => {
@@ -55,17 +57,16 @@ export default function CustomersTable() {
   const sum = (k: "paidCents" | "costCents" | "marginCents") => (rows ?? []).reduce((n, r) => n + r[k], 0);
 
   return (
-    <Card
-      title={`Accounts${rows ? ` (${rows.length}${total > rows.length ? ` of ${total}` : ""})` : ""}`}
-      action={
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search name or email"
-          className="w-56 rounded-xl border border-brand-navy/15 bg-white px-3 py-1.5 text-sm outline-none focus:border-brand-blue"
-        />
-      }
-    >
+    <Card title={`Accounts${rows ? ` (${rows.length}${total > rows.length ? ` of ${total}` : ""})` : ""}`}>
+      <input
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search by email (or name)…"
+        aria-label="Search customers by email"
+        autoFocus
+        className="mb-4 w-full rounded-xl border border-brand-navy/15 bg-white px-4 py-3 text-base outline-none focus:border-brand-blue"
+      />
       {error && <p className="text-sm text-red-600">{error}</p>}
       {!rows && !error && <Empty>Loading accounts…</Empty>}
       {rows && !rows.length && <Empty>No accounts match.</Empty>}
@@ -78,7 +79,7 @@ export default function CustomersTable() {
                 <th className="px-2 py-1.5 font-medium">Signed up</th>
                 <th className="px-2 py-1.5 font-medium">Last active</th>
                 <th className="px-2 py-1.5 text-right font-medium">PC time</th>
-                <th className="px-2 py-1.5 text-right font-medium">Days on pass</th>
+                <th className="px-2 py-1.5 text-right font-medium">Days left</th>
                 <th className="px-2 py-1.5 text-right font-medium">Paid</th>
                 <th className="px-2 py-1.5 text-right font-medium">Cost to us</th>
                 <th className="px-2 py-1.5 text-right font-medium">Margin</th>
@@ -93,14 +94,13 @@ export default function CustomersTable() {
                       {r.name ?? r.email ?? r.id}
                     </Link>
                     {r.name && <span className="block truncate text-xs text-brand-navy/55">{r.email}</span>}
-                    {granting === r.id && r.email && (
-                      <div className="mt-2">
-                        <GrantPass
-                          email={r.email}
-                          onDone={() => {
-                            setGranting(null);
-                            load(q.trim());
-                          }}
+                    {adjusting === r.id && (
+                      <div className="mt-2 min-w-[420px]">
+                        <AdjustDays
+                          compact
+                          userId={r.id}
+                          balance={{ daysLeft: r.daysLeft, running: r.passRunning, endsAt: r.passEndsAt }}
+                          onDone={() => load(q.trim())}
                         />
                       </div>
                     )}
@@ -111,16 +111,20 @@ export default function CustomersTable() {
                     {r.lastActiveAt ? when(r.lastActiveAt) : <span className="text-brand-navy/40">never</span>}
                   </td>
                   <td className="px-2 py-2 text-right tabular-nums">{r.hours ? hrs(r.hours) : "—"}</td>
-                  <td className="px-2 py-2 text-right tabular-nums">{r.daysOnPass || "—"}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right tabular-nums" title={r.passEndsAt ? `Ends ${when(r.passEndsAt)}` : undefined}>
+                    {r.daysLeft ? daysText(r.daysLeft) : "—"}
+                    {r.passRunning && <span className="ml-1 text-xs text-[#1a7a47]">running</span>}
+                  </td>
                   <td className="px-2 py-2 text-right tabular-nums">{usd2(r.paidCents)}</td>
                   <td className="px-2 py-2 text-right tabular-nums">{usd2(r.costCents)}</td>
                   <td className={`px-2 py-2 text-right font-semibold tabular-nums ${marginTone(r.marginCents)}`}>{usd2(r.marginCents)}</td>
                   <td className="whitespace-nowrap px-2 py-2 text-right">
-                    {r.email && granting !== r.id && (
-                      <button onClick={() => setGranting(r.id)} className="rounded-full bg-brand-yellow px-3 py-1 text-xs font-semibold hover:bg-brand-amber">
-                        Grant days
-                      </button>
-                    )}
+                    <button
+                      onClick={() => setAdjusting(adjusting === r.id ? null : r.id)}
+                      className="rounded-full bg-brand-yellow px-3 py-1 text-xs font-semibold hover:bg-brand-amber"
+                    >
+                      {adjusting === r.id ? "Close" : "Add / remove days"}
+                    </button>
                   </td>
                 </tr>
               ))}
