@@ -5,7 +5,7 @@ import { clampQty, getPlan } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Checkout | Responding Unlocked Browser",
-  description: "Days of Windows in the cloud, unlocked by a USB Key that ships free with a week pass. Students get 50% off. LockDown Browser is welcome.",
+  description: "Days or weeks of Windows in the cloud. No subscription.",
 };
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
@@ -15,14 +15,8 @@ async function Checkout({ searchParams }: { searchParams: SearchParams }) {
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const plan = getPlan(one(sp.plan));
   const qty = clampQty(plan, Number(one(sp.qty) ?? 1));
-  const student = one(sp.student);
   return (
-    <CheckoutClient
-      key={plan.id}
-      planId={plan.id}
-      qty={qty}
-      studentResult={student === "verified" || student === "expired" ? student : undefined}
-    />
+    <CheckoutClient key={plan.id} planId={plan.id} qty={qty} />
   );
 }
 

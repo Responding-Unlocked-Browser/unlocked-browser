@@ -8,7 +8,7 @@ const columns = [
     title: "Responding Unlocked Browser",
     links: [
       { label: "How it works", href: "/#how-it-works" },
-      { label: "Exams", href: "/#exams" },
+      { label: "Apps", href: "/#apps" },
       { label: "Pricing", href: "/pricing" },
       { label: "FAQ", href: "/#faq" },
     ],
@@ -25,7 +25,6 @@ const columns = [
     title: "Help",
     links: [
       { label: site.email, href: `mailto:${site.email}` },
-      { label: "Lost your Key?", href: "/dashboard#key" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Legal notice", href: "/legal" },
@@ -42,8 +41,7 @@ export default function SiteFooter() {
             <Logo markClassName="size-8" className="text-lg" />
           </Link>
           <p className="max-w-xs text-sm text-muted-foreground">
-            {site.tagline} A real Windows PC in the cloud, unlocked by one USB Key. The computer is real. LockDown
-            Browser is welcome to think it is yours. The USB Key is finally useful.
+            {site.tagline} A real Windows PC, rented by the day or the week.
           </p>
         </div>
         {columns.map((col) => (
@@ -58,8 +56,8 @@ export default function SiteFooter() {
         ))}
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
-        © {site.name}. Windows is a trademark of Microsoft. LockDown Browser belongs to Respondus, Inc. We are not
-        affiliated. We are just the computer it is running on. App names belong to their owners.
+        © {site.name}. Windows is a trademark of Microsoft. App names belong to their owners. We are not affiliated
+        with them.
       </p>
     </footer>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, HomeIcon } from "lucide-react";
+import { HomeIcon } from "lucide-react";
 import { LogoMark } from "@/components/site/logo";
-import { SuperKey } from "@/components/brand/super-key";
+import { site } from "@/lib/site";
 
 export function NotFound() {
   return (
@@ -15,7 +15,7 @@ export function NotFound() {
         }}
       />
       <div className="relative flex w-full max-w-xl flex-col items-center text-center">
-        <Link href="/" aria-label="Responding Unlocked Browser home" className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
+        <Link href="/" aria-label={`${site.name} home`} className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
           <LogoMark className="size-14" />
         </Link>
 
@@ -23,16 +23,8 @@ export function NotFound() {
           404
         </p>
 
-        <div className="-mt-2 w-full max-w-xs opacity-80">
-          <SuperKey live={false} keyId="RUB-0000-0404" title="A Unlocked Key with nothing on it" />
-        </div>
-
-        <h1 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          This page isn&apos;t on your <mark className="marker">Key</mark>.
-        </h1>
-        <p className="mt-3 max-w-md text-pretty text-muted-foreground">
-          It might have moved, or the link has a typo. The exam PC is still in the cloud, pretending not to know you.
-        </p>
+        <h1 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">This page doesn&apos;t exist.</h1>
+        <p className="mt-3 max-w-md text-pretty text-muted-foreground">It might have moved, or the link has a typo.</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -40,12 +32,6 @@ export function NotFound() {
             className="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-6 py-3 font-semibold text-brand-navy transition-colors hover:bg-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           >
             <HomeIcon className="size-4" /> Back home
-          </Link>
-          <Link
-            href="/features"
-            className="inline-flex items-center gap-2 rounded-full border border-brand-navy/15 bg-card px-6 py-3 font-semibold text-brand-navy transition-colors hover:border-brand-blue/40 hover:bg-brand-ice focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            See what the Key does <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>

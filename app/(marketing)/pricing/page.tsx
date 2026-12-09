@@ -4,7 +4,7 @@ import FaqSection from "@/components/sections/faq-section";
 
 export const metadata: Metadata = {
   title: "Pricing | Responding Unlocked Browser",
-  description: "A Windows virtual machine by the day: $100 a day or $300 a week, half price for students. The Unlocked Key ships free with a week pass. LockDown Browser is welcome.",
+  description: "A Windows PC in the cloud: $50 a day or $150 a week. No subscription.",
 };
 
 export default function PricingPage() {
