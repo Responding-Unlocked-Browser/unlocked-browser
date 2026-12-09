@@ -335,15 +335,15 @@ function ActivationGuide({ ready, activated }: { ready: boolean; activated: bool
           );
         })}
       </ol>
-      {os === "mac" && (
+      {(os === "mac" || os === "windows") && (
         <p className="mt-4 rounded-2xl bg-brand-butter px-4 py-3 text-sm">
-          Rather install the app on your Mac?{" "}
+          Rather install the app on your {os === "mac" ? "Mac" : "PC"}?{" "}
           <a
-            href="/downloads/Responding-Unlocked-Browser-0.2.1.dmg"
+            href={os === "mac" ? "/downloads/Responding-Unlocked-Browser-0.3.0.dmg" : "/downloads/Responding-Unlocked-Browser-0.3.0-windows.zip"}
             download
             className="font-medium text-brand-blue underline"
           >
-            Download the Mac app
+            Download the {os === "mac" ? "Mac app" : "Windows app"}
           </a>{" "}
           — the same app that ships on the Key. You&apos;ll still need your Key to connect.
         </p>
