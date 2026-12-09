@@ -13,9 +13,11 @@ const OUTCOME_TEXT = {
   key_created: "A new pass was created for them.",
 };
 
-export default function GrantPass() {
+/** `email` set: grant to that account (customer page), no email field. `onDone` runs after a successful grant. */
+export default function GrantPass({ email: fixedEmail, onDone }: { email?: string; onDone?: () => void } = {}) {
   const { getToken } = useAuth();
-  const [email, setEmail] = useState("");
+  const [typed, setEmail] = useState("");
+  const email = fixedEmail ?? typed;
   const [days, setDays] = useState("7");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,19 +42,20 @@ export default function GrantPass() {
     setResult((await res.json()) as Result);
     setEmail("");
     setNote("");
+    onDone?.();
   };
 
   const input = "w-full rounded-xl border border-brand-navy/15 bg-white px-3 py-2 text-sm outline-none focus:border-brand-blue";
 
   return (
     <section className="rounded-2xl border border-brand-navy/10 bg-white p-5 shadow-sm">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">Grant a pass</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-navy/55">{fixedEmail ? "Grant free days" : "Grant a pass"}</h2>
       <p className="mt-1 text-xs text-brand-navy/55">
         Give free days to an existing account, no payment needed. The days are added to their current pass, or a new pass is created if they have none.
       </p>
       <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
-        <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
-          <input
+        <div className={fixedEmail ? "grid gap-3" : "grid gap-3 sm:grid-cols-[2fr_1fr]"}>
+          {!fixedEmail && <input
             type="email"
             required
             value={email}
@@ -60,7 +63,7 @@ export default function GrantPass() {
             placeholder="their@email.com (must have an account)"
             className={input}
             autoComplete="off"
-          />
+          />}
           <div className="flex items-center gap-2">
             <input
               type="number"
