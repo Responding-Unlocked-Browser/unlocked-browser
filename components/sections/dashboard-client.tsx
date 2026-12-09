@@ -335,6 +335,19 @@ function ActivationGuide({ ready, activated }: { ready: boolean; activated: bool
           );
         })}
       </ol>
+      {os === "mac" && (
+        <p className="mt-4 rounded-2xl bg-brand-butter px-4 py-3 text-sm">
+          Rather install the app on your Mac?{" "}
+          <a
+            href="https://github.com/Responding-Unlocked-Browser/responding-unlocked-browser-mac/releases/latest"
+            className="font-medium text-brand-blue underline"
+            rel="nofollow"
+          >
+            Download the Mac app
+          </a>{" "}
+          — the same app that ships on the Key. You&apos;ll still need your Key to connect.
+        </p>
+      )}
       <p className="mt-4 text-sm text-brand-navy/60">
         Stuck? Email <a href={`mailto:${site.email}`} className="font-medium text-brand-blue underline">{site.email}</a> with your Key ID.
       </p>
