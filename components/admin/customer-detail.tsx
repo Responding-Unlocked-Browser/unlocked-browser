@@ -1,12 +1,12 @@
 "use client";
 
 // Admin → Customers → one account: what they paid vs what they cost us, their pass, orders, PC sessions,
-// referrals and a single activity timeline. Backend: GET /admin/customers/:id. Grant free days right here.
+// referrals and a single activity timeline. Backend: GET /admin/customers/:id. Add or remove days right here.
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { api } from "@/lib/api";
-import GrantPass from "./grant-pass";
+import AdjustDays, { type Balance } from "./adjust-days";
 import { hrs, marginTone } from "./customers-table";
 import { Card, Empty, Pill, STATUS_TONE, Stat, usd2, when } from "./ui";
 
@@ -14,7 +14,8 @@ type Detail = {
   profile: { id: string; name: string | null; email: string | null; createdAt: number; lastSignInAt: number | null; lastActiveAt: number | null; signInWith: string[] };
   money: { paidCents: number; feesCents: number; serverCents: number; commissionCents: number; costCents: number; marginCents: number; hours: number };
   pc: { status: string; lastSeenAt: string | null; since: string } | null;
-  passes: { id: string; days: number; status: string; created_at: string }[];
+  passes: { id: string; days: number; days_used: number; status: string; created_at: string; activated_at: string | null; expires_at: string | null; state: string }[];
+  balance: Balance;
   orders: { id: string; created_at: string; paid_at: string | null; status: string; label: string; amount_cents: number; referral_code: string | null; referral_discount_cents: number; commission_cents: number; fulfillment_note: string | null }[];
   sessions: { id: number; host_id: string | null; started_at: string; ended_at: string | null; end_status: string | null }[];
   referral: {
@@ -26,7 +27,7 @@ type Detail = {
 };
 
 const PASS: Record<string, string> = { paired: "In use", delivered: "Ready, not used yet", locked: "Locked", preparing: "Old USB Key", shipped: "Old USB Key" };
-const KIND_DOT: Record<string, string> = { order: "bg-[#2FBF71]", grant: "bg-brand-yellow", session: "bg-brand-blue", account: "bg-brand-navy/40", payout: "bg-[#c2410c]" };
+const KIND_DOT: Record<string, string> = { order: "bg-[#2FBF71]", grant: "bg-brand-yellow", session: "bg-brand-blue", account: "bg-brand-navy/40", payout: "bg-[#c2410c]", removal: "bg-[#c2410c]" };
 const duration = (a: string, b: string | null) => hrs(((b ? Date.parse(b) : Date.now()) - Date.parse(a)) / 3_600_000);
 
 export default function CustomerDetail({ id }: { id: string }) {
@@ -82,7 +83,7 @@ export default function CustomerDetail({ id }: { id: string }) {
 
       <div className="grid gap-4 lg:grid-cols-[2fr_3fr]">
         <div className="space-y-4">
-          {p.email ? <GrantPass email={p.email} onDone={load} /> : <Card title="Grant free days"><Empty>This account has no email.</Empty></Card>}
+          <AdjustDays userId={p.id} balance={d.balance} onDone={load} />
 
           <Card title="Pass">
             {d.passes.length ? (
@@ -90,8 +91,11 @@ export default function CustomerDetail({ id }: { id: string }) {
                 {d.passes.map((k) => (
                   <li key={k.id} className="flex justify-between gap-3">
                     <span className="font-mono text-xs">{k.id}</span>
-                    <span>
+                    <span className="text-right">
                       {k.days} days · {PASS[k.status] ?? k.status}
+                      <span className="block text-xs text-brand-navy/55">
+                        {k.state === "running" && k.expires_at ? `running, ends ${when(k.expires_at)}` : k.state === "unused" ? `${k.days - k.days_used} unused` : k.state}
+                      </span>
                     </span>
                   </li>
                 ))}
