@@ -8,6 +8,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Download, Package, Power } from "lucide-react";
 import { downloads, site } from "@/lib/site";
+import { OsLogo } from "@/components/site/os-logos";
+import InviteFriends from "@/components/sections/invite-friends";
 import { cn } from "@/lib/utils";
 
 export type Purchase = { label: string; days: number; status: string } | null;
@@ -56,6 +58,7 @@ function GetTheApp() {
   }, []);
   const other = os === "mac" ? "windows" : "mac";
   const label = { mac: "Mac", windows: "Windows" } as const;
+  const Logo = OsLogo[os];
 
   return (
     <Box title="Connect to Windows" icon={<Download className="size-5 text-brand-blue" aria-hidden />}>
@@ -69,7 +72,7 @@ function GetTheApp() {
       </ol>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <a href={downloads[os]} download className={cn(btn, "bg-brand-yellow text-brand-navy hover:bg-brand-amber")}>
-          <Download className="size-4" aria-hidden /> Download for {label[os]}
+          <Logo className="size-4" /> Download for {label[os]}
         </a>
         <a href={downloads[other]} download className="text-sm font-medium text-brand-blue underline">
           Download for {label[other]}
@@ -199,6 +202,8 @@ export default function DashboardClient({
         <GetTheApp />
         {hasPass && <PassSummary days={days} activated={current?.status === "paired"} />}
       </div>
+
+      <InviteFriends />
 
       {orders.length > 0 && <OrderHistory orders={orders} />}
 

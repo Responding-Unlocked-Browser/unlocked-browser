@@ -6,6 +6,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ConsentBanner from "@/components/site/consent-banner";
 import VisitReporter from "@/components/site/visit-reporter";
+import ReferralCapture from "@/components/site/referral-capture";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Suspense fallback={null}>
             <VisitReporter />
+            <ReferralCapture />
           </Suspense>
           <ConsentBanner />
         </ClerkProvider>

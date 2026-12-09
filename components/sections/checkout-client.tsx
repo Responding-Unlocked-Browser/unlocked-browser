@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
+import { savedReferral } from "@/lib/referral";
 import { capture } from "@/lib/analytics";
 import { api } from "@/lib/api";
 import { clampQty, getPlan, planLabel, plans, priceFor } from "@/lib/site";
@@ -13,14 +14,58 @@ type Props = { planId?: string; qty?: number };
 
 export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
   const plan = getPlan(planId);
-  const { getToken } = useAuth();
+  const { getToken, isSignedIn } = useAuth();
   const [qty, setQty] = useState(clampQty(plan, initialQty));
   const [agreed, setAgreed] = useState(false);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState("");
 
-  const total = priceFor(plan, qty);
+  const subtotal = priceFor(plan, qty);
   const name = planLabel(plan, qty);
+
+  // Referral code: checked against the backend (first order, signed in, not your own).
+  const [code, setCode] = useState("");
+  const [codeState, setCodeState] = useState<{ status: "idle" | "checking" | "ok" | "bad"; discount: number; message: string }>({
+    status: "idle",
+    discount: 0,
+    message: "",
+  });
+  useEffect(() => {
+    const t = setTimeout(() => setCode(savedReferral()), 0);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    const c = code.trim();
+    if (!c) {
+      const t = setTimeout(() => setCodeState({ status: "idle", discount: 0, message: "" }), 0);
+      return () => clearTimeout(t);
+    }
+    if (!isSignedIn) {
+      const t = setTimeout(() => setCodeState({ status: "bad", discount: 0, message: "Sign in to use a referral code." }), 0);
+      return () => clearTimeout(t);
+    }
+    let live = true;
+    const t = setTimeout(async () => {
+      setCodeState((s) => ({ ...s, status: "checking" }));
+      const res = await api(`/me/referral/check?code=${encodeURIComponent(c)}`, { token: await getToken().catch(() => null) }).catch(() => null);
+      const data = await res?.json().catch(() => null);
+      if (!live) return;
+      if (data?.ok) {
+        setCodeState({
+          status: data.discount ? "ok" : "bad",
+          discount: data.discount ?? 0,
+          message: data.discount ? `${Math.round(data.discount * 100)}% off your first order.` : (data.note ?? "This code gives no discount on this order."),
+        });
+      } else setCodeState({ status: "bad", discount: 0, message: data?.error ?? "Couldn't check that code." });
+    }, 400);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [code, isSignedIn, getToken]);
+  const discount = Math.round(subtotal * 100 * codeState.discount) / 100;
+  const total = Math.round((subtotal - discount) * 100) / 100;
+  const money = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2));
 
   useEffect(() => {
     capture("checkout_viewed", { plan: plan.id });
@@ -29,11 +74,11 @@ export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
   const pay = async () => {
     setPaying(true);
     setPayError("");
-    capture("checkout_started", { plan: plan.id, qty, total });
+    capture("checkout_started", { plan: plan.id, qty, total, referral: !!code.trim() });
     const res = await api("/checkout", {
       method: "POST",
       token: await getToken().catch(() => null),
-      body: JSON.stringify({ plan: plan.id, qty, accept_terms: agreed }),
+      body: JSON.stringify({ plan: plan.id, qty, accept_terms: agreed, ...(code.trim() && isSignedIn ? { referral_code: code.trim() } : {}) }),
     }).catch(() => null);
     const data = await res?.json().catch(() => null);
     if (res?.ok && data?.url) {
@@ -111,13 +156,48 @@ export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
               <dt>
                 {qty} × ${plan.price} a {plan.unit}
               </dt>
-              <dd className="font-medium tabular-nums">${total}</dd>
+              <dd className="font-medium tabular-nums">${money(subtotal)}</dd>
             </div>
+            {discount > 0 && (
+              <div className="flex justify-between gap-4 text-brand-blue">
+                <dt>Referral discount</dt>
+                <dd className="font-medium tabular-nums">−${money(discount)}</dd>
+              </div>
+            )}
             <div className="flex justify-between border-t border-border pt-3 text-base">
               <dt className="font-semibold">Total today</dt>
-              <dd className="font-semibold tabular-nums">${total}</dd>
+              <dd className="font-semibold tabular-nums">${money(total)}</dd>
             </div>
           </dl>
+
+          <div className="mt-5">
+            <label htmlFor="referral-code" className="text-sm font-medium">
+              Referral code <span className="font-normal text-muted-foreground">(optional)</span>
+            </label>
+            <input
+              id="referral-code"
+              value={code}
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              placeholder="ABC123"
+              autoComplete="off"
+              maxLength={16}
+              className="mt-1.5 h-11 w-full rounded-xl border border-border bg-white px-3 font-mono uppercase tracking-wider outline-none focus:border-brand-blue"
+            />
+            {codeState.message && (
+              <p className={cn("mt-1.5 text-sm", codeState.status === "ok" ? "text-brand-blue" : "text-brand-navy/70")}>
+                {codeState.status === "bad" && !isSignedIn ? (
+                  <>
+                    <Link href={`/login?redirect_url=${encodeURIComponent(`/checkout?plan=${plan.id}&qty=${qty}`)}`} className="text-brand-blue underline">
+                      Sign in
+                    </Link>{" "}
+                    to use a referral code.
+                  </>
+                ) : (
+                  codeState.message
+                )}
+              </p>
+            )}
+          </div>
 
           <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl bg-brand-ice px-4 py-3 text-sm text-brand-navy">
             <input
@@ -143,7 +223,7 @@ export default function CheckoutClient({ planId, qty: initialQty = 1 }: Props) {
             className="mt-4 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-yellow text-base font-semibold text-brand-navy transition-colors hover:bg-brand-amber disabled:opacity-60"
           >
             {paying && <Loader2 className="size-5 animate-spin" aria-hidden />}
-            {paying ? "Opening payment…" : `Pay $${total}`}
+            {paying ? "Opening payment…" : `Pay $${money(total)}`}
           </button>
           {payError && (
             <p role="alert" className="mt-3 text-center text-sm text-[#E5484D]">

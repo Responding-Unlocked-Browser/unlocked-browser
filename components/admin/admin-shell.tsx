@@ -3,7 +3,7 @@
 // Admin frame: sidebar (desktop) / scrolling tab bar (mobile) around every admin page.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartLine, ExternalLink, LayoutDashboard, Receipt, Server, TicketPercent, Truck, Users } from "lucide-react";
+import { ChartLine, ExternalLink, Gift, LayoutDashboard, Receipt, Server, TicketPercent, Users } from "lucide-react";
 
 const NAV = [
   {
@@ -13,13 +13,13 @@ const NAV = [
       { href: "/admin/orders", label: "Orders", icon: Receipt },
       { href: "/admin/customers", label: "Customers", icon: Users },
       { href: "/admin/coupons", label: "Coupons", icon: TicketPercent },
+      { href: "/admin/referrals", label: "Referrals", icon: Gift },
     ],
   },
   {
     group: "Operations",
     items: [
-      { href: "/admin/shipping", label: "Shipping", icon: Truck },
-      { href: "/admin/fleet", label: "Fleet", icon: Server },
+      { href: "/admin/fleet", label: "Cloud PCs", icon: Server },
     ],
   },
   { group: "Insights", items: [{ href: "/admin/traffic", label: "Traffic", icon: ChartLine }] },

@@ -5,7 +5,7 @@
 // - Access: download the app (Mac or Windows), sign in with your account from this site, click Connect.
 // - No USB key, no student discount, no exam software. The name is an inside joke: never explain it on the site.
 // - Do NOT publish hardware specs or implementation detail (no CPU/RAM/disk, no racks, no regions).
-// PRICES (placeholder set 2026-12-09, to revisit): $50 a day, $150 a week. The backend decides the real charge.
+// PRICES (launch, set 2026-12-09): $30 a day, $100 a week, no student discount. Keep in sync with backend lib/pricing.ts, which decides the real charge.
 
 export const site = {
   name: "Responding Unlocked Browser",
@@ -17,16 +17,18 @@ export const site = {
     { label: "How it works", href: "/#how-it-works" },
     { label: "Apps", href: "/#apps" },
     { label: "Pricing", href: "/#pricing" },
+    { label: "Download", href: "/#download" },
     { label: "FAQ", href: "/#faq" },
   ],
   howItWorks: [
-    { step: 1, title: "Pick days or weeks", body: "$50 a day or $150 a week. Pay once, no subscription." },
+    { step: 1, title: "Pick days or weeks", body: "$30 a day or $100 a week. Pay once, no subscription." },
     { step: 2, title: "Download the app", body: "For Mac or Windows. Sign in with the account you bought with." },
     { step: 3, title: "Click Connect", body: "Your Windows PC opens in a window. Your apps and files are where you left them." },
   ],
 } as const;
 
-/** Mac and Windows apps, self-hosted under /public/downloads. */
+/** Mac and Windows apps, self-hosted under /public/downloads. Bump appVersion with the file names. */
+export const appVersion = "0.3.0";
 export const downloads = {
   mac: "/downloads/Responding-Unlocked-Browser-0.3.0.dmg",
   windows: "/downloads/Responding-Unlocked-Browser-0.3.0-windows.zip",
@@ -63,6 +65,10 @@ export const faq = [
     a: "No. You pay once for the days or weeks you pick. Nothing renews on its own.",
   },
   {
+    q: "Is there a referral program?",
+    a: "Yes, as a launch offer. Friends get 10% off their first order with your code, and you earn 10% to 20% of what they buy, paid in cash. Your code is in your account.",
+  },
+  {
     q: "Can I share my account?",
     a: "No. One account, one person. Your PC is yours alone.",
   },
@@ -88,9 +94,17 @@ export type Plan = {
 };
 
 export const plans: Plan[] = [
-  { id: "day", name: "Day", unit: "day", days: 1, price: 50, max: 30, blurb: "For a one-off project or a single session." },
-  { id: "week", name: "Week", unit: "week", days: 7, price: 150, max: 16, blurb: "Seven days in a row, for longer work.", popular: true },
+  { id: "day", name: "Day", unit: "day", days: 1, price: 30, max: 30, blurb: "For a one-off project or a single session." },
+  { id: "week", name: "Week", unit: "week", days: 7, price: 100, max: 16, blurb: "Seven days in a row for the price of about three.", popular: true },
 ];
+
+/** The week vs. the same days bought one by one (the honest comparison, no made-up "was" price). */
+export const weekSaving = (plan: Plan) => {
+  const day = plans.find((p) => p.id === "day");
+  if (plan.unit !== "week" || !day) return null;
+  const daysPrice = day.price * plan.days;
+  return { daysPrice, pct: Math.floor((1 - plan.price / daysPrice) * 100) };
+};
 
 export const getPlan = (id?: string | null) => plans.find((p) => p.id === id) ?? plans[1];
 export const clampQty = (plan: Plan, qty: number) => Math.max(1, Math.min(plan.max, Math.round(qty) || 1));

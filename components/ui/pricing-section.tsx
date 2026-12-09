@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Section, SectionHeading } from "@/components/brand/section-heading";
-import { membershipPerks, plans, type Plan } from "@/lib/site";
+import { membershipPerks, plans, weekSaving, type Plan } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function PlanCard({ plan }: { plan: Plan }) {
   const popular = !!plan.popular;
+  const saving = weekSaving(plan);
   return (
     <div
       className={cn(
@@ -15,7 +16,11 @@ function PlanCard({ plan }: { plan: Plan }) {
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-2xl font-semibold tracking-tight">{plan.name}</h3>
-        {popular && <span className="rounded-full bg-brand-ice px-3 py-1 text-sm font-semibold text-brand-blue">Most picked</span>}
+        {saving ? (
+          <span className="rounded-full bg-brand-butter px-3 py-1 text-sm font-semibold text-brand-navy">Save {saving.pct}%</span>
+        ) : (
+          popular && <span className="rounded-full bg-brand-ice px-3 py-1 text-sm font-semibold text-brand-blue">Most picked</span>
+        )}
       </div>
       <p className="mt-1 text-muted-foreground">{plan.blurb}</p>
 
@@ -24,6 +29,11 @@ function PlanCard({ plan }: { plan: Plan }) {
           <span className="text-6xl font-semibold tracking-tight">${plan.price}</span>
           <span className="text-lg text-muted-foreground">/ {plan.unit}</span>
         </p>
+        {saving && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            7 single days cost ${saving.daysPrice}. You save ${saving.daysPrice - plan.price}.
+          </p>
+        )}
       </div>
 
       <Link

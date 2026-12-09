@@ -3,14 +3,14 @@
 The Responding Unlocked Browser site: a Windows PC in the cloud, rented by the day or the week, reached through the Mac/Windows app. Next.js 16 (App Router), React 19, Tailwind v4, Clerk for accounts, PostHog for analytics.
 
 Payments, orders and passes are handled by the backend API in
-[`passkey`](https://github.com/Responding-Unlocked-Browser/passkey). This site only talks to it through `lib/api.ts`.
+[`api`](https://github.com/Responding-Unlocked-Browser/api). This site only talks to it through `lib/api.ts`.
 
 ## Run locally
 
 ```bash
 npm install
 cp .env.example .env.local   # fill in Clerk + NEXT_PUBLIC_API_URL
-npm run dev                  # http://localhost:3000 (the API runs on Supabase; see the passkey repo)
+npm run dev                  # http://localhost:3000 (the API runs on Supabase; see the api repo)
 ```
 
 ## Where things are

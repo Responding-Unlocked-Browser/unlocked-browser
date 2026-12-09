@@ -2,6 +2,7 @@
 // Server-only: each page renders <WithSummary> inside a Suspense boundary.
 import { auth } from "@clerk/nextjs/server";
 import { api } from "@/lib/api";
+import type { ReferralData } from "./referrals-client";
 
 type Result<T> = { ok: true; data: T | null } | { ok: false; error: string };
 export type Row = { label: string; n: number };
@@ -37,6 +38,7 @@ export type Summary = {
     recent: { id: string; name: string | null; email: string | null; createdAt: number; lastSignInAt: number | null }[];
   }>;
   balance: Result<{ available: number; pending: number; live: boolean }>;
+  referrals?: Result<ReferralData>;
   analytics: Result<{
     daily: { date: string; visitors: number; views: number }[];
     pages: Row[];

@@ -16,6 +16,7 @@ const kept = [
   ["Account: name, email, profile picture (from Google or Apple sign-in)", "Run your account and let you sign in", "Contract", "Until you delete your account"],
   ["Orders: what you bought, price, email, the terms you accepted", "Provide access, accounting, handle disputes", "Contract; legal obligation", "10 years (French accounting law)"],
   ["Your pass: days bought, status, connection times", "Give you access, stop misuse", "Contract; legitimate interest", "Until 1 year after your access ends"],
+  ["Referral program: your code, which accounts paid with it, commissions and payouts", "Run the program and pay you", "Contract; legal obligation", "10 years (French accounting law)"],
   ["Emails you send us", "Answer you", "Legitimate interest", "3 years after the last message"],
   ["Site analytics: pages viewed, clicks in checkout, browser, device, approximate location (country/city)", "Improve the site", "Consent (cookies) or legitimate interest (cookieless)", "25 months"],
   ["Visit summaries in our private team chat: pages seen, time on site, country/city, device type", "See how the site is used", "Legitimate interest", "12 months"],
