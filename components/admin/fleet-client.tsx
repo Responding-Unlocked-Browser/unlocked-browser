@@ -118,6 +118,17 @@ export default function FleetClient() {
     setLoadedAt(Date.now());
   }, [getToken]);
 
+  // Stop a customer VM now: its row goes, the host shuts it down at its next report (~15 s).
+  const [stopping, setStopping] = useState<string | null>(null);
+  const stop = async (s: Session) => {
+    if (!window.confirm(`Stop ${s.name} (${s.email ?? "unknown"}) now? Their Windows session is lost.`)) return;
+    setStopping(s.name);
+    const res = await api("/admin/fleet/stop", { method: "POST", token: await getToken(), body: JSON.stringify({ name: s.name }) }).catch(() => null);
+    setStopping(null);
+    if (!res?.ok) setError(`Couldn't stop ${s.name} (${(await res?.json().catch(() => null))?.error ?? res?.status ?? "network"}).`);
+    await load();
+  };
+
   useEffect(() => {
     load();
     const poll = setInterval(load, 10_000);
@@ -238,7 +249,8 @@ export default function FleetClient() {
                   <th className="py-2 pr-4 font-medium">Network (in / out)</th>
                   <th className="py-2 pr-4 font-medium">Running for</th>
                   <th className="py-2 pr-4 font-medium">App last seen</th>
-                  <th className="py-2 font-medium">Stops in</th>
+                  <th className="py-2 pr-4 font-medium">Stops in</th>
+                  <th className="py-2 font-medium" />
                 </tr>
               </thead>
               <tbody>
@@ -269,9 +281,19 @@ export default function FleetClient() {
                       </td>
                       <td className="py-3 pr-4 tabular-nums">{dur(now - ms(s.created_at))}</td>
                       <td className="py-3 pr-4 tabular-nums">{s.last_seen_at ? `${dur(now - ms(s.last_seen_at))} ago` : "never"}</td>
-                      <td className="py-3 tabular-nums">
+                      <td className="py-3 pr-4 tabular-nums">
                         <p className={left < 15 * 60_000 ? "font-semibold text-red-600" : "font-medium"}>{dur(left)}</p>
                         <p className="text-xs text-brand-navy/50">{idleFirst ? "app closed: idle stop" : "3 h session limit"}</p>
+                      </td>
+                      <td className="py-3">
+                        <button
+                          type="button"
+                          onClick={() => stop(s)}
+                          disabled={stopping === s.name}
+                          className="rounded-lg bg-[#DC2626] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B91C1C] disabled:bg-[#F3A5A5]"
+                        >
+                          {stopping === s.name ? "Stopping…" : "Stop"}
+                        </button>
                       </td>
                     </tr>
                   );
