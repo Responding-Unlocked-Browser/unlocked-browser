@@ -335,8 +335,26 @@ function ActivationGuide({ ready, activated }: { ready: boolean; activated: bool
           );
         })}
       </ol>
-      {(os === "mac" || os === "windows") && (
-        <p className="mt-4 rounded-2xl bg-brand-butter px-4 py-3 text-sm">
+      <p className="mt-4 text-sm text-brand-navy/60">
+        Stuck? Email <a href={`mailto:${site.email}`} className="font-medium text-brand-blue underline">{site.email}</a> with your Key ID.
+      </p>
+    </Box>
+  );
+}
+
+// ── Pass summary ─────────────────────────────────────────────────────────────────────────────────
+
+/** Download the desktop app: always shown, any account state. */
+function DownloadBox() {
+  const [os, setOs] = useState<OS>("windows");
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    setOs(/CrOS/.test(ua) ? "chromebook" : /Mac/.test(ua) ? "mac" : "windows");
+  }, []);
+  return (
+    <Box title="Download the app">
+      {os === "mac" || os === "windows" ? (
+        <p className="text-sm">
           Rather install the app on your {os === "mac" ? "Mac" : "PC"}?{" "}
           <a
             href={os === "mac" ? "/downloads/Responding-Unlocked-Browser-0.3.0.dmg" : "/downloads/Responding-Unlocked-Browser-0.3.0-windows.zip"}
@@ -347,15 +365,13 @@ function ActivationGuide({ ready, activated }: { ready: boolean; activated: bool
           </a>{" "}
           — the same app that ships on the Key. You&apos;ll still need your Key to connect.
         </p>
+      ) : (
+        <p className="text-sm">The app runs straight from your Key — nothing to install on a Chromebook.</p>
       )}
-      <p className="mt-4 text-sm text-brand-navy/60">
-        Stuck? Email <a href={`mailto:${site.email}`} className="font-medium text-brand-blue underline">{site.email}</a> with your Key ID.
-      </p>
     </Box>
   );
 }
 
-// ── Pass summary ─────────────────────────────────────────────────────────────────────────────────
 
 function PassSummary({ days, keyId, activated }: { days: number; keyId: string | null; activated: boolean }) {
   const [copied, setCopied] = useState(false);
@@ -629,6 +645,8 @@ export default function DashboardClient({
       ))}
 
       {orders.length > 0 && <OrderHistory orders={orders} />}
+
+      <DownloadBox />
 
       <Box title="Need help?">
         <p>
