@@ -117,7 +117,7 @@ export default function CustomerDetail({ id }: { id: string }) {
                 <dt>Referred by</dt>
                 <dd>
                   {d.referral.referredBy ? (
-                    <Link href={`/admin/customers/${d.referral.referredBy.id}`} className="text-brand-blue hover:underline">
+                    <Link href={`/admin/customer?id=${encodeURIComponent(d.referral.referredBy.id)}`} className="text-brand-blue hover:underline">
                       {d.referral.referredBy.email ?? d.referral.referredBy.code}
                     </Link>
                   ) : (

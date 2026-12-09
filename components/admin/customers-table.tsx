@@ -1,7 +1,7 @@
 "use client";
 
 // Admin → Customers: every account with what they paid vs what they cost us, and quick free days.
-// Backend: GET /admin/customers?q= . Click a row for the full account (/admin/customers/:id).
+// Backend: GET /admin/customers?q= . Click a row for the full account (/admin/customer?id=).
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@clerk/nextjs";
@@ -89,7 +89,7 @@ export default function CustomersTable() {
               {rows.map((r) => (
                 <tr key={r.id} className="border-t border-brand-navy/5 align-top hover:bg-brand-ice/40">
                   <td className="max-w-[260px] px-2 py-2">
-                    <Link href={`/admin/customers/${r.id}`} className="block truncate font-medium text-brand-blue hover:underline">
+                    <Link href={`/admin/customer?id=${encodeURIComponent(r.id)}`} className="block truncate font-medium text-brand-blue hover:underline">
                       {r.name ?? r.email ?? r.id}
                     </Link>
                     {r.name && <span className="block truncate text-xs text-brand-navy/55">{r.email}</span>}
