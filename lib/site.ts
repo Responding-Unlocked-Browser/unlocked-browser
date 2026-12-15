@@ -27,11 +27,11 @@ export const site = {
   ],
 } as const;
 
-/** Mac and Windows apps, self-hosted under /public/downloads. Bump appVersion with the file names. */
-export const appVersion = "0.4.7";
+/** Mac and Windows apps, self-hosted under /public/downloads. Bump each version with its file name. */
+export const appVersions = { mac: "0.4.7", windows: "0.5.0" } as const;
 export const downloads = {
   mac: "/downloads/Responding-Unlocked-Browser-0.4.7.dmg",
-  windows: "/downloads/Responding-Unlocked-Browser-0.4.7-windows.zip",
+  windows: "/downloads/Responding-Unlocked-Browser-0.5.0-windows.zip",
 } as const;
 
 /** Short answers, shown on the home page and pricing page. */
