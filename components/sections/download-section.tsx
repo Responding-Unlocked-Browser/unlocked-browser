@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { OsLogo } from "@/components/site/os-logos";
-import { appVersion, downloads } from "@/lib/site";
+import { appVersions, downloads } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Os = "mac" | "windows";
@@ -59,7 +59,7 @@ export default function DownloadSection() {
                 <div>
                   <p className="text-2xl font-semibold">For {name}</p>
                   <p className="mt-1 text-brand-navy/60">
-                    {file} · version {appVersion}
+                    {file} · version {appVersions[id]}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-brand-navy/70">{note}</p>
                 </div>
